@@ -16,6 +16,11 @@ Route::prefix('v1')->name('v1.')->middleware('throttle:api')->group(function () 
         ->whereNumber('id')
         ->name('fire-cases.show');
 
+    // De graaf rond één brand (CONSTRUCT), voor de tekening op de brandpagina.
+    Route::get('fire-cases/{id}/graph', [FireCaseController::class, 'graph'])
+        ->whereNumber('id')
+        ->name('fire-cases.graph');
+
     // De vaste lijsten voor de filters.
     Route::prefix('lookups')->name('lookups.')->group(function () {
         Route::get('provinces', [LookupController::class, 'provinces'])->name('provinces');

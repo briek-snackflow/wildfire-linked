@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\HostResolver;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -173,4 +174,33 @@ it('refuses a name that does not exist', function () {
     $this->post('/api/webmention', ['source' => 'https://nergens.example/', 'target' => TARGET])
         ->assertStatus(400)
         ->assertSee('bestaat niet');
+});
+
+it('stops a download that grows too big, and says so', function () {
+    Http::fake(function (Request $request) {
+        if (str_starts_with($request->url(), 'http://sparql.test/')) {
+            return Http::response(['results' => ['bindings' => [['x' => ['value' => 'ja']]]]]);
+        }
+
+        // Zo verpakt Guzzle het als de progress-functie de download afbreekt.
+        throw new ConnectionException('An error was encountered during the progress event', 0, new RuntimeException('De bron is te groot.'));
+    });
+
+    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
+        ->assertStatus(400)
+        ->assertSee('De bron is te groot.');
+});
+
+it('says when the source does not answer', function () {
+    Http::fake(function (Request $request) {
+        if (str_starts_with($request->url(), 'http://sparql.test/')) {
+            return Http::response(['results' => ['bindings' => [['x' => ['value' => 'ja']]]]]);
+        }
+
+        throw new ConnectionException('cURL error 28: Operation timed out');
+    });
+
+    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
+        ->assertStatus(400)
+        ->assertSee('De bron antwoordt niet.');
 });

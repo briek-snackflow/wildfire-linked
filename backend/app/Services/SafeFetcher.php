@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -16,7 +17,7 @@ use RuntimeException;
 // - curl gebruikt precies het adres dat we gecontroleerd hebben (CURLOPT_RESOLVE), zo kan de DNS
 //   tussen controle en vraag niet nog snel naar een intern adres wijzen;
 // - een redirect volgen we zelf, en elk nieuw adres wordt opnieuw gecontroleerd;
-// - een korte timeout en een maximum grootte.
+// - een korte timeout en een maximum grootte, die al tijdens het downloaden geldt.
 class SafeFetcher
 {
     private const MAX_REDIRECTS = 3;
@@ -28,12 +29,36 @@ class SafeFetcher
     // Geeft de response terug, of gooit een RuntimeException met de reden in gewone taal.
     public function get(string $url): Response
     {
+        try {
+            return $this->follow($url);
+        } catch (ConnectionException $exception) {
+            // Een time-out, een geweigerde verbinding, of de progress-functie die de download afbrak.
+            // Guzzle verpakt die laatste fout twee keer, daarom zoeken we in de hele ketting.
+            for ($cause = $exception; $cause !== null; $cause = $cause->getPrevious()) {
+                if ($cause instanceof RuntimeException && $cause->getMessage() === 'De bron is te groot.') {
+                    throw $cause;
+                }
+            }
+
+            throw new RuntimeException('De bron antwoordt niet.');
+        }
+    }
+
+    private function follow(string $url): Response
+    {
         for ($hop = 0; $hop <= self::MAX_REDIRECTS; $hop++) {
             [$host, $port, $ip] = $this->check($url);
 
             $response = Http::withOptions([
                 'allow_redirects' => false,
                 'curl' => [CURLOPT_RESOLVE => ["{$host}:{$port}:{$ip}"]],
+                // Stop meteen als de bron groter wordt dan MAX_BYTES, en niet pas als alles binnen is.
+                // Zo kan een bron van een paar gigabyte het geheugen niet vullen.
+                'progress' => function (int $total, int $downloaded): void {
+                    if ($total > self::MAX_BYTES || $downloaded > self::MAX_BYTES) {
+                        throw new RuntimeException('De bron is te groot.');
+                    }
+                },
             ])
                 ->withHeaders(['User-Agent' => 'Wildfire Cases Linked (Webmention)'])
                 ->accept('text/html, text/plain;q=0.8, */*;q=0.5')

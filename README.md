@@ -53,7 +53,9 @@ In `queries/` staan vijf voorbeeldquery's, elk met uitleg bovenaan:
 sh scripts/query.sh queries/01-tellen.rq
 ```
 
-Comunica heeft geen eigen opslag. Bij elke query leest het de zes bestanden uit de pod en zoekt
+Comunica draait in een eigen container. De pod aanvaardt enkel adressen die met
+`http://localhost:3070/` beginnen, daarom stuurt socat in die container `localhost:3070` door naar
+de pod (zie `comunica/start.sh`). Comunica heeft geen eigen opslag. Bij elke query leest het de zes bestanden uit de pod en zoekt
 het daarin. Wat in de pod staat, is dus meteen wat je terugkrijgt.
 
 Een eigen query proberen zonder bestand:
@@ -90,6 +92,14 @@ curl -H 'Accept: application/ld+json' http://localhost:5180/brand/WF000042
 
 Een browser vraagt HTML en krijgt de pagina. Gemeenten, provincies en gewesten zijn met
 `owl:sameAs` gekoppeld aan Wikidata.
+
+Onderaan de brandpagina staat de brand als graaf, getekend met p5.js. Elk bolletje is een URI,
+elke lijn is één triple. Wijs een lijn aan en de triple verschijnt eronder. De data komt uit één
+CONSTRUCT-query, die je op de pagina zelf kan openen:
+
+```sh
+curl http://localhost:8180/api/v1/fire-cases/42/graph
+```
 
 ## Webmention
 

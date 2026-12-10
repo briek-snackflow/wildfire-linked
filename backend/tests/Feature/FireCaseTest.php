@@ -146,3 +146,27 @@ it('says when the data cannot be reached', function () {
 
     $this->getJson('/api/v1/lookups/provinces')->assertStatus(503);
 });
+
+it('gives the graph of one fire as JSON-LD, with the query', function () {
+    $graph = [[
+        '@id' => 'https://wildfire.example/brand/WF000042',
+        'https://schema.org/location' => [['@id' => 'https://wildfire.example/gemeente/genk']],
+    ]];
+    Http::fake(['*' => Http::response($graph)]);
+
+    $this->getJson('/api/v1/fire-cases/42/graph')
+        ->assertOk()
+        ->assertJsonPath('graph.0.@id', 'https://wildfire.example/brand/WF000042')
+        ->assertJsonPath('query', fn (string $query) => str_contains($query, 'CONSTRUCT'));
+
+    Http::assertSent(fn (Request $request) => $request->hasHeader('Accept', 'application/ld+json')
+        && str_contains($request['query'], '"WF000042"'));
+});
+
+it('says that the graph of an unknown fire does not exist', function () {
+    Http::fake(['*' => Http::response([])]);
+
+    $this->getJson('/api/v1/fire-cases/999999/graph')
+        ->assertNotFound()
+        ->assertJsonPath('message', 'Deze brand bestaat niet.');
+});

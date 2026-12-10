@@ -93,6 +93,21 @@ class FireCaseController extends Controller
         ]]);
     }
 
+    // De graaf rond één brand, voor de tekening met p5. graph is JSON-LD zoals Comunica het geeft:
+    // een lijst knopen met hun @id en eigenschappen. De query gaat mee, zodat je ziet waar het vandaan komt.
+    public function graph(int $id): JsonResponse
+    {
+        $code = sprintf('WF%06d', $id);
+        $query = $this->queries->graph($code);
+        $graph = json_decode($this->sparql->construct($query, 'application/ld+json'), true);
+
+        if (! is_array($graph) || $graph === []) {
+            return response()->json(['message' => 'Deze brand bestaat niet.'], 404);
+        }
+
+        return response()->json(['graph' => $graph, 'query' => $query]);
+    }
+
     /**
      * De oorzaak met labels in vier talen, en de bredere oorzaak als parent.
      *

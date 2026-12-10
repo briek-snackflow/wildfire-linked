@@ -223,6 +223,56 @@ class FireQueryBuilder
             SPARQL;
     }
 
+    /**
+     * De graaf rond één brand, voor de tekening met p5: de brand, haar plaats tot aan het gewest, haar
+     * oorzaak tot aan de bovenste oorzaak, haar vegetatie en de koppelingen naar Wikidata.
+     * Elke lijn in de tekening is één triple uit dit resultaat.
+     *
+     * De paden met * (nul of meer stappen) gaan de boom op: van gemeente naar provincie naar gewest,
+     * en van sigaret naar onvoorzichtigheid naar menselijk.
+     */
+    public function graph(string $code): string
+    {
+        return self::PREFIXES."\n\n".<<<SPARQL
+            CONSTRUCT {
+              ?brand a wf:Wildfire ;
+                     schema:name ?naam ;
+                     schema:location ?gemeente ;
+                     wf:cause ?oorzaak ;
+                     wf:vegetation ?vegetatie .
+              ?plaats schema:name ?plaatsNaam ;
+                      schema:containedInPlace ?hoger ;
+                      owl:sameAs ?wikidata .
+              ?begrip skos:prefLabel ?begripNaam ;
+                      skos:broader ?breder .
+            }
+            WHERE {
+              ?brand dct:identifier "{$code}" ;
+                     schema:name ?naam ;
+                     schema:location ?gemeente ;
+                     wf:cause ?oorzaak .
+              OPTIONAL { ?brand wf:vegetation ?vegetatie }
+              {
+                ?gemeente schema:containedInPlace* ?plaats .
+                ?plaats schema:name ?plaatsNaam .
+                OPTIONAL { ?plaats schema:containedInPlace ?hoger }
+                OPTIONAL { ?plaats owl:sameAs ?wikidata }
+              } UNION {
+                ?oorzaak skos:broader* ?begrip .
+                ?begrip skos:prefLabel ?begripNaam .
+                FILTER (LANG(?begripNaam) = "nl")
+                OPTIONAL { ?begrip skos:broader ?breder }
+              } UNION {
+                # Een UNION-blok wordt apart uitgerekend en pas daarna samengevoegd. ?vegetatie van
+                # hierboven is hier nog niet gekend, daarom het pad vanaf ?brand opnieuw.
+                ?brand wf:vegetation ?begrip .
+                ?begrip skos:prefLabel ?begripNaam .
+                FILTER (LANG(?begripNaam) = "nl")
+              }
+            }
+            SPARQL;
+    }
+
     // De oorzaak van één brand en de bredere oorzaak erboven, met hun labels in alle talen.
     // skos:broader? is nul of één stap: je krijgt de oorzaak zelf en haar ouder.
     public function fireCause(string $code): string

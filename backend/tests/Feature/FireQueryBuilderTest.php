@@ -69,3 +69,16 @@ it('asks the whole graph of one fire, each part in its own UNION', function () {
         ->toContain('?vermelding schema:mentions ?brand')
         ->and(substr_count($query, 'UNION'))->toBe(3);
 });
+
+it('asks the graph for the drawing: place chain, cause chain and vegetation', function () {
+    $query = (new FireQueryBuilder)->graph('WF000042');
+
+    expect($query)
+        ->toContain('CONSTRUCT {')
+        ->toContain('?brand dct:identifier "WF000042"')
+        ->toContain('schema:containedInPlace*')
+        ->toContain('skos:broader*')
+        // Een UNION-blok kent ?vegetatie van buiten niet, daarom het pad vanaf ?brand.
+        ->toContain('?brand wf:vegetation ?begrip .')
+        ->not->toContain('BIND (?vegetatie AS ?begrip)');
+});

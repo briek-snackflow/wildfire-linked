@@ -39,17 +39,21 @@ services:
     command: --baseUrl http://localhost:3070/ --port 3070 --config @css:config/file-root.json --rootFilePath /pod
     ports:
       - "3070:3070"
-      # De poort van Comunica hieronder. Die deelt het netwerk van deze container.
-      - "3071:3071"
     volumes:
       - pod:/pod
+    # De server crasht soms door een fout in de server zelf ("callback is not a function" na een
+    # verlopen lock). Dan start Docker hem vanzelf opnieuw.
+    restart: unless-stopped
 
   # Comunica beantwoordt SPARQL-query's op http://localhost:3071/sparql door de bestanden in de pod te lezen.
-  # network_mode: Comunica draait in het netwerk van de pod, zo is http://localhost:3070 ook hier de pod.
+  # In de container stuurt socat localhost:3070 door naar de pod (zie comunica/start.sh). Zo is
+  # http://localhost:3070 ook hier de pod, en blijft Comunica werken als de pod herstart.
   # -i: bij elke query opnieuw lezen, zodat een nieuwe brand meteen meetelt.
   comunica:
     build: ./comunica
-    network_mode: service:solid
+    ports:
+      - "3071:3071"
+    restart: unless-stopped
     depends_on:
       - solid
     command: >

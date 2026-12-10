@@ -13,6 +13,7 @@ import DetailCard from '@/components/molecules/DetailCard.vue'
 import FactList from '@/components/molecules/FactList.vue'
 import FireAreaComparison from '@/components/organisms/FireAreaComparison.vue'
 import FireDetailMap from '@/components/organisms/FireDetailMap.vue'
+import FireGraph from '@/components/organisms/FireGraph.vue'
 import FireMonthChart from '@/components/organisms/FireMonthChart.vue'
 import NotFoundPage from '@/pages/NotFoundPage.vue'
 import { REGION_OPTIONS, STATUS_OPTIONS } from '@/constants/filters'
@@ -317,6 +318,8 @@ watch(id, () => {
         />
       </div>
     </div>
+
+    <FireGraph :fire-id="fire.id" :case-code="fire.case_code" />
   </article>
 </template>
 
