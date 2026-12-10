@@ -12,6 +12,7 @@ handvol triples in Turtle. Dit document legt uit hoe het ene op het andere past.
 | `data/vegetation.ttl` | de lijst met vegetatie (SKOS)                 | met de hand                   |
 | `data/places.ttl`  | gewesten, provincies en gemeenten                | `php artisan wildfire:generate` |
 | `data/fires.ttl`   | 200 fictieve branden                             | `php artisan wildfire:generate` |
+| `mentions.ttl` (enkel in de pod) | de Webmentions                     | `POST /api/webmention`        |
 
 De gemeenten staan in `backend/config/wildfire.php`. De generator schrijft daaruit `places.ttl`,
 zodat de branden en de plaatsen altijd bij elkaar passen. Met `--seed` krijg je altijd dezelfde
@@ -106,15 +107,35 @@ provincie:limburg a schema:AdministrativeArea ;
     schema:containedInPlace gewest:vlaanderen .
 ```
 
+`owl:sameAs wd:Q189692` zegt: onze `gem:genk` is hetzelfde ding als Genk in Wikidata. Zo kan een
+programma alles wat Wikidata over Genk weet (inwoners, burgemeester, kaart) aan onze branden koppelen,
+zonder dat wij het zelf moeten bijhouden. De id's staan in `backend/config/wildfire.php`.
+
 Een gemeente in Brussel heeft geen provincie. Daar wijst `schema:containedInPlace` rechtstreeks naar
 `gewest:brussel`. In SPARQL kan je met `schema:containedInPlace+` (een of meer stappen) altijd het
 gewest vinden, wat de tussenstap ook is.
 
+## Vermeldingen (Webmention)
+
+Linkt een andere site naar een brand, dan komt dat in `mentions.ttl`:
+
+```turtle
+<https://wildfire.example/vermelding/0cdcb06842a23122> a schema:WebPage ;
+    schema:url <https://iemand.example/blog/heidebrand> ;
+    schema:mentions brand:WF000042 ;
+    schema:name "Testblog over de heidebrand" ;
+    schema:dateModified "2026-12-10T09:57:29+01:00"^^xsd:dateTime .
+```
+
+De URI van de vermelding is een hash van de bron en de brand. Stuurt dezelfde pagina opnieuw een
+Webmention, dan krijgt ze dezelfde URI en wordt de oude aangepast. De titel heeft geen taal (`@nl`),
+want we weten niet in welke taal de pagina van iemand anders is.
+
 ## Keuzes
 
 - **Leesbare URI's**: `gem:genk` en `oorzaak:sigaret` in plaats van nummers. Ze zijn makkelijker te
-  lezen en uit te leggen. In fase 5 komt er een `owl:sameAs` naar Wikidata bij, dan is de koppeling
-  met de echte gemeente er toch.
+  lezen en uit te leggen. Met `owl:sameAs` naar Wikidata is de koppeling met de echte gemeente
+  er toch.
 - **wildfire.example**: het domein `example` bestaat nooit echt. Zo is het meteen duidelijk dat het
   fictieve data is.
 - **Namen enkel in het Nederlands**: de app is Nederlandstalig. De oorzaken hebben wel vier talen,

@@ -9,6 +9,7 @@ import BaseIconButton from '@/components/atoms/BaseIconButton.vue'
 import BaseSkeleton from '@/components/atoms/BaseSkeleton.vue'
 import StatusBadge from '@/components/atoms/StatusBadge.vue'
 import { REGION_OPTIONS } from '@/constants/filters'
+import { caseCode } from '@/helpers/caseCode'
 import { formatArea, formatDate } from '@/helpers/format'
 import { fetchFireDetail } from '@/lib/fireDetail'
 import { useLocaleStore } from '@/stores/locale'
@@ -19,6 +20,7 @@ import type { FireListItem } from '@/types/fires'
 const UNKNOWN = 'Onbekend'
 const LOADING: [string, string][] = [
   ['Gewest', '5rem'],
+  ['Vegetatie', '6rem'],
   ['Geblust op', '7rem'],
   ['Oorzaak', '8rem'],
 ]
@@ -58,7 +60,7 @@ function optionLabel<T extends string>(options: SelectOption<T>[], value?: T | n
 }
 
 function causeLabel(fire: FireDetail): string {
-  const cause = fire.assessment?.cause
+  const cause = fire.cause
 
   if (!cause) return UNKNOWN
 
@@ -91,7 +93,8 @@ const facts = computed<[string, string][]>(() => {
   return [
     ...known,
     ['Gewest', optionLabel(REGION_OPTIONS, info.municipality.region)],
-    ['Geblust op', info.assessment?.ended_at ? formatDate(info.assessment.ended_at) : UNKNOWN],
+    ['Vegetatie', info.vegetation?.name ?? UNKNOWN],
+    ['Geblust op', info.ended_at ? formatDate(info.ended_at) : UNKNOWN],
     ['Oorzaak', causeLabel(info)],
   ]
 })
@@ -156,7 +159,7 @@ defineExpose({ focus })
           </p>
 
           <div class="fire-panel_actions">
-            <BaseButton :to="{ name: 'fire-detail', params: { id: shown.id } }" size="lg">
+            <BaseButton :to="{ name: 'fire-detail', params: { code: caseCode(shown.id) } }" size="lg">
               Bekijk details
               <ArrowRight aria-hidden="true" />
             </BaseButton>

@@ -30,4 +30,18 @@ class SparqlClient
             $bindings,
         );
     }
+
+    /**
+     * Een CONSTRUCT-query. Die geeft triples terug, in het formaat dat je vraagt:
+     * text/turtle, application/ld+json of application/n-triples. Comunica zet ze om.
+     */
+    public function construct(string $query, string $format): string
+    {
+        return Http::asForm()
+            ->accept($format)
+            ->timeout(15)
+            ->post(config('wildfire.sparql_endpoint'), ['query' => $query])
+            ->throw()
+            ->body();
+    }
 }

@@ -24,5 +24,6 @@ class AppServiceProvider extends ServiceProvider
     {
         // Alle API-routes: max 60 aanvragen per minuut per IP-adres.
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
+        RateLimiter::for('webmention', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
     }
 }

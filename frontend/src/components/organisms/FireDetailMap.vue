@@ -7,16 +7,11 @@ import Feature from 'ol/Feature'
 import OlMap from 'ol/Map'
 import View from 'ol/View'
 import { Attribution, ScaleLine } from 'ol/control'
-import { createEmpty, extend, isEmpty } from 'ol/extent'
-import GeoJSON from 'ol/format/GeoJSON'
 import Point from 'ol/geom/Point'
-import { circular } from 'ol/geom/Polygon'
 import { defaults as defaultInteractions } from 'ol/interaction/defaults'
 import VectorLayer from 'ol/layer/Vector'
-import VectorImageLayer from 'ol/layer/VectorImage'
 import { fromLonLat } from 'ol/proj'
 import VectorSource from 'ol/source/Vector'
-import { Stroke, Style } from 'ol/style'
 import BaseIconButton from '@/components/atoms/BaseIconButton.vue'
 import {
   ANIMATION_DURATION,
@@ -30,10 +25,8 @@ import {
 } from '@/constants/map'
 import { applyLayerVisibility, createMapLayers, layerStack } from '@/helpers/map/layers'
 import { animationDuration } from '@/helpers/motion'
-import { AREA_IMAGE_RATIO, fireAreaStyle, fireFlameStyle } from '@/lib/fireCases'
+import { fireFlameStyle } from '@/lib/fireCases'
 import type { FireDetail } from '@/types/fireDetail'
-
-const CIRCLE_POINTS = 64
 
 const props = defineProps<{
   fire: FireDetail
@@ -41,95 +34,27 @@ const props = defineProps<{
 
 const container = useTemplateRef<HTMLDivElement>('container')
 const layers = createMapLayers()
-const areas = new VectorSource()
-const history = new VectorSource()
 const flames = new VectorSource()
 let map: OlMap | null = null
 
-const historyStyle = new Style({
-  stroke: new Stroke({ color: '#5f574f', width: 1.5, lineDash: [4, 4] }),
-})
-
-function readGeometry(geometry: object) {
-  return new GeoJSON().readGeometry(geometry, {
-    dataProjection: 'EPSG:4326',
-    featureProjection: 'EPSG:3857',
-  })
-}
-
-function flamePosition(fire: FireDetail): [number, number] | undefined {
-  return (
-    fire.location?.ignition_point?.coordinates ??
-    fire.location?.exact_location.coordinates ??
-    fire.public_area?.center.coordinates
-  )
-}
-
+// Zet het vlammetje op de plaats van de brand en zoom ernaartoe.
 function showFire(fire: FireDetail): void {
-  areas.clear(true)
-  history.clear(true)
   flames.clear(true)
-
-  if (fire.public_area) {
-    const zone = circular(
-      fire.public_area.center.coordinates,
-      fire.public_area.radius_m,
-      CIRCLE_POINTS,
-    )
-
-    areas.addFeature(
-      new Feature({
-        geometry: zone.transform('EPSG:4326', 'EPSG:3857'),
-        radius_m: fire.public_area.radius_m,
-      }),
-    )
-  }
-
-  for (const perimeter of fire.perimeters ?? []) {
-    if (!perimeter.perimeter) continue
-
-    const geometry = readGeometry(perimeter.perimeter)
-
-    if (!geometry) continue
-
-    const feature = new Feature({ geometry })
-
-    if (perimeter.is_current) {
-      areas.addFeature(feature)
-    } else {
-      history.addFeature(feature)
-    }
-  }
-
-  const position = flamePosition(fire)
-
-  if (position) {
-    // Zonder exacte locatie staat het vlammetje in het midden van de publieke zone (radius_m).
-    const zone = fire.location ? undefined : fire.public_area?.radius_m
-
-    flames.addFeature(
-      new Feature({
-        geometry: new Point(fromLonLat(position)),
-        status: fire.status,
-        radius_m: zone,
-      }),
-    )
-  }
+  flames.addFeature(
+    new Feature({
+      geometry: new Point(fromLonLat(fire.location.coordinates)),
+      status: fire.status,
+    }),
+  )
 
   fit(false)
 }
 
 function fit(animate = true): void {
   const view = map?.getView()
-  const extent = createEmpty()
+  const extent = flames.getExtent()
 
-  for (const source of [areas, flames]) {
-    const sourceExtent = source.getExtent()
-
-    if (sourceExtent && !source.isEmpty()) extend(extent, sourceExtent)
-  }
-
-  if (!view || isEmpty(extent)) return
+  if (!view || !extent || flames.isEmpty()) return
 
   view.fit(extent, {
     padding: Array(4).fill(FIRE_PADDING),
@@ -158,8 +83,6 @@ onMounted(() => {
     interactions: defaultInteractions({ mouseWheelZoom: false }),
     layers: [
       ...layerStack(layers),
-      new VectorLayer({ source: history, style: historyStyle }),
-      new VectorImageLayer({ source: areas, style: fireAreaStyle, imageRatio: AREA_IMAGE_RATIO }),
       new VectorLayer({ source: flames, style: fireFlameStyle }),
     ],
     view: new View({

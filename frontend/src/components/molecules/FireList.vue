@@ -11,6 +11,7 @@ import { ref } from 'vue'
 import { vDropEmptyAttrs } from '@/directives/dropEmptyAttrs'
 import BaseSelect from '@/components/atoms/BaseSelect.vue'
 import { SORT_OPTIONS, STATUS_OPTIONS } from '@/constants/filters'
+import { caseCode } from '@/helpers/caseCode'
 import { formatArea, formatDate } from '@/helpers/format'
 import type { FireStatus, SortOption } from '@/types/filters'
 import type { FireListItem } from '@/types/fires'
@@ -60,7 +61,7 @@ function statusLabel(status: FireStatus): string {
       <ul v-else class="fire-list_items" tabindex="0" aria-label="Gefilterde branden">
         <li v-for="fire in fires" :key="fire.id" class="fire-list_item">
           <span class="fire-list_main">
-            <RouterLink :to="{ name: 'fire-detail', params: { id: fire.id } }">
+            <RouterLink :to="{ name: 'fire-detail', params: { code: caseCode(fire.id) } }">
               <strong>{{ fire.case_code }}</strong>
             </RouterLink>
             <span>{{ fire.municipality.name }}</span>

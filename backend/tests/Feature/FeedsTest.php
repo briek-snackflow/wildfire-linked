@@ -84,7 +84,7 @@ it('writes every feed as RSS 2.0', function () {
         ->and((string) $rss['version'])->toBe('2.0')
         ->and((string) $rss->channel->title)->toBe('Natuurbranden in Limburg | Wildfire Cases Linked')
         ->and((string) $rss->channel->item->title)->toBe('Heidebrand Genk (WF000201)')
-        ->and((string) $rss->channel->item->link)->toBe('http://localhost:5180/branden/201')
+        ->and((string) $rss->channel->item->link)->toBe('http://localhost:5180/brand/WF000201')
         ->and((string) $rss->channel->item->guid)->toBe('https://wildfire.example/brand/WF000201')
         ->and((string) $rss->channel->item->pubDate)->toBe('Tue, 14 Jul 2026 15:30:00 +0200');
 

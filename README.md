@@ -53,7 +53,7 @@ In `queries/` staan vijf voorbeeldquery's, elk met uitleg bovenaan:
 sh scripts/query.sh queries/01-tellen.rq
 ```
 
-Comunica heeft geen eigen opslag. Bij elke query leest het de vijf bestanden uit de pod en zoekt
+Comunica heeft geen eigen opslag. Bij elke query leest het de zes bestanden uit de pod en zoekt
 het daarin. Wat in de pod staat, is dus meteen wat je terugkrijgt.
 
 Een eigen query proberen zonder bestand:
@@ -77,6 +77,42 @@ http://localhost:5180/feeds, bv. http://localhost:5180/feeds/provincie/limburg.x
 
 Een feed wordt enkel opnieuw gemaakt als er iets verandert. Een feedlezer die elke paar minuten kijkt,
 kost zo niets: geen PHP en geen SPARQL, enkel een bestand.
+
+## Brandpagina's en linked data
+
+Elke brand heeft één adres, bv. http://localhost:5180/brand/WF000042. Wat je krijgt, hangt af van
+de Accept-header:
+
+```sh
+curl -H 'Accept: text/turtle' http://localhost:5180/brand/WF000042
+curl -H 'Accept: application/ld+json' http://localhost:5180/brand/WF000042
+```
+
+Een browser vraagt HTML en krijgt de pagina. Gemeenten, provincies en gewesten zijn met
+`owl:sameAs` gekoppeld aan Wikidata.
+
+## Webmention
+
+Linkt een andere site naar een brand, dan kan ze dat melden:
+
+```sh
+curl -X POST http://localhost:5180/api/webmention \
+  --data-urlencode 'source=https://jouw.site/blog' \
+  --data-urlencode 'target=http://localhost:5180/brand/WF000042'
+```
+
+De backend haalt de bron op en kijkt of de link er echt in staat. Klopt dat, dan komt de vermelding
+in `mentions.ttl` in de pod en staat ze op de brandpagina. Interne adressen (127.0.0.1, 10.x,
+192.168.x, de pod) worden nooit opgehaald.
+
+Om te testen zonder eigen website kan je httpbin.org gebruiken als bron. Die geeft de HTML terug die
+je in de URL zet:
+
+```sh
+HTML='<html><head><title>Testblog</title></head><body><a href="http://localhost:5180/brand/WF000042">brand</a></body></html>'
+SRC="https://httpbin.org/base64/$(printf '%s' "$HTML" | base64 | tr -d '\n' | tr '+/' '-_')"
+curl -X POST http://localhost:5180/api/webmention --data-urlencode "source=$SRC" --data-urlencode 'target=http://localhost:5180/brand/WF000042'
+```
 
 ## Testen
 

@@ -58,3 +58,14 @@ it('only gives the causes, not the vegetation, although both are skos:Concepts',
     expect((new FireQueryBuilder)->causes())
         ->toContain('skos:inScheme <https://wildfire.example/oorzaken>');
 });
+
+it('asks the whole graph of one fire, each part in its own UNION', function () {
+    $query = (new FireQueryBuilder)->brand('WF000042');
+
+    expect($query)
+        ->toContain('CONSTRUCT {')
+        ->toContain('?brand dct:identifier "WF000042" .')
+        ->toContain('owl:sameAs ?wikidata')
+        ->toContain('?vermelding schema:mentions ?brand')
+        ->and(substr_count($query, 'UNION'))->toBe(3);
+});

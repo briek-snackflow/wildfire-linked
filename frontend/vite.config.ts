@@ -22,6 +22,13 @@ export default defineConfig({
     // daarom gaan enkel de adressen die eindigen op .xml naar de backend.
     proxy: {
       '/api': process.env.BACKEND_URL ?? 'http://localhost:8000',
+      // Content negotiation op /brand/WF000042: een browser (Accept: text/html) krijgt de Vue-pagina,
+      // al de rest (Turtle, JSON-LD, curl) gaat naar BrandController in de backend.
+      // In productie doet de webserver (bv. nginx) hetzelfde.
+      '/brand/': {
+        target: process.env.BACKEND_URL ?? 'http://localhost:8000',
+        bypass: (request) => (request.headers.accept?.includes('text/html') ? '/index.html' : undefined),
+      },
       '^/feeds/.+\\.xml$': process.env.BACKEND_URL ?? 'http://localhost:8000',
     },
   },

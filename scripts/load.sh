@@ -13,3 +13,9 @@ for file in vocab causes vegetation places fires; do
         --data-binary "@$DATA/$file.ttl"
     echo "in de pod: $POD/$file.ttl"
 done
+
+# De Webmentions staan in mentions.ttl. Die mag load.sh niet overschrijven, dus enkel aanmaken als
+# het bestand er nog niet is. If-None-Match: * betekent "enkel als er nog niets staat" (anders 412).
+status=$(curl --silent -o /dev/null -w '%{http_code}' -X PUT "$POD/mentions.ttl" \
+    -H 'Content-Type: text/turtle' -H 'If-None-Match: *' --data-binary '')
+[ "$status" = 412 ] && echo "bleef staan: $POD/mentions.ttl" || echo "in de pod: $POD/mentions.ttl (leeg)"

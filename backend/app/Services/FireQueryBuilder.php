@@ -18,6 +18,7 @@ class FireQueryBuilder
         PREFIX geo:       <http://www.opengis.net/ont/geosparql#>
         PREFIX dct:       <http://purl.org/dc/terms/>
         PREFIX skos:      <http://www.w3.org/2004/02/skos/core#>
+        PREFIX owl:       <http://www.w3.org/2002/07/owl#>
         SPARQL;
 
     /**
@@ -147,13 +148,19 @@ class FireQueryBuilder
     public function fire(string $code): string
     {
         return self::PREFIXES."\n\n".<<<SPARQL
-            SELECT ?name ?start ?end ?ha ?wkt ?plaats ?gemeente ?provincie ?provincieNaam ?gewest WHERE {
+            SELECT ?name ?start ?end ?ha ?wkt ?plaats ?gemeente ?wikidata ?provincie ?provincieNaam ?gewest ?vegetatie ?vegetatieNaam WHERE {
               ?brand dct:identifier "{$code}" ;
                      schema:name ?name ;
                      schema:startDate ?start ;
                      wf:areaHa ?ha ;
                      schema:location ?plaats ;
                      geo:hasGeometry/geo:asWKT ?wkt .
+              OPTIONAL {
+                ?brand wf:vegetation ?vegetatie .
+                ?vegetatie skos:prefLabel ?vegetatieNaam .
+                FILTER (LANG(?vegetatieNaam) = "nl")
+              }
+              OPTIONAL { ?plaats owl:sameAs ?wikidata }
               ?plaats schema:name ?gemeente ;
                       schema:containedInPlace+ ?regio .
               ?regio dct:identifier ?gewest .
@@ -163,6 +170,55 @@ class FireQueryBuilder
                 FILTER (STRSTARTS(STR(?provincie), STR(provincie:)))
               }
               OPTIONAL { ?brand schema:endDate ?end }
+            }
+            SPARQL;
+    }
+
+    // De webpagina's die naar één brand verwijzen, binnengekomen als Webmention (zie MentionStore).
+    public function mentions(string $code): string
+    {
+        return self::PREFIXES."\n\n".<<<SPARQL
+            SELECT ?bron ?titel ?datum WHERE {
+              ?brand dct:identifier "{$code}" .
+              ?vermelding schema:mentions ?brand ;
+                          schema:url ?bron ;
+                          schema:name ?titel ;
+                          schema:dateModified ?datum .
+            }
+            ORDER BY DESC(?datum)
+            SPARQL;
+    }
+
+    /**
+     * Alles over één brand als graaf, voor de brandpagina in Turtle of JSON-LD.
+     * Een CONSTRUCT geeft triples terug in plaats van een tabel. Elk deel staat in een eigen UNION,
+     * anders vermenigvuldigen de resultaten zich (elke eigenschap maal elke vermelding).
+     */
+    public function brand(string $code): string
+    {
+        return self::PREFIXES."\n\n".<<<SPARQL
+            CONSTRUCT {
+              ?brand ?p ?o .
+              ?geometrie ?gp ?go .
+              ?plaats schema:name ?plaatsNaam ;
+                      owl:sameAs ?wikidata .
+              ?vermelding ?vp ?vo .
+            }
+            WHERE {
+              ?brand dct:identifier "{$code}" .
+              {
+                ?brand ?p ?o .
+              } UNION {
+                ?brand geo:hasGeometry ?geometrie .
+                ?geometrie ?gp ?go .
+              } UNION {
+                ?brand schema:location ?plaats .
+                ?plaats schema:name ?plaatsNaam .
+                OPTIONAL { ?plaats owl:sameAs ?wikidata }
+              } UNION {
+                ?vermelding schema:mentions ?brand ;
+                            ?vp ?vo .
+              }
             }
             SPARQL;
     }

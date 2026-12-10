@@ -21,7 +21,7 @@ class FireCaseController extends Controller
     // frontend kan tonen welke SPARQL er achter de kaart zit.
     public function geojson(FireCaseFilterRequest $request): JsonResponse
     {
-        /** @var array{year?: int|string, from?: string, to?: string, region?: list<string>, province?: string, municipality?: string, cause?: string, min_area?: int|float|string, max_area?: int|float|string} $filters */
+        /** @var array{year?: int|string, from?: string, to?: string, region?: list<string>, province?: string, municipality?: string, cause?: string, vegetation?: string, min_area?: int|float|string, max_area?: int|float|string} $filters */
         $filters = $request->validated();
         $query = $this->queries->fires($filters);
 
@@ -46,7 +46,7 @@ class FireCaseController extends Controller
         ]);
     }
 
-    // Eén brand. Het id in de URL is het nummer uit de code: 42 is WF000042.
+    // Eén brand voor de brandpagina. Het id in de URL is het nummer uit de code: 42 is WF000042.
     public function show(int $id): JsonResponse
     {
         $code = sprintf('WF%06d', $id);
@@ -56,45 +56,40 @@ class FireCaseController extends Controller
             return response()->json(['message' => 'Deze brand bestaat niet.'], 404);
         }
 
-        $point = $this->point($row['wkt']);
         $province = isset($row['provincie'])
             ? ['id' => $this->slug($row['provincie']), 'name' => $row['provincieNaam']]
             : null;
 
-        // Hetzelfde formaat als in het teamproject, zodat de detailpagina blijft werken.
-        // Wat niet in onze data zit (zone, schade, kenmerken, ...) is leeg.
+        // Enkel wat echt in de linked data zit. De velden uit het teamproject die hier altijd leeg
+        // waren (zone, schade, kenmerken, bronnen, ...) zijn weg.
         return response()->json(['data' => [
             'id' => $id,
             'case_code' => $code,
+            'uri' => "https://wildfire.example/brand/{$code}",
             'name' => $row['name'],
             'detected_at' => $row['start'],
+            'ended_at' => $row['end'] ?? null,
             'year' => (int) substr($row['start'], 0, 4),
             'status' => $this->status($row),
             'area_ha' => $row['ha'],
-            'is_management_fire' => false,
+            'location' => $this->point($row['wkt']),
             'municipality' => [
                 'id' => $this->slug($row['plaats']),
                 'name' => $row['gemeente'],
                 'region' => $row['gewest'],
                 'province' => $province,
-                'emergency_zone' => null,
+                // owl:sameAs uit places.ttl, bv. http://www.wikidata.org/entity/Q189692.
+                'wikidata' => $row['wikidata'] ?? null,
             ],
-            'assessment' => [
-                'started_at' => $row['start'],
-                'ended_at' => $row['end'] ?? null,
-                'infrastructure_damage' => null,
-                'scorch_height_m' => null,
-                'cause_certainty' => null,
-                'cause' => $this->cause($code),
-            ],
-            'characteristics' => [],
-            'sources' => [],
-            'location' => [
-                'exact_location' => $point,
-                'location_qa_status' => 'not_applicable',
-                'ignition_point' => $point,
-                'ignition_certainty' => 'unknown',
-            ],
+            'cause' => $this->cause($code),
+            'vegetation' => isset($row['vegetatie'])
+                ? ['id' => $this->slug($row['vegetatie']), 'name' => $row['vegetatieNaam']]
+                : null,
+            'mentions' => array_map(fn (array $mention) => [
+                'source' => $mention['bron'],
+                'title' => $mention['titel'],
+                'received_at' => $mention['datum'],
+            ], $this->sparql->select($this->queries->mentions($code))),
         ]]);
     }
 

@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { flushPromises, mount } from '@vue/test-utils'
+import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import FireList from '../FireList.vue'
 import type { FireListItem } from '@/types/fires'
 
 const fire: FireListItem = {
-  id: 1,
-  case_code: 'BE260001',
+  id: 42,
+  case_code: 'WF000042',
   detected_at: '2026-07-14T14:30:00+02:00',
   status: 'registered',
   municipality: { name: 'Lochristi' },
@@ -31,10 +31,22 @@ describe('FireList', () => {
 
     expect(wrapper.find('button').attributes('aria-expanded')).toBe('true')
     expect(wrapper.find('label').text()).toBe('Sorteren op')
-    expect(wrapper.text()).toContain('BE260001')
+    expect(wrapper.text()).toContain('WF000042')
     expect(wrapper.text()).toContain('Lochristi')
     expect(wrapper.text()).toContain('12,5 ha')
     expect(wrapper.text()).toContain('Einde onbekend')
+  })
+
+  it('links every fire to its page with the code in the address', () => {
+    const wrapper = mount(FireList, {
+      props: { sort: '-detected_at', fires: [fire] },
+      global: { stubs: { RouterLink: RouterLinkStub } },
+    })
+
+    expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({
+      name: 'fire-detail',
+      params: { code: 'WF000042' },
+    })
   })
 
   it('passes the chosen sorting on', async () => {

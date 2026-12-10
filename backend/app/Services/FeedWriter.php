@@ -149,12 +149,11 @@ class FeedWriter
         $xml->endElement();
 
         foreach ($rows as $row) {
-            $id = (int) substr($row['code'], 2);
             $area = number_format((float) $row['ha'], 2, ',', '.');
 
             $xml->startElement('item');
             $xml->writeElement('title', "{$row['name']} ({$row['code']})");
-            $xml->writeElement('link', "{$site}/branden/{$id}");
+            $xml->writeElement('link', "{$site}/brand/{$row['code']}");
             $xml->writeElement('description', "Een brand in {$row['gemeente']} van {$area} ha. Vegetatie: {$row['vegetatie']}. Oorzaak: {$row['oorzaak']}.");
             $xml->writeElement('pubDate', (new DateTimeImmutable($row['start']))->format(DATE_RSS));
             $xml->writeElement('category', $row['vegetatie']);

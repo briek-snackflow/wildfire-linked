@@ -2,8 +2,8 @@
 import { ArrowLeft, ExternalLink } from '@lucide/vue'
 import { useQuery } from '@pinia/colada'
 import { storeToRefs } from 'pinia'
-import { Separator, VisuallyHidden } from 'reka-ui'
-import { computed, watch } from 'vue'
+import { VisuallyHidden } from 'reka-ui'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseSkeleton from '@/components/atoms/BaseSkeleton.vue'
@@ -15,33 +15,28 @@ import FireAreaComparison from '@/components/organisms/FireAreaComparison.vue'
 import FireDetailMap from '@/components/organisms/FireDetailMap.vue'
 import FireMonthChart from '@/components/organisms/FireMonthChart.vue'
 import NotFoundPage from '@/pages/NotFoundPage.vue'
-import {
-  CERTAINTY_OPTIONS,
-  PERIMETER_SOURCE_OPTIONS,
-  QA_OPTIONS,
-  REGION_OPTIONS,
-  STATUS_OPTIONS,
-} from '@/constants/filters'
-import {
-  daysSince,
-  isWebLink,
-  localLabel,
-  optionLabel,
-  perimeterLengthKm,
-  UNKNOWN,
-  yesNoLabel,
-} from '@/helpers/fireDetail'
+import { REGION_OPTIONS, STATUS_OPTIONS } from '@/constants/filters'
+import { caseNumber } from '@/helpers/caseCode'
+import { daysSince, isWebLink, localLabel, optionLabel, UNKNOWN } from '@/helpers/fireDetail'
 import { formatArea, formatDate } from '@/helpers/format'
 import { fetchFireCases, fireListItems } from '@/lib/fireCases'
 import { fetchFireDetail } from '@/lib/fireDetail'
 import { useLocaleStore } from '@/stores/locale'
-import type { FireCharacteristic, Labels } from '@/types/fireDetail'
+import type { Labels } from '@/types/fireDetail'
+
+// De formaten waarin het adres van de brand ook data geeft.
+const RDF_FORMATS = [
+  { label: 'Turtle', type: 'text/turtle' },
+  { label: 'JSON-LD', type: 'application/ld+json' },
+] as const
+
+type RdfFormat = (typeof RDF_FORMATS)[number]
 
 const route = useRoute()
 const { locale } = storeToRefs(useLocaleStore())
-const number = new Intl.NumberFormat('nl-BE', { maximumFractionDigits: 1 })
 
-const id = computed(() => Number(route.params.id))
+// In de URL staat de code (WF000042), de API werkt met het nummer (42).
+const id = computed(() => caseNumber(String(route.params.code)))
 
 const { data: fire, status } = useQuery({
   key: () => ['fire-detail', id.value],
@@ -56,21 +51,19 @@ const { data: collection } = useQuery({
 const fires = computed(() => (collection.value ? fireListItems(collection.value, 'area_ha') : []))
 
 watch(fire, (current) => {
-  if (current) document.title = `Brand ${current.case_code} | WildFireViewer`
+  if (current) document.title = `${current.name} | Wildfire Cases Linked`
 })
 
 function label(item: Labels): string {
   return localLabel(item, locale.value)
 }
 
-function dateTime(iso: string | null | undefined, withTime = true): string {
+function dateTime(iso: string | null): string {
   if (!iso) return UNKNOWN
 
-  const date = new Date(iso)
+  const time = new Date(iso).toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' })
 
-  return withTime
-    ? `${formatDate(iso)} om ${date.toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' })}`
-    : formatDate(iso)
+  return `${formatDate(iso)} om ${time}`
 }
 
 const statusLabel = computed(() => optionLabel(STATUS_OPTIONS, fire.value?.status))
@@ -86,18 +79,14 @@ const place = computed(() => {
   return `${area} · ${regionLabel.value}`
 })
 
-const currentPerimeter = computed(() =>
-  fire.value?.perimeters?.find((perimeter) => perimeter.is_current),
-)
-
 const area = computed<number | null>(() => {
-  const fromPerimeter = currentPerimeter.value?.area_ha
-  const fromMap = fires.value.find((item) => item.id === fire.value?.id)?.area_ha
+  const value = fire.value?.area_ha
 
-  if (fromPerimeter) return Number(fromPerimeter)
-
-  return fromMap ?? null
+  return value ? Number(value) : null
 })
+
+const areaLabel = computed(() => (area.value === null ? UNKNOWN : formatArea(area.value)))
+const vegetation = computed(() => fire.value?.vegetation?.name ?? UNKNOWN)
 
 const stats = computed(() => {
   const current = fire.value
@@ -105,40 +94,23 @@ const stats = computed(() => {
   if (!current) return []
 
   return [
-    ['Oppervlakte', area.value === null ? UNKNOWN : formatArea(area.value)],
+    ['Oppervlakte', areaLabel.value],
     ['Gevonden op', formatDate(current.detected_at)],
     ['Dagen geleden', String(daysSince(current.detected_at))],
-    ['Infrastructuurschade', yesNoLabel(current.assessment?.infrastructure_damage)],
+    ['Vegetatie', vegetation.value],
   ]
 })
 
 const locationFacts = computed<[string, string][]>(() => {
-  const current = fire.value
+  const municipality = fire.value?.municipality
 
-  if (!current) return []
+  if (!municipality) return []
 
-  const { municipality } = current
-  const facts: [string, string][] = [
+  return [
     ['Gemeente', municipality.name],
     ['Provincie', municipality.province?.name ?? UNKNOWN],
     ['Gewest', regionLabel.value],
-    ['Hulpverleningszone', municipality.emergency_zone?.name ?? UNKNOWN],
   ]
-
-  if (municipality.nis_code) facts.push(['NIS-code', municipality.nis_code])
-  if (current.country) facts.push(['Land', current.country === 'BE' ? 'België' : current.country])
-
-  if (current.location) {
-    facts.push(
-      ['Controle van de locatie', optionLabel(QA_OPTIONS, current.location.location_qa_status)],
-      [
-        'Zekerheid ontstekingspunt',
-        optionLabel(CERTAINTY_OPTIONS, current.location.ignition_certainty),
-      ],
-    )
-  }
-
-  return facts
 })
 
 const fireFacts = computed<[string, string][]>(() => {
@@ -146,77 +118,59 @@ const fireFacts = computed<[string, string][]>(() => {
 
   if (!current) return []
 
-  const assessment = current.assessment
-  const perimeter = currentPerimeter.value
-  const facts: [string, string][] = [
+  return [
     ['Gevonden', dateTime(current.detected_at)],
     ['Jaar', String(current.year)],
     ['Status', statusLabel.value],
-    ['Beheerbrand', current.is_management_fire ? 'Ja' : 'Nee'],
-    ['Begin', dateTime(assessment?.started_at, assessment?.start_time_known ?? false)],
-    ['Einde', dateTime(assessment?.ended_at, assessment?.end_time_known ?? false)],
+    ['Einde', dateTime(current.ended_at)],
+    ['Oppervlakte', areaLabel.value],
+    ['Vegetatie', vegetation.value],
   ]
-
-  if (current.perimeters) {
-    facts.push(['Perimeter', perimeter ? 'Ingetekend' : 'Nog niet ingetekend'])
-  }
-
-  if (perimeter?.area_ha) {
-    facts.push(['Oppervlakte (uit perimeter)', formatArea(Number(perimeter.area_ha))])
-  } else if (area.value !== null) {
-    facts.push(['Oppervlakte', formatArea(area.value)])
-  }
-
-  if (perimeter?.perimeter) {
-    facts.push(['Omtrek', `${number.format(perimeterLengthKm(perimeter.perimeter))} km`])
-  }
-
-  facts.push(
-    ['Schade aan infrastructuur', yesNoLabel(assessment?.infrastructure_damage)],
-    [
-      'Hoogste schroeiplek',
-      assessment?.scorch_height_m
-        ? `${number.format(Number(assessment.scorch_height_m))} m`
-        : UNKNOWN,
-    ],
-    ['Kenmerken beoordeeld', assessment?.characteristics_status === 'assessed' ? 'Ja' : 'Nog niet'],
-    ['Geregistreerd op', dateTime(assessment?.registered_on, false)],
-  )
-
-  return facts
 })
 
 const causeFacts = computed<[string, string][]>(() => {
-  const assessment = fire.value?.assessment
-  const cause = assessment?.cause
+  const cause = fire.value?.cause
 
   return [
     ['Oorzaak', cause ? label(cause) : UNKNOWN],
-    ['Code', cause?.code ?? UNKNOWN],
     ['Hoofdgroep', cause?.parent ? label(cause.parent) : UNKNOWN],
-    ['Zekerheid', optionLabel(CERTAINTY_OPTIONS, assessment?.cause_certainty)],
   ]
 })
 
-const characteristicGroups = computed(() => {
-  const groups = new Map<string, FireCharacteristic[]>()
+// Het adres van deze pagina. Dat is ook het adres waar een programma de data vindt.
+const pagePath = computed(() => `/brand/${fire.value?.case_code ?? ''}`)
+const pageUrl = computed(() => window.location.origin + pagePath.value)
 
-  for (const characteristic of fire.value?.characteristics ?? []) {
-    const name = label(characteristic.category)
-    groups.set(name, [...(groups.get(name) ?? []), characteristic])
+const rdfFormat = shallowRef<RdfFormat | null>(null)
+const rdfText = ref('')
+const rdfFailed = ref(false)
+
+// Een klik in de browser vraagt HTML en krijgt dus deze pagina. Daarom halen we de data zelf op,
+// met de Accept-header van het gekozen formaat.
+async function showRdf(format: RdfFormat): Promise<void> {
+  rdfFormat.value = format
+  rdfText.value = ''
+  rdfFailed.value = false
+
+  try {
+    const response = await fetch(pagePath.value, { headers: { Accept: format.type } })
+
+    if (!response.ok) throw new Error('De data kon niet geladen worden.')
+
+    const text = await response.text()
+
+    if (rdfFormat.value === format) rdfText.value = text
+  } catch {
+    if (rdfFormat.value === format) rdfFailed.value = true
   }
+}
 
-  return [...groups.entries()]
+// Bij een andere brand hoort de data van de vorige niet meer.
+watch(id, () => {
+  rdfFormat.value = null
+  rdfText.value = ''
+  rdfFailed.value = false
 })
-
-const registrars = computed<[string, string][]>(() =>
-  [...(fire.value?.assessment?.registrars ?? [])]
-    .sort((a, b) => a.position - b.position)
-    .map((registrar, index) => [
-      index === 0 ? 'Hoofdregistrator' : `Registrator ${index + 1}`,
-      registrar.name,
-    ]),
-)
 </script>
 
 <template>
@@ -250,12 +204,10 @@ const registrars = computed<[string, string][]>(() =>
     </RouterLink>
 
     <header class="fire-page_head">
-      <h1 class="fire-page_title">{{ fire.case_code }}</h1>
+      <h1 class="fire-page_title">{{ fire.name }}</h1>
+      <p class="fire-page_code">{{ fire.case_code }}</p>
       <p class="fire-page_place">{{ place }}</p>
-      <div class="fire-page_badges">
-        <StatusBadge :status="fire.status" />
-        <span v-if="fire.is_management_fire" class="fire-page_chip">Beheerbrand</span>
-      </div>
+      <StatusBadge :status="fire.status" />
     </header>
 
     <dl class="fire-page_stats">
@@ -269,147 +221,91 @@ const registrars = computed<[string, string][]>(() =>
       <div class="fire-page_column">
         <DetailCard title="Locatie" :style="{ order: 1 }">
           <FactList :items="locationFacts" />
-
-          <template v-if="fire.location">
-            <CoordinateBox
-              label="GPS-coördinaten (WGS84)"
-              :coordinates="fire.location.exact_location.coordinates"
-            />
-            <CoordinateBox
-              v-if="fire.location.ignition_point"
-              label="Ontstekingspunt"
-              :coordinates="fire.location.ignition_point.coordinates"
-            />
-            <p v-else class="fire-page_note">Het ontstekingspunt is niet gekend.</p>
-          </template>
-
-          <p v-else class="fire-page_note">Van deze brand is geen locatie gekend.</p>
+          <CoordinateBox label="GPS-coördinaten (WGS84)" :coordinates="fire.location.coordinates" />
+          <a
+            v-if="isWebLink(fire.municipality.wikidata)"
+            :href="fire.municipality.wikidata"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="fire-page_link"
+          >
+            Gemeente op Wikidata
+            <ExternalLink aria-hidden="true" />
+            <VisuallyHidden>(opent in een nieuw venster)</VisuallyHidden>
+          </a>
         </DetailCard>
 
-        <DetailCard title="Brand" :style="{ order: 4 }">
+        <DetailCard title="Brand" :style="{ order: 3 }">
           <FactList :items="fireFacts" />
         </DetailCard>
 
-        <DetailCard title="Oorzaak" :style="{ order: 5 }">
+        <DetailCard title="Oorzaak" :style="{ order: 4 }">
           <FactList :items="causeFacts" />
         </DetailCard>
 
-        <DetailCard title="Kenmerken" :style="{ order: 6 }">
-          <p v-if="characteristicGroups.length === 0" class="fire-page_note">
-            Er zijn nog geen kenmerken van deze brand.
+        <DetailCard title="Vermeldingen" :style="{ order: 5 }">
+          <p v-if="fire.mentions.length === 0" class="fire-page_note">
+            Nog geen andere sites linken naar deze brand.
           </p>
-          <dl v-else class="fire-page_groups">
-            <div v-for="[category, items] in characteristicGroups" :key="category">
-              <dt>{{ category }}</dt>
-              <dd>
-                <ul class="fire-page_chips">
-                  <li v-for="item in items" :key="item.id" class="fire-page_chip">
-                    {{ label(item) }}
-                  </li>
-                </ul>
-              </dd>
-            </div>
-          </dl>
-        </DetailCard>
-
-        <DetailCard
-          v-if="fire.assessment && (fire.assessment.observations || registrars.length)"
-          title="Opmerkingen en registratie"
-          :style="{ order: 7 }"
-        >
-          <p v-if="fire.assessment.observations" class="fire-page_text">
-            {{ fire.assessment.observations }}
-          </p>
-          <Separator
-            v-if="fire.assessment.observations && registrars.length"
-            class="fire-page_separator"
-          />
-          <FactList v-if="registrars.length" :items="registrars" />
-        </DetailCard>
-
-        <DetailCard v-if="fire.perimeters" title="Perimeters" :style="{ order: 8 }">
-          <p v-if="fire.perimeters.length === 0" class="fire-page_note">
-            Er is nog geen perimeter ingetekend.
-          </p>
-          <div v-else class="fire-page_table" tabindex="0" role="region" aria-label="Perimeters">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Bron</th>
-                  <th scope="col" class="is-number">Oppervlakte</th>
-                  <th scope="col">Controle</th>
-                  <th scope="col">Toegevoegd</th>
-                  <th scope="col">Huidige</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="perimeter in fire.perimeters"
-                  :key="perimeter.id"
-                  :class="{ 'is-current': perimeter.is_current }"
-                >
-                  <td>
-                    {{ optionLabel(PERIMETER_SOURCE_OPTIONS, perimeter.source) }}
-                    <span v-if="perimeter.is_too_small" class="fire-page_flag">te klein</span>
-                  </td>
-                  <td class="is-number">
-                    {{ perimeter.area_ha ? formatArea(Number(perimeter.area_ha)) : UNKNOWN }}
-                  </td>
-                  <td>{{ optionLabel(QA_OPTIONS, perimeter.qa_status) }}</td>
-                  <td>{{ formatDate(perimeter.created_at) }}</td>
-                  <td>{{ perimeter.is_current ? 'Ja' : 'Nee' }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </DetailCard>
-
-        <DetailCard title="Bronnen en artikels" :style="{ order: 9 }">
-          <p v-if="fire.sources.length === 0" class="fire-page_note">
-            Er zijn nog geen bronnen of artikels bij deze brand.
-          </p>
-          <ul v-else class="fire-page_sources">
-            <li v-for="source in fire.sources" :key="source.id" class="fire-page_source">
-              <span class="fire-page_source-type">
-                {{ source.source_type ? label(source.source_type) : 'Bron' }}
-                <template v-if="source.published_on">
-                  · {{ formatDate(source.published_on) }}
-                </template>
-              </span>
+          <ul v-else class="fire-page_mentions">
+            <li v-for="mention in fire.mentions" :key="mention.source" class="fire-page_mention">
               <a
-                v-if="isWebLink(source.url)"
-                :href="source.url"
+                v-if="isWebLink(mention.source)"
+                :href="mention.source"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="fire-page_source-link"
+                class="fire-page_link"
               >
-                {{ source.title ?? 'Bekijk de bron' }}
+                {{ mention.title }}
                 <ExternalLink aria-hidden="true" />
                 <VisuallyHidden>(opent in een nieuw venster)</VisuallyHidden>
               </a>
-              <span v-else-if="source.title" class="fire-page_source-title">
-                {{ source.title }}
-              </span>
+              <span v-else class="fire-page_mention-title">{{ mention.title }}</span>
+              <span class="fire-page_mention-date">{{ formatDate(mention.received_at) }}</span>
             </li>
           </ul>
+          <p class="fire-page_note">
+            Linkt je eigen site naar deze pagina? Stuur dan een Webmention naar
+            <code>/api/webmention</code>, met als source je pagina en als target
+            <code>{{ pageUrl }}</code>
+          </p>
+        </DetailCard>
+
+        <DetailCard title="Als linked data" :style="{ order: 8 }">
+          <p class="fire-page_text">
+            Deze brand heeft een eigen adres in de data: <code>{{ fire.uri }}</code>
+          </p>
+          <p class="fire-page_note">
+            Het adres van deze pagina geeft ook de data zelf, aan een programma dat erom vraagt met
+            de Accept-header, bv. <code>curl -H "Accept: text/turtle" {{ pageUrl }}</code>
+          </p>
+          <div class="fire-page_formats" role="group" aria-label="Toon de data">
+            <BaseButton
+              v-for="format in RDF_FORMATS"
+              :key="format.type"
+              variant="secondary"
+              size="sm"
+              @click="showRdf(format)"
+            >
+              {{ format.label }}
+            </BaseButton>
+          </div>
+          <p v-if="rdfFailed" class="fire-page_note" role="alert">
+            De data kon niet geladen worden. Probeer het later opnieuw.
+          </p>
+          <details v-else-if="rdfFormat && rdfText" open class="fire-page_rdf">
+            <summary>{{ rdfFormat.label }} van {{ fire.case_code }}</summary>
+            <pre tabindex="0"><code>{{ rdfText }}</code></pre>
+          </details>
         </DetailCard>
       </div>
 
       <div class="fire-page_column">
-        <DetailCard
-          title="Op de kaart"
-          :style="{ order: 2 }"
-          :description="
-            fire.public_area
-              ? 'De brand ligt ergens in de gestippelde zone, niet noodzakelijk in het midden.'
-              : undefined
-          "
-        >
+        <DetailCard title="Op de kaart" :style="{ order: 2 }">
           <FireDetailMap :fire="fire" />
         </DetailCard>
 
-
-        <FireAreaComparison :fire-id="fire.id" :area="area" :fires="fires" :style="{ order: 11 }" />
+        <FireAreaComparison :fire-id="fire.id" :area="area" :fires="fires" :style="{ order: 6 }" />
 
         <FireMonthChart
           v-if="fire.municipality.province"
@@ -417,7 +313,7 @@ const registrars = computed<[string, string][]>(() =>
           :province-name="fire.municipality.province.name"
           :year="fire.year"
           :detected-at="fire.detected_at"
-          :style="{ order: 12 }"
+          :style="{ order: 7 }"
         />
       </div>
     </div>
@@ -464,16 +360,13 @@ const registrars = computed<[string, string][]>(() =>
     overflow-wrap: anywhere;
   }
 
+  &_code {
+    font-weight: $font-weight-bold;
+  }
+
   &_place {
     color: $color-text-muted;
   }
-
-  &_badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: spacing(2);
-  }
-
 
   &_stats {
     display: grid;
@@ -535,131 +428,22 @@ const registrars = computed<[string, string][]>(() =>
   &_note {
     color: $color-text-muted;
     @include text-style('small');
-  }
-
-
-  &_groups {
-    display: flex;
-    flex-direction: column;
-    gap: spacing(3);
-    margin: 0;
-
-    dt {
-      margin-bottom: spacing(1);
-      color: $color-text-muted;
-      @include text-style('small');
-    }
-
-    dd {
-      margin: 0;
-    }
-  }
-
-  &_chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: spacing(2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &_chip {
-    display: inline-flex;
-    align-items: center;
-    padding: spacing(1) spacing(3);
-    background-color: $color-surface;
-    border: 0.0625rem solid $color-border;
-    border-radius: $radius-pill;
-    @include text-style('small');
-    font-weight: $font-weight-medium;
+    overflow-wrap: anywhere;
   }
 
   &_text {
-    white-space: pre-line;
     @include text-style('small');
+    overflow-wrap: anywhere;
   }
 
-  &_separator {
-    height: 0.0625rem;
-    background-color: $color-border;
-  }
-
-  &_table {
-    overflow-x: auto;
-
-    &:focus-visible {
-      @include focus-ring;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      @include text-style('small');
-    }
-
-    th,
-    td {
-      padding: spacing(2);
-      text-align: left;
-      white-space: nowrap;
-      border-bottom: 0.0625rem solid $color-border;
-    }
-
-    th {
-      color: $color-text-muted;
-      font-weight: $font-weight-bold;
-    }
-
-    .is-number {
-      text-align: right;
-    }
-
-    .is-current td {
-      font-weight: $font-weight-bold;
-    }
-  }
-
-  &_flag {
-    margin-left: spacing(1);
-    padding: 0 spacing(2);
-    color: $color-warning;
-    font-size: 0.75rem;
-    border: 0.0625rem solid currentcolor;
-    border-radius: $radius-pill;
-  }
-
-  &_sources {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &_source {
-    display: flex;
-    flex-direction: column;
-    gap: spacing(1);
-    padding-block: spacing(3);
-
-    & + & {
-      border-top: 0.0625rem solid $color-border;
-    }
-  }
-
-  &_source-type {
-    color: $color-text-muted;
-    font-size: 0.75rem;
-    font-weight: $font-weight-bold;
-  }
-
-  &_source-link {
+  &_link {
     display: inline-flex;
     align-items: center;
+    align-self: flex-start;
     gap: spacing(1);
     color: $color-primary-dark;
     font-weight: $font-weight-bold;
+    overflow-wrap: anywhere;
 
     svg {
       flex-shrink: 0;
@@ -668,8 +452,64 @@ const registrars = computed<[string, string][]>(() =>
     }
   }
 
-  &_source-title {
+  &_mentions {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &_mention {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: spacing(1);
+    padding-block: spacing(3);
+
+    & + & {
+      border-top: 0.0625rem solid $color-border;
+    }
+  }
+
+  &_mention-title {
     font-weight: $font-weight-bold;
+  }
+
+  &_mention-date {
+    color: $color-text-muted;
+    font-size: 0.75rem;
+    font-weight: $font-weight-bold;
+  }
+
+  &_formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: spacing(2);
+  }
+
+  &_rdf {
+    min-width: 0;
+
+    summary {
+      cursor: pointer;
+      font-weight: $font-weight-bold;
+    }
+
+    pre {
+      max-height: 24rem;
+      margin-top: spacing(2);
+      padding: spacing(3);
+      overflow: auto;
+      background-color: $color-surface;
+      border: 0.0625rem solid $color-border;
+      border-radius: $radius-md;
+      @include text-style('small');
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+    }
   }
 
   &_loading {

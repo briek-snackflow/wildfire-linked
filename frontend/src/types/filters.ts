@@ -1,8 +1,5 @@
 export type Region = 'flanders' | 'wallonia' | 'brussels'
 export type FireStatus = 'found' | 'registered' | 'complete'
-export type Certainty = 'certain' | 'uncertain' | 'unknown'
-export type QaStatus = 'ok' | 'unknown' | 'not_applicable'
-export type PerimeterSource = 'bionamix' | 'hvz' | 'effis' | 'gpx' | 'unknown'
 
 export type PeriodPreset = 'all' | 'last30' | 'last90' | 'thisYear' | 'lastYear' | 'year' | 'custom'
 

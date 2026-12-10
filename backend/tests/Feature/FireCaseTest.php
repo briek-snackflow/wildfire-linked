@@ -88,19 +88,36 @@ it('gives one fire', function () {
             'provincie' => ['value' => 'https://wildfire.example/provincie/limburg'],
             'provincieNaam' => ['value' => 'Limburg'],
             'gewest' => ['value' => 'flanders'],
+            'wikidata' => ['value' => 'http://www.wikidata.org/entity/Q819164'],
+            'vegetatie' => ['value' => 'https://wildfire.example/vegetatie/heide'],
+            'vegetatieNaam' => ['value' => 'Heide'],
         ]]]])
         ->push(['results' => ['bindings' => [
             ['oorzaak' => ['value' => 'https://wildfire.example/oorzaak/sigaret'], 'begrip' => ['value' => 'https://wildfire.example/oorzaak/sigaret'], 'label' => ['value' => 'Sigaret'], 'taal' => ['value' => 'nl']],
             ['oorzaak' => ['value' => 'https://wildfire.example/oorzaak/sigaret'], 'begrip' => ['value' => 'https://wildfire.example/oorzaak/onvoorzichtigheid'], 'label' => ['value' => 'Onvoorzichtigheid'], 'taal' => ['value' => 'nl']],
-        ]]]);
+        ]]])
+        ->push(['results' => ['bindings' => [[
+            'bron' => ['value' => 'https://blog.example/heidebrand'],
+            'titel' => ['value' => 'Heidebrand in Hechtel-Eksel'],
+            'datum' => ['value' => '2026-12-10T10:00:00+01:00'],
+        ]]]]);
 
     $this->getJson('/api/v1/fire-cases/42')
         ->assertOk()
         ->assertJsonPath('data.case_code', 'WF000042')
         ->assertJsonPath('data.status', 'registered')
         ->assertJsonPath('data.municipality.province.name', 'Limburg')
-        ->assertJsonPath('data.assessment.cause.label_nl', 'Sigaret')
-        ->assertJsonPath('data.assessment.cause.parent.label_nl', 'Onvoorzichtigheid');
+        ->assertJsonPath('data.uri', 'https://wildfire.example/brand/WF000042')
+        ->assertJsonPath('data.location.coordinates', [5.34369, 51.12981])
+        ->assertJsonPath('data.municipality.wikidata', 'http://www.wikidata.org/entity/Q819164')
+        ->assertJsonPath('data.vegetation', ['id' => 'heide', 'name' => 'Heide'])
+        ->assertJsonPath('data.cause.label_nl', 'Sigaret')
+        ->assertJsonPath('data.cause.parent.label_nl', 'Onvoorzichtigheid')
+        ->assertJsonPath('data.mentions.0.source', 'https://blog.example/heidebrand')
+        ->assertJsonPath('data.mentions.0.title', 'Heidebrand in Hechtel-Eksel')
+        // De lege velden uit het teamproject zijn weg.
+        ->assertJsonMissingPath('data.assessment')
+        ->assertJsonMissingPath('data.characteristics');
 });
 
 it('says that an unknown fire does not exist', function () {

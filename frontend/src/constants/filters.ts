@@ -1,9 +1,6 @@
 import type {
-  Certainty,
   FireStatus,
-  PerimeterSource,
   PeriodPreset,
-  QaStatus,
   Region,
   SelectOption,
   SortOption,
@@ -54,30 +51,4 @@ export const STATUS_OPTIONS: SelectOption<FireStatus>[] = [
   { value: 'found', label: 'Te bevestigen' },
   { value: 'registered', label: 'Einde onbekend' },
   { value: 'complete', label: 'Geblust' },
-]
-
-export const CERTAINTY_OPTIONS: SelectOption<Certainty>[] = [
-  { value: 'certain', label: 'Zeker' },
-  { value: 'uncertain', label: 'Onzeker' },
-  { value: 'unknown', label: 'Onbekend' },
-]
-
-// Schade aan infrastructuur is ja/nee (#148). Een select werkt met tekst, dus 'yes' en 'no'.
-export const YES_NO_OPTIONS: SelectOption<'yes' | 'no'>[] = [
-  { value: 'yes', label: 'Ja' },
-  { value: 'no', label: 'Nee' },
-]
-
-export const PERIMETER_SOURCE_OPTIONS: SelectOption<PerimeterSource>[] = [
-  { value: 'bionamix', label: 'Bionamix' },
-  { value: 'hvz', label: 'Hulpverleningszone' },
-  { value: 'effis', label: 'EFFIS' },
-  { value: 'gpx', label: 'GPX van de overheid' },
-  { value: 'unknown', label: 'Onbekend' },
-]
-
-export const QA_OPTIONS: SelectOption<QaStatus>[] = [
-  { value: 'ok', label: 'In orde' },
-  { value: 'unknown', label: 'Onbekend' },
-  { value: 'not_applicable', label: 'Niet van toepassing' },
 ]

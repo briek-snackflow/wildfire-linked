@@ -14,172 +14,216 @@
 @prefix dct:        <http://purl.org/dc/terms/> .
 @prefix prov:       <http://www.w3.org/ns/prov#> .
 @prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix wd:         <http://www.wikidata.org/entity/> .
 @prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
 
 gewest:vlaanderen a schema:AdministrativeArea ;
     schema:name "Vlaanderen"@nl ;
+    owl:sameAs wd:Q9337 ;
     dct:identifier "flanders" .
 
 gewest:wallonie a schema:AdministrativeArea ;
     schema:name "Wallonië"@nl ;
+    owl:sameAs wd:Q231 ;
     dct:identifier "wallonia" .
 
 gewest:brussel a schema:AdministrativeArea ;
     schema:name "Brussel"@nl ;
+    owl:sameAs wd:Q240 ;
     dct:identifier "brussels" .
 
 provincie:antwerpen a schema:AdministrativeArea ;
     schema:name "Antwerpen"@nl ;
+    owl:sameAs wd:Q1116 ;
     schema:containedInPlace gewest:vlaanderen .
 
 provincie:limburg a schema:AdministrativeArea ;
     schema:name "Limburg"@nl ;
+    owl:sameAs wd:Q1095 ;
     schema:containedInPlace gewest:vlaanderen .
 
 provincie:vlaams-brabant a schema:AdministrativeArea ;
     schema:name "Vlaams-Brabant"@nl ;
+    owl:sameAs wd:Q1118 ;
     schema:containedInPlace gewest:vlaanderen .
 
 provincie:oost-vlaanderen a schema:AdministrativeArea ;
     schema:name "Oost-Vlaanderen"@nl ;
+    owl:sameAs wd:Q1114 ;
     schema:containedInPlace gewest:vlaanderen .
 
 provincie:west-vlaanderen a schema:AdministrativeArea ;
     schema:name "West-Vlaanderen"@nl ;
+    owl:sameAs wd:Q1113 ;
     schema:containedInPlace gewest:vlaanderen .
 
 provincie:henegouwen a schema:AdministrativeArea ;
     schema:name "Henegouwen"@nl ;
+    owl:sameAs wd:Q1129 ;
     schema:containedInPlace gewest:wallonie .
 
 provincie:luik a schema:AdministrativeArea ;
     schema:name "Luik"@nl ;
+    owl:sameAs wd:Q1127 ;
     schema:containedInPlace gewest:wallonie .
 
 provincie:luxemburg a schema:AdministrativeArea ;
     schema:name "Luxemburg"@nl ;
+    owl:sameAs wd:Q1126 ;
     schema:containedInPlace gewest:wallonie .
 
 provincie:namen a schema:AdministrativeArea ;
     schema:name "Namen"@nl ;
+    owl:sameAs wd:Q1125 ;
     schema:containedInPlace gewest:wallonie .
 
 provincie:waals-brabant a schema:AdministrativeArea ;
     schema:name "Waals-Brabant"@nl ;
+    owl:sameAs wd:Q1122 ;
     schema:containedInPlace gewest:wallonie .
 
 gem:kalmthout a schema:AdministrativeArea ;
     schema:name "Kalmthout"@nl ;
+    owl:sameAs wd:Q724777 ;
     schema:containedInPlace provincie:antwerpen .
 
 gem:brecht a schema:AdministrativeArea ;
     schema:name "Brecht"@nl ;
+    owl:sameAs wd:Q724131 ;
     schema:containedInPlace provincie:antwerpen .
 
 gem:mol a schema:AdministrativeArea ;
     schema:name "Mol"@nl ;
+    owl:sameAs wd:Q465710 ;
     schema:containedInPlace provincie:antwerpen .
 
 gem:retie a schema:AdministrativeArea ;
     schema:name "Retie"@nl ;
+    owl:sameAs wd:Q912062 ;
     schema:containedInPlace provincie:antwerpen .
 
 gem:balen a schema:AdministrativeArea ;
     schema:name "Balen"@nl ;
+    owl:sameAs wd:Q723651 ;
     schema:containedInPlace provincie:antwerpen .
 
 gem:herentals a schema:AdministrativeArea ;
     schema:name "Herentals"@nl ;
+    owl:sameAs wd:Q383723 ;
     schema:containedInPlace provincie:antwerpen .
 
 gem:genk a schema:AdministrativeArea ;
     schema:name "Genk"@nl ;
+    owl:sameAs wd:Q189692 ;
     schema:containedInPlace provincie:limburg .
 
 gem:lommel a schema:AdministrativeArea ;
     schema:name "Lommel"@nl ;
+    owl:sameAs wd:Q194366 ;
     schema:containedInPlace provincie:limburg .
 
 gem:hechtel-eksel a schema:AdministrativeArea ;
     schema:name "Hechtel-Eksel"@nl ;
+    owl:sameAs wd:Q819164 ;
     schema:containedInPlace provincie:limburg .
 
 gem:leopoldsburg a schema:AdministrativeArea ;
     schema:name "Leopoldsburg"@nl ;
+    owl:sameAs wd:Q736120 ;
     schema:containedInPlace provincie:limburg .
 
 gem:houthalen-helchteren a schema:AdministrativeArea ;
     schema:name "Houthalen-Helchteren"@nl ;
+    owl:sameAs wd:Q478795 ;
     schema:containedInPlace provincie:limburg .
 
 gem:zonhoven a schema:AdministrativeArea ;
     schema:name "Zonhoven"@nl ;
+    owl:sameAs wd:Q133769 ;
     schema:containedInPlace provincie:limburg .
 
 gem:maasmechelen a schema:AdministrativeArea ;
     schema:name "Maasmechelen"@nl ;
+    owl:sameAs wd:Q329633 ;
     schema:containedInPlace provincie:limburg .
 
 gem:peer a schema:AdministrativeArea ;
     schema:name "Peer"@nl ;
+    owl:sameAs wd:Q736085 ;
     schema:containedInPlace provincie:limburg .
 
 gem:diest a schema:AdministrativeArea ;
     schema:name "Diest"@nl ;
+    owl:sameAs wd:Q743236 ;
     schema:containedInPlace provincie:vlaams-brabant .
 
 gem:aarschot a schema:AdministrativeArea ;
     schema:name "Aarschot"@nl ;
+    owl:sameAs wd:Q273442 ;
     schema:containedInPlace provincie:vlaams-brabant .
 
 gem:tervuren a schema:AdministrativeArea ;
     schema:name "Tervuren"@nl ;
+    owl:sameAs wd:Q456544 ;
     schema:containedInPlace provincie:vlaams-brabant .
 
 gem:wachtebeke a schema:AdministrativeArea ;
     schema:name "Wachtebeke"@nl ;
+    owl:sameAs wd:Q696349 ;
     schema:containedInPlace provincie:oost-vlaanderen .
 
 gem:de-panne a schema:AdministrativeArea ;
     schema:name "De Panne"@nl ;
+    owl:sameAs wd:Q674954 ;
     schema:containedInPlace provincie:west-vlaanderen .
 
 gem:koksijde a schema:AdministrativeArea ;
     schema:name "Koksijde"@nl ;
+    owl:sameAs wd:Q465545 ;
     schema:containedInPlace provincie:west-vlaanderen .
 
 gem:watermaal-bosvoorde a schema:AdministrativeArea ;
     schema:name "Watermaal-Bosvoorde"@nl ;
+    owl:sameAs wd:Q272262 ;
     schema:containedInPlace gewest:brussel .
 
 gem:chimay a schema:AdministrativeArea ;
     schema:name "Chimay"@nl ;
+    owl:sameAs wd:Q95380 ;
     schema:containedInPlace provincie:henegouwen .
 
 gem:spa a schema:AdministrativeArea ;
     schema:name "Spa"@nl ;
+    owl:sameAs wd:Q39865 ;
     schema:containedInPlace provincie:luik .
 
 gem:waimes a schema:AdministrativeArea ;
     schema:name "Waimes"@nl ;
+    owl:sameAs wd:Q159961 ;
     schema:containedInPlace provincie:luik .
 
 gem:malmedy a schema:AdministrativeArea ;
     schema:name "Malmedy"@nl ;
+    owl:sameAs wd:Q159838 ;
     schema:containedInPlace provincie:luik .
 
 gem:bouillon a schema:AdministrativeArea ;
     schema:name "Bouillon"@nl ;
+    owl:sameAs wd:Q217216 ;
     schema:containedInPlace provincie:luxemburg .
 
 gem:bastogne a schema:AdministrativeArea ;
     schema:name "Bastenaken"@nl ;
+    owl:sameAs wd:Q34021 ;
     schema:containedInPlace provincie:luxemburg .
 
 gem:couvin a schema:AdministrativeArea ;
     schema:name "Couvin"@nl ;
+    owl:sameAs wd:Q326771 ;
     schema:containedInPlace provincie:namen .
 
 gem:ottignies a schema:AdministrativeArea ;
     schema:name "Ottignies-Louvain-la-Neuve"@nl ;
+    owl:sameAs wd:Q329642 ;
     schema:containedInPlace provincie:waals-brabant .

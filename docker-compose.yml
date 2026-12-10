@@ -58,6 +58,7 @@ services:
       http://localhost:3070/wildfire/vegetation.ttl
       http://localhost:3070/wildfire/places.ttl
       http://localhost:3070/wildfire/fires.ttl
+      http://localhost:3070/wildfire/mentions.ttl
       --port 3071 -i
     mem_limit: 1g
 

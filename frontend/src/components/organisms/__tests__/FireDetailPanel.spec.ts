@@ -12,7 +12,7 @@ const labels = (text: string) => ({
 
 const fire: FireListItem = {
   id: 19,
-  case_code: 'DEMO0019',
+  case_code: 'WF000019',
   detected_at: '2026-05-11T10:00:00.000000Z',
   status: 'registered',
   municipality: { name: 'Aarschot' },
@@ -21,33 +21,30 @@ const fire: FireListItem = {
 
 const detail = {
   id: 19,
-  case_code: 'DEMO0019',
-  detected_at: '2026-05-11T10:00:00.000000Z',
+  case_code: 'WF000019',
+  uri: 'https://wildfire.example/brand/WF000019',
+  name: 'Bosbrand Aarschot',
+  detected_at: '2026-05-11T10:00:00+02:00',
+  ended_at: null,
   year: 2026,
   status: 'registered',
-  is_management_fire: false,
+  area_ha: '47.53',
+  location: { type: 'Point', coordinates: [4.83, 50.98] },
   municipality: {
     id: 'aarschot',
     name: 'Aarschot',
     region: 'flanders',
     province: { id: 'vlaams-brabant', name: 'Vlaams-Brabant' },
-    emergency_zone: null,
+    wikidata: null,
   },
-  assessment: {
-    started_at: null,
-    ended_at: null,
-    infrastructure_damage: false,
-    scorch_height_m: null,
-    cause_certainty: null,
-    cause: {
-      id: 'bliksem',
-      code: 'bliksem',
-      ...labels('Bliksem'),
-      parent: { id: 'natuurlijk', code: 'natuurlijk', ...labels('Natuurlijk') },
-    },
+  cause: {
+    id: 'bliksem',
+    code: 'bliksem',
+    ...labels('Bliksem'),
+    parent: { id: 'natuurlijk', code: 'natuurlijk', ...labels('Natuurlijk') },
   },
-  characteristics: [],
-  sources: [],
+  vegetation: { id: 'naaldbos', name: 'Naaldbos' },
+  mentions: [],
 }
 
 const fetchMock = vi.fn<typeof fetch>()
@@ -85,16 +82,17 @@ describe('FireDetailPanel', () => {
     mountPanel()
 
     const dialog = document.querySelector('[role="dialog"]')
-    expect(dialog?.querySelector('h2')?.textContent).toContain('DEMO0019')
+    expect(dialog?.querySelector('h2')?.textContent).toContain('WF000019')
     expect(dialog?.querySelector('.status-badge')?.textContent).toContain('Einde onbekend')
     expect(facts()).toEqual([
       ['Gevonden op', '11 mei 2026'],
       ['Oppervlakte', '47,53 ha'],
       ['Gewest', ''],
+      ['Vegetatie', ''],
       ['Geblust op', ''],
       ['Oorzaak', ''],
     ])
-    expect(dialog?.querySelectorAll('dd .skeleton')).toHaveLength(3)
+    expect(dialog?.querySelectorAll('dd .skeleton')).toHaveLength(4)
     expect(dialog?.querySelector('.fire-panel_place .skeleton')).not.toBeNull()
     expect(dialog?.querySelector('[role="status"]')?.textContent).toContain('Meer gegevens laden')
   })
@@ -111,6 +109,7 @@ describe('FireDetailPanel', () => {
       ['Gevonden op', '11 mei 2026'],
       ['Oppervlakte', '47,53 ha'],
       ['Gewest', 'Vlaanderen'],
+      ['Vegetatie', 'Naaldbos'],
       ['Geblust op', 'Onbekend'],
       ['Oorzaak', 'Bliksem (natuurlijk)'],
     ])
@@ -124,8 +123,9 @@ describe('FireDetailPanel', () => {
         Response.json({
           data: {
             ...detail,
-            municipality: { ...detail.municipality, province: null, emergency_zone: null },
-            assessment: null,
+            municipality: { ...detail.municipality, province: null },
+            cause: null,
+            vegetation: null,
           },
         }),
       ),
@@ -140,7 +140,20 @@ describe('FireDetailPanel', () => {
       'Vlaanderen',
       'Onbekend',
       'Onbekend',
+      'Onbekend',
     ])
+  })
+
+  it('shows the day the fire was put out', async () => {
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(
+        Response.json({ data: { ...detail, ended_at: '2026-05-12T08:00:00+02:00' } }),
+      ),
+    )
+    mountPanel()
+    await flushPromises()
+
+    expect(facts()).toContainEqual(['Geblust op', '12 mei 2026'])
   })
 
   it('tells when the details could not be loaded', async () => {
@@ -158,7 +171,7 @@ describe('FireDetailPanel', () => {
 
     expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({
       name: 'fire-detail',
-      params: { id: 19 },
+      params: { code: 'WF000019' },
     })
 
     const zoom = [...document.querySelectorAll('button')].find((button) =>

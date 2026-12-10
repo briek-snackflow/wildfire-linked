@@ -100,6 +100,7 @@ class GenerateFires extends Command
         foreach (config('wildfire.regions') as $slug => $region) {
             $lines[] = "gewest:{$slug} a schema:AdministrativeArea ;";
             $lines[] = "    schema:name {$this->turtle->text($region['name'])} ;";
+            $lines[] = "    owl:sameAs wd:{$region['wikidata']} ;";
             $lines[] = "    dct:identifier \"{$region['code']}\" .";
             $lines[] = '';
         }
@@ -107,6 +108,7 @@ class GenerateFires extends Command
         foreach (config('wildfire.provinces') as $slug => $province) {
             $lines[] = "provincie:{$slug} a schema:AdministrativeArea ;";
             $lines[] = "    schema:name {$this->turtle->text($province['name'])} ;";
+            $lines[] = "    owl:sameAs wd:{$province['wikidata']} ;";
             $lines[] = "    schema:containedInPlace gewest:{$province['region']} .";
             $lines[] = '';
         }
@@ -119,6 +121,8 @@ class GenerateFires extends Command
 
             $lines[] = "gem:{$slug} a schema:AdministrativeArea ;";
             $lines[] = "    schema:name {$this->turtle->text($municipality['name'])} ;";
+            // Dezelfde gemeente in Wikidata. Zo is onze gem:genk gekoppeld aan alles wat Wikidata over Genk weet.
+            $lines[] = "    owl:sameAs wd:{$municipality['wikidata']} ;";
             $lines[] = "    schema:containedInPlace {$parent} .";
             $lines[] = '';
         }
