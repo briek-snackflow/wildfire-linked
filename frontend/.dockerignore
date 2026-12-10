@@ -1,0 +1,12 @@
+node_modules
+.pnpm-store
+dist
+dist-ssr
+coverage
+reports
+test-results
+playwright-report
+.vscode
+*.local
+Dockerfile
+.dockerignore

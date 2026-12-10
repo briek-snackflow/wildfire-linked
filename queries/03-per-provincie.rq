@@ -1,0 +1,16 @@
+# Hoeveel branden per provincie?
+# Leert: een pad over twee stappen. De brand ligt in een gemeente, de gemeente ligt in een provincie.
+# Een Brusselse gemeente ligt rechtstreeks in het gewest Brussel, dus dat komt hier ook als rij.
+
+PREFIX wf:     <https://wildfire.example/def#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?provincie (COUNT(?brand) AS ?aantal)
+WHERE {
+  ?brand a wf:Wildfire ;
+         schema:location ?gemeente .
+  ?gemeente schema:containedInPlace ?plaats .
+  ?plaats schema:name ?provincie .
+}
+GROUP BY ?provincie
+ORDER BY DESC(?aantal)

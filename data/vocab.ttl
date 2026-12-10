@@ -1,0 +1,38 @@
+# De eigen termen van Wildfire Cases Linked.
+# Alles wat al bestaat, komt uit schema.org, GeoSPARQL, Dublin Core, PROV en SKOS.
+# Hier staat enkel wat daar niet in zit: vier termen.
+
+@prefix wf:     <https://wildfire.example/def#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+
+<https://wildfire.example/def> a owl:Ontology ;
+    dct:title "Wildfire Cases Linked, eigen termen"@nl ;
+    dct:description "Vier termen voor natuurbranden, bovenop schema.org en GeoSPARQL."@nl .
+
+wf:Wildfire a owl:Class ;
+    rdfs:subClassOf schema:Event ;
+    rdfs:label "natuurbrand"@nl, "wildfire"@en ;
+    rdfs:comment "Een brand in de natuur, zoals op heide, in een bos of in de duinen."@nl .
+
+wf:areaHa a owl:DatatypeProperty ;
+    rdfs:domain wf:Wildfire ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "oppervlakte in hectare"@nl, "area in hectares"@en ;
+    rdfs:comment "Hoeveel hectare er verbrand is."@nl .
+
+wf:cause a owl:ObjectProperty ;
+    rdfs:domain wf:Wildfire ;
+    rdfs:range skos:Concept ;
+    rdfs:label "oorzaak"@nl, "cause"@en ;
+    rdfs:comment "De oorzaak van de brand, een begrip uit de lijst met oorzaken (causes.ttl)."@nl .
+
+wf:vegetation a owl:ObjectProperty ;
+    rdfs:domain wf:Wildfire ;
+    rdfs:range skos:Concept ;
+    rdfs:label "vegetatie"@nl, "vegetation"@en ;
+    rdfs:comment "Wat er brandde, zoals heide of bos, een begrip uit de lijst met vegetatie (vegetation.ttl)."@nl .

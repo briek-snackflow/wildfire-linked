@@ -1,0 +1,185 @@
+# Gewesten, provincies en gemeenten. Gemaakt door php artisan wildfire:generate.
+# Alle data is fictief.
+
+@prefix wf:         <https://wildfire.example/def#> .
+@prefix brand:      <https://wildfire.example/brand/> .
+@prefix geometrie:  <https://wildfire.example/geometrie/> .
+@prefix gem:        <https://wildfire.example/gemeente/> .
+@prefix provincie:  <https://wildfire.example/provincie/> .
+@prefix gewest:     <https://wildfire.example/gewest/> .
+@prefix oorzaak:    <https://wildfire.example/oorzaak/> .
+@prefix vegetatie:  <https://wildfire.example/vegetatie/> .
+@prefix schema:     <https://schema.org/> .
+@prefix geo:        <http://www.opengis.net/ont/geosparql#> .
+@prefix dct:        <http://purl.org/dc/terms/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+
+gewest:vlaanderen a schema:AdministrativeArea ;
+    schema:name "Vlaanderen"@nl ;
+    dct:identifier "flanders" .
+
+gewest:wallonie a schema:AdministrativeArea ;
+    schema:name "Wallonië"@nl ;
+    dct:identifier "wallonia" .
+
+gewest:brussel a schema:AdministrativeArea ;
+    schema:name "Brussel"@nl ;
+    dct:identifier "brussels" .
+
+provincie:antwerpen a schema:AdministrativeArea ;
+    schema:name "Antwerpen"@nl ;
+    schema:containedInPlace gewest:vlaanderen .
+
+provincie:limburg a schema:AdministrativeArea ;
+    schema:name "Limburg"@nl ;
+    schema:containedInPlace gewest:vlaanderen .
+
+provincie:vlaams-brabant a schema:AdministrativeArea ;
+    schema:name "Vlaams-Brabant"@nl ;
+    schema:containedInPlace gewest:vlaanderen .
+
+provincie:oost-vlaanderen a schema:AdministrativeArea ;
+    schema:name "Oost-Vlaanderen"@nl ;
+    schema:containedInPlace gewest:vlaanderen .
+
+provincie:west-vlaanderen a schema:AdministrativeArea ;
+    schema:name "West-Vlaanderen"@nl ;
+    schema:containedInPlace gewest:vlaanderen .
+
+provincie:henegouwen a schema:AdministrativeArea ;
+    schema:name "Henegouwen"@nl ;
+    schema:containedInPlace gewest:wallonie .
+
+provincie:luik a schema:AdministrativeArea ;
+    schema:name "Luik"@nl ;
+    schema:containedInPlace gewest:wallonie .
+
+provincie:luxemburg a schema:AdministrativeArea ;
+    schema:name "Luxemburg"@nl ;
+    schema:containedInPlace gewest:wallonie .
+
+provincie:namen a schema:AdministrativeArea ;
+    schema:name "Namen"@nl ;
+    schema:containedInPlace gewest:wallonie .
+
+provincie:waals-brabant a schema:AdministrativeArea ;
+    schema:name "Waals-Brabant"@nl ;
+    schema:containedInPlace gewest:wallonie .
+
+gem:kalmthout a schema:AdministrativeArea ;
+    schema:name "Kalmthout"@nl ;
+    schema:containedInPlace provincie:antwerpen .
+
+gem:brecht a schema:AdministrativeArea ;
+    schema:name "Brecht"@nl ;
+    schema:containedInPlace provincie:antwerpen .
+
+gem:mol a schema:AdministrativeArea ;
+    schema:name "Mol"@nl ;
+    schema:containedInPlace provincie:antwerpen .
+
+gem:retie a schema:AdministrativeArea ;
+    schema:name "Retie"@nl ;
+    schema:containedInPlace provincie:antwerpen .
+
+gem:balen a schema:AdministrativeArea ;
+    schema:name "Balen"@nl ;
+    schema:containedInPlace provincie:antwerpen .
+
+gem:herentals a schema:AdministrativeArea ;
+    schema:name "Herentals"@nl ;
+    schema:containedInPlace provincie:antwerpen .
+
+gem:genk a schema:AdministrativeArea ;
+    schema:name "Genk"@nl ;
+    schema:containedInPlace provincie:limburg .
+
+gem:lommel a schema:AdministrativeArea ;
+    schema:name "Lommel"@nl ;
+    schema:containedInPlace provincie:limburg .
+
+gem:hechtel-eksel a schema:AdministrativeArea ;
+    schema:name "Hechtel-Eksel"@nl ;
+    schema:containedInPlace provincie:limburg .
+
+gem:leopoldsburg a schema:AdministrativeArea ;
+    schema:name "Leopoldsburg"@nl ;
+    schema:containedInPlace provincie:limburg .
+
+gem:houthalen-helchteren a schema:AdministrativeArea ;
+    schema:name "Houthalen-Helchteren"@nl ;
+    schema:containedInPlace provincie:limburg .
+
+gem:zonhoven a schema:AdministrativeArea ;
+    schema:name "Zonhoven"@nl ;
+    schema:containedInPlace provincie:limburg .
+
+gem:maasmechelen a schema:AdministrativeArea ;
+    schema:name "Maasmechelen"@nl ;
+    schema:containedInPlace provincie:limburg .
+
+gem:peer a schema:AdministrativeArea ;
+    schema:name "Peer"@nl ;
+    schema:containedInPlace provincie:limburg .
+
+gem:diest a schema:AdministrativeArea ;
+    schema:name "Diest"@nl ;
+    schema:containedInPlace provincie:vlaams-brabant .
+
+gem:aarschot a schema:AdministrativeArea ;
+    schema:name "Aarschot"@nl ;
+    schema:containedInPlace provincie:vlaams-brabant .
+
+gem:tervuren a schema:AdministrativeArea ;
+    schema:name "Tervuren"@nl ;
+    schema:containedInPlace provincie:vlaams-brabant .
+
+gem:wachtebeke a schema:AdministrativeArea ;
+    schema:name "Wachtebeke"@nl ;
+    schema:containedInPlace provincie:oost-vlaanderen .
+
+gem:de-panne a schema:AdministrativeArea ;
+    schema:name "De Panne"@nl ;
+    schema:containedInPlace provincie:west-vlaanderen .
+
+gem:koksijde a schema:AdministrativeArea ;
+    schema:name "Koksijde"@nl ;
+    schema:containedInPlace provincie:west-vlaanderen .
+
+gem:watermaal-bosvoorde a schema:AdministrativeArea ;
+    schema:name "Watermaal-Bosvoorde"@nl ;
+    schema:containedInPlace gewest:brussel .
+
+gem:chimay a schema:AdministrativeArea ;
+    schema:name "Chimay"@nl ;
+    schema:containedInPlace provincie:henegouwen .
+
+gem:spa a schema:AdministrativeArea ;
+    schema:name "Spa"@nl ;
+    schema:containedInPlace provincie:luik .
+
+gem:waimes a schema:AdministrativeArea ;
+    schema:name "Waimes"@nl ;
+    schema:containedInPlace provincie:luik .
+
+gem:malmedy a schema:AdministrativeArea ;
+    schema:name "Malmedy"@nl ;
+    schema:containedInPlace provincie:luik .
+
+gem:bouillon a schema:AdministrativeArea ;
+    schema:name "Bouillon"@nl ;
+    schema:containedInPlace provincie:luxemburg .
+
+gem:bastogne a schema:AdministrativeArea ;
+    schema:name "Bastenaken"@nl ;
+    schema:containedInPlace provincie:luxemburg .
+
+gem:couvin a schema:AdministrativeArea ;
+    schema:name "Couvin"@nl ;
+    schema:containedInPlace provincie:namen .
+
+gem:ottignies a schema:AdministrativeArea ;
+    schema:name "Ottignies-Louvain-la-Neuve"@nl ;
+    schema:containedInPlace provincie:waals-brabant .

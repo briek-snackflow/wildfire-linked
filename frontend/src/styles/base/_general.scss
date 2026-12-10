@@ -1,0 +1,65 @@
+@use '../abstracts' as *;
+
+html {
+  scroll-padding-block: 5rem calc(10rem + var(--cookie-popup-space, 0rem));
+}
+
+body {
+  min-height: 100vh;
+  font-family: $font-family-base;
+  @include text-style('body');
+  color: $color-text;
+  background-color: $color-background;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
+
+main:focus,
+h1:focus {
+  outline: none;
+}
+
+h1 {
+  @include text-style('h1');
+}
+
+h2 {
+  @include text-style('h2');
+}
+
+h3 {
+  @include text-style('h3');
+}
+
+a {
+  color: $color-primary;
+
+  &:hover {
+    color: $color-primary-dark;
+  }
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

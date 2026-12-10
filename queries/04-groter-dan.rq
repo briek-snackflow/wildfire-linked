@@ -1,0 +1,17 @@
+# Welke branden zijn groter dan 10 hectare, en hoe lang duurden ze?
+# Leert: FILTER en OPTIONAL. Niet elke brand heeft een einddatum. Zonder OPTIONAL
+# zou een brand zonder schema:endDate helemaal uit het resultaat vallen.
+
+PREFIX wf:     <https://wildfire.example/def#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?naam ?start ?einde ?ha
+WHERE {
+  ?brand a wf:Wildfire ;
+         schema:name ?naam ;
+         schema:startDate ?start ;
+         wf:areaHa ?ha .
+  OPTIONAL { ?brand schema:endDate ?einde }
+  FILTER (?ha > 10)
+}
+ORDER BY DESC(?ha)

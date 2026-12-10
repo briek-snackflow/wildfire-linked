@@ -1,0 +1,9 @@
+# Hoeveel branden zijn er?
+# Leert: SELECT met COUNT. ?brand is een variabele, a wf:Wildfire zoekt alles van die klasse.
+
+PREFIX wf: <https://wildfire.example/def#>
+
+SELECT (COUNT(?brand) AS ?aantal)
+WHERE {
+  ?brand a wf:Wildfire .
+}

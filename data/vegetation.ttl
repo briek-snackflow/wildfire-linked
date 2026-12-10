@@ -1,0 +1,30 @@
+# De lijst met vegetatie, als SKOS. Zo werkt ook de lijst met oorzaken (causes.ttl).
+# Elke soort is een skos:Concept met een label in vier talen. Er is geen boom: alle soorten staan naast elkaar.
+# Elke vegetatie heeft een eigen RSS-feed: public/feeds/vegetatie/heide.xml en zo verder.
+
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+@prefix vegetatie: <https://wildfire.example/vegetatie/> .
+
+<https://wildfire.example/vegetaties> a skos:ConceptScheme ;
+    skos:prefLabel "Vegetatie bij natuurbranden"@nl, "Vegetation in wildfires"@en ;
+    skos:hasTopConcept vegetatie:heide, vegetatie:bos, vegetatie:duin, vegetatie:veen .
+
+vegetatie:heide a skos:Concept ;
+    skos:inScheme <https://wildfire.example/vegetaties> ;
+    skos:topConceptOf <https://wildfire.example/vegetaties> ;
+    skos:prefLabel "Heide"@nl, "Heathland"@en, "Lande"@fr, "Heide"@de .
+
+vegetatie:bos a skos:Concept ;
+    skos:inScheme <https://wildfire.example/vegetaties> ;
+    skos:topConceptOf <https://wildfire.example/vegetaties> ;
+    skos:prefLabel "Bos"@nl, "Forest"@en, "Forêt"@fr, "Wald"@de .
+
+vegetatie:duin a skos:Concept ;
+    skos:inScheme <https://wildfire.example/vegetaties> ;
+    skos:topConceptOf <https://wildfire.example/vegetaties> ;
+    skos:prefLabel "Duinen"@nl, "Dunes"@en, "Dunes"@fr, "Dünen"@de .
+
+vegetatie:veen a skos:Concept ;
+    skos:inScheme <https://wildfire.example/vegetaties> ;
+    skos:topConceptOf <https://wildfire.example/vegetaties> ;
+    skos:prefLabel "Veen"@nl, "Peatland"@en, "Tourbière"@fr, "Moor"@de .

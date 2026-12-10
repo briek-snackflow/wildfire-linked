@@ -1,0 +1,63 @@
+# De lijst met oorzaken, als SKOS.
+# Elke oorzaak is een skos:Concept met een label in vier talen.
+# skos:broader wijst naar de bredere oorzaak, zo ontstaat een boom.
+
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix oorzaak: <https://wildfire.example/oorzaak/> .
+
+<https://wildfire.example/oorzaken> a skos:ConceptScheme ;
+    skos:prefLabel "Oorzaken van natuurbranden"@nl, "Causes of wildfires"@en ;
+    skos:hasTopConcept oorzaak:menselijk, oorzaak:natuurlijk, oorzaak:onbekend .
+
+# Menselijke oorzaken
+
+oorzaak:menselijk a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:topConceptOf <https://wildfire.example/oorzaken> ;
+    skos:prefLabel "Menselijk"@nl, "Human"@en, "Humaine"@fr, "Menschlich"@de .
+
+oorzaak:opzet a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:broader oorzaak:menselijk ;
+    skos:prefLabel "Opzettelijk"@nl, "Arson"@en, "Incendie volontaire"@fr, "Brandstiftung"@de .
+
+oorzaak:onvoorzichtigheid a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:broader oorzaak:menselijk ;
+    skos:prefLabel "Onvoorzichtigheid"@nl, "Negligence"@en, "Négligence"@fr, "Fahrlässigkeit"@de .
+
+oorzaak:sigaret a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:broader oorzaak:onvoorzichtigheid ;
+    skos:prefLabel "Sigaret"@nl, "Cigarette"@en, "Cigarette"@fr, "Zigarette"@de .
+
+oorzaak:kampvuur a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:broader oorzaak:onvoorzichtigheid ;
+    skos:prefLabel "Kampvuur of barbecue"@nl, "Campfire or barbecue"@en,
+        "Feu de camp ou barbecue"@fr, "Lagerfeuer oder Grill"@de .
+
+oorzaak:militair a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:broader oorzaak:menselijk ;
+    skos:prefLabel "Militaire oefening"@nl, "Military exercise"@en,
+        "Exercice militaire"@fr, "Militärübung"@de .
+
+# Natuurlijke oorzaken
+
+oorzaak:natuurlijk a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:topConceptOf <https://wildfire.example/oorzaken> ;
+    skos:prefLabel "Natuurlijk"@nl, "Natural"@en, "Naturelle"@fr, "Natürlich"@de .
+
+oorzaak:bliksem a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:broader oorzaak:natuurlijk ;
+    skos:prefLabel "Bliksem"@nl, "Lightning"@en, "Foudre"@fr, "Blitz"@de .
+
+# Niet gekend
+
+oorzaak:onbekend a skos:Concept ;
+    skos:inScheme <https://wildfire.example/oorzaken> ;
+    skos:topConceptOf <https://wildfire.example/oorzaken> ;
+    skos:prefLabel "Onbekend"@nl, "Unknown"@en, "Inconnue"@fr, "Unbekannt"@de .

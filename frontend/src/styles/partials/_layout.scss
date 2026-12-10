@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+}
+
+.page {
+  padding-block: spacing(8);
+
+  &_intro {
+    margin-top: spacing(2);
+    color: $color-text-muted;
+  }
+
+  &_muted {
+    margin-top: spacing(6);
+    color: $color-text-muted;
+    @include text-style('small');
+  }
+}
+
+.prose {
+  > * {
+    max-width: 70ch;
+  }
+
+  h2 {
+    margin-top: spacing(8);
+    margin-bottom: spacing(2);
+  }
+
+  p + p {
+    margin-top: spacing(3);
+  }
+}

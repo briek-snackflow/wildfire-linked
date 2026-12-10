@@ -1,0 +1,15 @@
+# Hoeveel branden en hoeveel hectare per jaar?
+# Leert: GROUP BY met een berekende waarde. YEAR() werkt omdat de datum een xsd:dateTime is.
+
+PREFIX wf:     <https://wildfire.example/def#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?jaar (COUNT(?brand) AS ?aantal) (SUM(?ha) AS ?hectare)
+WHERE {
+  ?brand a wf:Wildfire ;
+         schema:startDate ?start ;
+         wf:areaHa ?ha .
+  BIND (YEAR(?start) AS ?jaar)
+}
+GROUP BY ?jaar
+ORDER BY ?jaar

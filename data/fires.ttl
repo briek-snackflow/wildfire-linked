@@ -1,0 +1,2963 @@
+# Fictieve natuurbranden. Gemaakt door php artisan wildfire:generate.
+# Alle data is fictief.
+
+@prefix wf:         <https://wildfire.example/def#> .
+@prefix brand:      <https://wildfire.example/brand/> .
+@prefix geometrie:  <https://wildfire.example/geometrie/> .
+@prefix gem:        <https://wildfire.example/gemeente/> .
+@prefix provincie:  <https://wildfire.example/provincie/> .
+@prefix gewest:     <https://wildfire.example/gewest/> .
+@prefix oorzaak:    <https://wildfire.example/oorzaak/> .
+@prefix vegetatie:  <https://wildfire.example/vegetatie/> .
+@prefix schema:     <https://schema.org/> .
+@prefix geo:        <http://www.opengis.net/ont/geosparql#> .
+@prefix dct:        <http://purl.org/dc/terms/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+
+<https://wildfire.example/run/seed-42> a prov:Activity ;
+    rdfs:label "Generator van fictieve branden"@nl ;
+    dct:description "php artisan wildfire:generate --seed=42" .
+
+brand:WF000001 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000001" ;
+    schema:name "Heidebrand Brecht"@nl ;
+    schema:startDate "2020-01-08T10:55:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2020-01-08T13:55:00+01:00"^^xsd:dateTime ;
+    schema:location gem:brecht ;
+    wf:areaHa 4.24 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000001 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000001 a geo:Geometry ;
+    geo:asWKT "POINT(4.63991 51.34918)"^^geo:wktLiteral .
+
+brand:WF000002 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000002" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2020-03-01T16:20:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2020-03-01T17:20:00+01:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 1.95 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000002 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000002 a geo:Geometry ;
+    geo:asWKT "POINT(6.13415 50.41137)"^^geo:wktLiteral .
+
+brand:WF000003 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000003" ;
+    schema:name "Heidebrand Houthalen-Helchteren"@nl ;
+    schema:startDate "2020-03-11T14:30:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2020-03-11T21:30:00+01:00"^^xsd:dateTime ;
+    schema:location gem:houthalen-helchteren ;
+    wf:areaHa 4.13 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000003 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000003 a geo:Geometry ;
+    geo:asWKT "POINT(5.39224 51.04220)"^^geo:wktLiteral .
+
+brand:WF000004 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000004" ;
+    schema:name "Bosbrand Maasmechelen"@nl ;
+    schema:startDate "2020-03-12T13:55:00+01:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 4.16 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000004 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000004 a geo:Geometry ;
+    geo:asWKT "POINT(5.71666 50.95106)"^^geo:wktLiteral .
+
+brand:WF000005 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000005" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2020-03-26T11:20:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2020-03-26T20:20:00+01:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 1.29 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000005 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000005 a geo:Geometry ;
+    geo:asWKT "POINT(5.52243 50.96929)"^^geo:wktLiteral .
+
+brand:WF000006 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000006" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2020-04-06T15:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 3.63 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000006 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000006 a geo:Geometry ;
+    geo:asWKT "POINT(5.17825 51.16099)"^^geo:wktLiteral .
+
+brand:WF000007 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000007" ;
+    schema:name "Bosbrand Spa"@nl ;
+    schema:startDate "2020-04-14T12:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-04-14T15:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:spa ;
+    wf:areaHa 0.11 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000007 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000007 a geo:Geometry ;
+    geo:asWKT "POINT(5.83338 50.47301)"^^geo:wktLiteral .
+
+brand:WF000008 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000008" ;
+    schema:name "Duinbrand De Panne"@nl ;
+    schema:startDate "2020-04-18T10:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-04-18T20:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:de-panne ;
+    wf:areaHa 1.47 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:duin ;
+    geo:hasGeometry geometrie:WF000008 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000008 a geo:Geometry ;
+    geo:asWKT "POINT(2.59733 51.10094)"^^geo:wktLiteral .
+
+brand:WF000009 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000009" ;
+    schema:name "Bosbrand Diest"@nl ;
+    schema:startDate "2020-04-20T10:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:diest ;
+    wf:areaHa 12.48 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000009 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000009 a geo:Geometry ;
+    geo:asWKT "POINT(5.05581 50.97619)"^^geo:wktLiteral .
+
+brand:WF000010 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000010" ;
+    schema:name "Bosbrand Retie"@nl ;
+    schema:startDate "2020-05-03T12:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:retie ;
+    wf:areaHa 3.18 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000010 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000010 a geo:Geometry ;
+    geo:asWKT "POINT(5.05562 51.27035)"^^geo:wktLiteral .
+
+brand:WF000011 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000011" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2020-05-16T16:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 2.19 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000011 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000011 a geo:Geometry ;
+    geo:asWKT "POINT(5.09164 49.77341)"^^geo:wktLiteral .
+
+brand:WF000012 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000012" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2020-05-18T12:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-05-18T18:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 3.19 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000012 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000012 a geo:Geometry ;
+    geo:asWKT "POINT(6.11394 50.42458)"^^geo:wktLiteral .
+
+brand:WF000013 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000013" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2020-05-24T19:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-05-25T04:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 4.95 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000013 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000013 a geo:Geometry ;
+    geo:asWKT "POINT(5.34880 51.11325)"^^geo:wktLiteral .
+
+brand:WF000014 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000014" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2020-06-03T10:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-06-03T15:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 0.81 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000014 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000014 a geo:Geometry ;
+    geo:asWKT "POINT(6.13491 50.39626)"^^geo:wktLiteral .
+
+brand:WF000015 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000015" ;
+    schema:name "Bosbrand Lommel"@nl ;
+    schema:startDate "2020-06-05T11:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 5.59 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000015 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000015 a geo:Geometry ;
+    geo:asWKT "POINT(5.30561 51.21840)"^^geo:wktLiteral .
+
+brand:WF000016 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000016" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2020-06-05T16:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 1.97 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000016 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000016 a geo:Geometry ;
+    geo:asWKT "POINT(5.36358 51.14880)"^^geo:wktLiteral .
+
+brand:WF000017 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000017" ;
+    schema:name "Duinbrand Koksijde"@nl ;
+    schema:startDate "2020-06-09T14:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:koksijde ;
+    wf:areaHa 7.33 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:duin ;
+    geo:hasGeometry geometrie:WF000017 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000017 a geo:Geometry ;
+    geo:asWKT "POINT(2.64513 51.11618)"^^geo:wktLiteral .
+
+brand:WF000018 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000018" ;
+    schema:name "Bosbrand Maasmechelen"@nl ;
+    schema:startDate "2020-06-13T15:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-06-13T18:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 1.96 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000018 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000018 a geo:Geometry ;
+    geo:asWKT "POINT(5.68178 50.97361)"^^geo:wktLiteral .
+
+brand:WF000019 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000019" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2020-06-21T14:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 6.55 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000019 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000019 a geo:Geometry ;
+    geo:asWKT "POINT(6.12727 50.39019)"^^geo:wktLiteral .
+
+brand:WF000020 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000020" ;
+    schema:name "Bosbrand Chimay"@nl ;
+    schema:startDate "2020-07-02T15:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-07-03T01:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:chimay ;
+    wf:areaHa 0.89 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000020 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000020 a geo:Geometry ;
+    geo:asWKT "POINT(4.29952 50.06527)"^^geo:wktLiteral .
+
+brand:WF000021 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000021" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2020-07-02T19:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 5.94 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000021 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000021 a geo:Geometry ;
+    geo:asWKT "POINT(6.08407 50.42789)"^^geo:wktLiteral .
+
+brand:WF000022 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000022" ;
+    schema:name "Heidebrand Mol"@nl ;
+    schema:startDate "2020-07-06T14:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-07-06T15:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 1.33 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000022 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000022 a geo:Geometry ;
+    geo:asWKT "POINT(5.12637 51.17829)"^^geo:wktLiteral .
+
+brand:WF000023 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000023" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2020-07-07T10:05:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-07-07T16:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 1.10 ;
+    wf:cause oorzaak:bliksem ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000023 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000023 a geo:Geometry ;
+    geo:asWKT "POINT(5.51475 50.94852)"^^geo:wktLiteral .
+
+brand:WF000024 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000024" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2020-07-15T11:25:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-07-15T18:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 7.60 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000024 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000024 a geo:Geometry ;
+    geo:asWKT "POINT(5.18182 51.15546)"^^geo:wktLiteral .
+
+brand:WF000025 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000025" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2020-07-19T12:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-07-19T13:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 8.41 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000025 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000025 a geo:Geometry ;
+    geo:asWKT "POINT(5.12498 51.19572)"^^geo:wktLiteral .
+
+brand:WF000026 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000026" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2020-07-21T18:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-07-22T04:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 0.54 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000026 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000026 a geo:Geometry ;
+    geo:asWKT "POINT(5.09826 49.78687)"^^geo:wktLiteral .
+
+brand:WF000027 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000027" ;
+    schema:name "Bosbrand Diest"@nl ;
+    schema:startDate "2020-08-06T19:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-08-06T23:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:diest ;
+    wf:areaHa 1.11 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000027 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000027 a geo:Geometry ;
+    geo:asWKT "POINT(5.04736 50.97362)"^^geo:wktLiteral .
+
+brand:WF000028 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000028" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2020-08-09T10:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-08-09T13:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 1.13 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000028 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000028 a geo:Geometry ;
+    geo:asWKT "POINT(5.28773 51.11601)"^^geo:wktLiteral .
+
+brand:WF000029 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000029" ;
+    schema:name "Bosbrand Diest"@nl ;
+    schema:startDate "2020-08-09T11:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-08-09T12:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:diest ;
+    wf:areaHa 3.66 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000029 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000029 a geo:Geometry ;
+    geo:asWKT "POINT(5.06550 50.98534)"^^geo:wktLiteral .
+
+brand:WF000030 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000030" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2020-08-11T18:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 6.91 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000030 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000030 a geo:Geometry ;
+    geo:asWKT "POINT(5.49011 50.94915)"^^geo:wktLiteral .
+
+brand:WF000031 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000031" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2020-08-28T15:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-08-28T22:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 8.13 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000031 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000031 a geo:Geometry ;
+    geo:asWKT "POINT(5.14962 51.17833)"^^geo:wktLiteral .
+
+brand:WF000032 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000032" ;
+    schema:name "Bosbrand Maasmechelen"@nl ;
+    schema:startDate "2020-09-22T16:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-09-22T20:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 2.58 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000032 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000032 a geo:Geometry ;
+    geo:asWKT "POINT(5.69429 50.95225)"^^geo:wktLiteral .
+
+brand:WF000033 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000033" ;
+    schema:name "Duinbrand De Panne"@nl ;
+    schema:startDate "2020-09-28T14:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2020-09-28T18:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:de-panne ;
+    wf:areaHa 2.70 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:duin ;
+    geo:hasGeometry geometrie:WF000033 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000033 a geo:Geometry ;
+    geo:asWKT "POINT(2.57417 51.10473)"^^geo:wktLiteral .
+
+brand:WF000034 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000034" ;
+    schema:name "Bosbrand Watermaal-Bosvoorde"@nl ;
+    schema:startDate "2020-12-15T14:40:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2020-12-15T15:40:00+01:00"^^xsd:dateTime ;
+    schema:location gem:watermaal-bosvoorde ;
+    wf:areaHa 5.23 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000034 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000034 a geo:Geometry ;
+    geo:asWKT "POINT(4.43080 50.81588)"^^geo:wktLiteral .
+
+brand:WF000035 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000035" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2021-01-08T18:55:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2021-01-09T02:55:00+01:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 3.15 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000035 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000035 a geo:Geometry ;
+    geo:asWKT "POINT(5.27972 51.12347)"^^geo:wktLiteral .
+
+brand:WF000036 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000036" ;
+    schema:name "Heidebrand Peer"@nl ;
+    schema:startDate "2021-02-24T12:00:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2021-02-24T22:00:00+01:00"^^xsd:dateTime ;
+    schema:location gem:peer ;
+    wf:areaHa 3.03 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000036 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000036 a geo:Geometry ;
+    geo:asWKT "POINT(5.42042 51.12728)"^^geo:wktLiteral .
+
+brand:WF000037 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000037" ;
+    schema:name "Bosbrand Retie"@nl ;
+    schema:startDate "2021-03-01T10:25:00+01:00"^^xsd:dateTime ;
+    schema:location gem:retie ;
+    wf:areaHa 0.95 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000037 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000037 a geo:Geometry ;
+    geo:asWKT "POINT(5.06934 51.27738)"^^geo:wktLiteral .
+
+brand:WF000038 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000038" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2021-03-11T12:30:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2021-03-11T16:30:00+01:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 4.82 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000038 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000038 a geo:Geometry ;
+    geo:asWKT "POINT(5.49090 50.96516)"^^geo:wktLiteral .
+
+brand:WF000039 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000039" ;
+    schema:name "Bosbrand Malmedy"@nl ;
+    schema:startDate "2021-03-26T12:50:00+01:00"^^xsd:dateTime ;
+    schema:location gem:malmedy ;
+    wf:areaHa 1.43 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000039 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000039 a geo:Geometry ;
+    geo:asWKT "POINT(6.03942 50.43780)"^^geo:wktLiteral .
+
+brand:WF000040 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000040" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2021-03-27T11:35:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2021-03-27T19:35:00+01:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 0.60 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000040 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000040 a geo:Geometry ;
+    geo:asWKT "POINT(5.49273 50.95135)"^^geo:wktLiteral .
+
+brand:WF000041 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000041" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2021-04-03T19:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-04-04T00:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 1.10 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000041 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000041 a geo:Geometry ;
+    geo:asWKT "POINT(5.50646 50.97323)"^^geo:wktLiteral .
+
+brand:WF000042 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000042" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2021-04-04T18:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-04-04T23:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 7.67 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000042 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000042 a geo:Geometry ;
+    geo:asWKT "POINT(5.34369 51.12981)"^^geo:wktLiteral .
+
+brand:WF000043 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000043" ;
+    schema:name "Heidebrand Peer"@nl ;
+    schema:startDate "2021-04-08T16:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:peer ;
+    wf:areaHa 3.34 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000043 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000043 a geo:Geometry ;
+    geo:asWKT "POINT(5.42530 51.14507)"^^geo:wktLiteral .
+
+brand:WF000044 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000044" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2021-04-12T13:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-04-12T16:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 8.21 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000044 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000044 a geo:Geometry ;
+    geo:asWKT "POINT(5.35869 51.13075)"^^geo:wktLiteral .
+
+brand:WF000045 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000045" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2021-04-21T16:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-04-21T22:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 2.33 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000045 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000045 a geo:Geometry ;
+    geo:asWKT "POINT(5.07899 49.78594)"^^geo:wktLiteral .
+
+brand:WF000046 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000046" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2021-04-25T10:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-04-25T14:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 7.30 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000046 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000046 a geo:Geometry ;
+    geo:asWKT "POINT(5.50389 50.96350)"^^geo:wktLiteral .
+
+brand:WF000047 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000047" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2021-04-26T11:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-04-26T20:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 5.23 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000047 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000047 a geo:Geometry ;
+    geo:asWKT "POINT(5.09233 49.79372)"^^geo:wktLiteral .
+
+brand:WF000048 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000048" ;
+    schema:name "Heidebrand Mol"@nl ;
+    schema:startDate "2021-05-01T18:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-05-01T22:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 15.60 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000048 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000048 a geo:Geometry ;
+    geo:asWKT "POINT(5.13222 51.17701)"^^geo:wktLiteral .
+
+brand:WF000049 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000049" ;
+    schema:name "Bosbrand Kalmthout"@nl ;
+    schema:startDate "2021-05-17T12:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-05-17T16:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:kalmthout ;
+    wf:areaHa 0.09 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000049 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000049 a geo:Geometry ;
+    geo:asWKT "POINT(4.49751 51.39622)"^^geo:wktLiteral .
+
+brand:WF000050 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000050" ;
+    schema:name "Heidebrand Mol"@nl ;
+    schema:startDate "2021-05-18T18:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-05-18T19:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 1.13 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000050 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000050 a geo:Geometry ;
+    geo:asWKT "POINT(5.12991 51.19535)"^^geo:wktLiteral .
+
+brand:WF000051 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000051" ;
+    schema:name "Heidebrand Brecht"@nl ;
+    schema:startDate "2021-05-19T19:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-05-19T23:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:brecht ;
+    wf:areaHa 2.01 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000051 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000051 a geo:Geometry ;
+    geo:asWKT "POINT(4.64107 51.36747)"^^geo:wktLiteral .
+
+brand:WF000052 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000052" ;
+    schema:name "Bosbrand Retie"@nl ;
+    schema:startDate "2021-05-28T10:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-05-28T13:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:retie ;
+    wf:areaHa 4.12 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000052 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000052 a geo:Geometry ;
+    geo:asWKT "POINT(5.10729 51.27067)"^^geo:wktLiteral .
+
+brand:WF000053 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000053" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2021-06-01T16:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-06-02T01:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 0.36 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000053 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000053 a geo:Geometry ;
+    geo:asWKT "POINT(6.08094 50.42948)"^^geo:wktLiteral .
+
+brand:WF000054 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000054" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2021-06-05T15:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-06-05T21:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 1.60 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000054 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000054 a geo:Geometry ;
+    geo:asWKT "POINT(5.26196 51.12376)"^^geo:wktLiteral .
+
+brand:WF000055 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000055" ;
+    schema:name "Duinbrand De Panne"@nl ;
+    schema:startDate "2021-06-05T19:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-06-06T01:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:de-panne ;
+    wf:areaHa 2.56 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:duin ;
+    geo:hasGeometry geometrie:WF000055 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000055 a geo:Geometry ;
+    geo:asWKT "POINT(2.58082 51.09923)"^^geo:wktLiteral .
+
+brand:WF000056 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000056" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2021-07-02T15:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-07-02T18:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 0.20 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000056 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000056 a geo:Geometry ;
+    geo:asWKT "POINT(5.48969 50.95862)"^^geo:wktLiteral .
+
+brand:WF000057 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000057" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2021-07-03T12:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 6.29 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000057 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000057 a geo:Geometry ;
+    geo:asWKT "POINT(6.13701 50.41762)"^^geo:wktLiteral .
+
+brand:WF000058 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000058" ;
+    schema:name "Heidebrand Maasmechelen"@nl ;
+    schema:startDate "2021-07-03T13:00:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-07-03T20:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 7.64 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000058 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000058 a geo:Geometry ;
+    geo:asWKT "POINT(5.69740 50.96798)"^^geo:wktLiteral .
+
+brand:WF000059 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000059" ;
+    schema:name "Bosbrand Zonhoven"@nl ;
+    schema:startDate "2021-07-08T12:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-07-08T20:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:zonhoven ;
+    wf:areaHa 1.16 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000059 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000059 a geo:Geometry ;
+    geo:asWKT "POINT(5.37179 50.97459)"^^geo:wktLiteral .
+
+brand:WF000060 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000060" ;
+    schema:name "Heidebrand Maasmechelen"@nl ;
+    schema:startDate "2021-07-13T16:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-07-13T18:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 1.81 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000060 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000060 a geo:Geometry ;
+    geo:asWKT "POINT(5.66952 50.98031)"^^geo:wktLiteral .
+
+brand:WF000061 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000061" ;
+    schema:name "Veenbrand Malmedy"@nl ;
+    schema:startDate "2021-07-17T11:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-07-17T17:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:malmedy ;
+    wf:areaHa 3.93 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000061 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000061 a geo:Geometry ;
+    geo:asWKT "POINT(6.00448 50.41183)"^^geo:wktLiteral .
+
+brand:WF000062 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000062" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2021-07-18T16:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 3.46 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000062 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000062 a geo:Geometry ;
+    geo:asWKT "POINT(5.06958 49.79527)"^^geo:wktLiteral .
+
+brand:WF000063 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000063" ;
+    schema:name "Duinbrand Koksijde"@nl ;
+    schema:startDate "2021-07-18T18:25:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-07-19T04:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:koksijde ;
+    wf:areaHa 0.56 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:duin ;
+    geo:hasGeometry geometrie:WF000063 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000063 a geo:Geometry ;
+    geo:asWKT "POINT(2.65207 51.11843)"^^geo:wktLiteral .
+
+brand:WF000064 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000064" ;
+    schema:name "Bosbrand Kalmthout"@nl ;
+    schema:startDate "2021-07-20T11:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-07-20T15:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:kalmthout ;
+    wf:areaHa 2.53 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000064 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000064 a geo:Geometry ;
+    geo:asWKT "POINT(4.46889 51.36005)"^^geo:wktLiteral .
+
+brand:WF000065 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000065" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2021-08-04T14:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 6.75 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000065 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000065 a geo:Geometry ;
+    geo:asWKT "POINT(5.05420 49.80789)"^^geo:wktLiteral .
+
+brand:WF000066 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000066" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2021-08-06T13:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 0.85 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000066 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000066 a geo:Geometry ;
+    geo:asWKT "POINT(5.37335 51.13272)"^^geo:wktLiteral .
+
+brand:WF000067 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000067" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2021-08-11T14:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 4.15 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000067 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000067 a geo:Geometry ;
+    geo:asWKT "POINT(5.35080 51.11728)"^^geo:wktLiteral .
+
+brand:WF000068 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000068" ;
+    schema:name "Bosbrand Lommel"@nl ;
+    schema:startDate "2021-08-14T15:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-08-15T00:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 10.25 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000068 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000068 a geo:Geometry ;
+    geo:asWKT "POINT(5.29959 51.21354)"^^geo:wktLiteral .
+
+brand:WF000069 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000069" ;
+    schema:name "Heidebrand Peer"@nl ;
+    schema:startDate "2021-08-19T10:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-08-19T12:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:peer ;
+    wf:areaHa 0.49 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000069 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000069 a geo:Geometry ;
+    geo:asWKT "POINT(5.44036 51.14200)"^^geo:wktLiteral .
+
+brand:WF000070 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000070" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2021-08-20T18:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 3.01 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000070 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000070 a geo:Geometry ;
+    geo:asWKT "POINT(5.13973 51.19578)"^^geo:wktLiteral .
+
+brand:WF000071 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000071" ;
+    schema:name "Bosbrand Lommel"@nl ;
+    schema:startDate "2021-08-21T18:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-08-21T21:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 3.27 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000071 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000071 a geo:Geometry ;
+    geo:asWKT "POINT(5.33800 51.23289)"^^geo:wktLiteral .
+
+brand:WF000072 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000072" ;
+    schema:name "Bosbrand Watermaal-Bosvoorde"@nl ;
+    schema:startDate "2021-08-26T18:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-08-27T02:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:watermaal-bosvoorde ;
+    wf:areaHa 0.61 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000072 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000072 a geo:Geometry ;
+    geo:asWKT "POINT(4.39640 50.81472)"^^geo:wktLiteral .
+
+brand:WF000073 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000073" ;
+    schema:name "Bosbrand Couvin"@nl ;
+    schema:startDate "2021-09-07T15:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2021-09-07T23:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:couvin ;
+    wf:areaHa 2.57 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000073 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000073 a geo:Geometry ;
+    geo:asWKT "POINT(4.51422 50.05454)"^^geo:wktLiteral .
+
+brand:WF000074 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000074" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2022-02-11T11:50:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2022-02-11T18:50:00+01:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 3.35 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000074 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000074 a geo:Geometry ;
+    geo:asWKT "POINT(5.15416 51.18084)"^^geo:wktLiteral .
+
+brand:WF000075 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000075" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2022-02-19T14:15:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2022-02-19T16:15:00+01:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 1.21 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000075 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000075 a geo:Geometry ;
+    geo:asWKT "POINT(5.50594 50.95383)"^^geo:wktLiteral .
+
+brand:WF000076 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000076" ;
+    schema:name "Duinbrand De Panne"@nl ;
+    schema:startDate "2022-03-03T11:20:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2022-03-03T15:20:00+01:00"^^xsd:dateTime ;
+    schema:location gem:de-panne ;
+    wf:areaHa 13.78 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:duin ;
+    geo:hasGeometry geometrie:WF000076 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000076 a geo:Geometry ;
+    geo:asWKT "POINT(2.57633 51.08021)"^^geo:wktLiteral .
+
+brand:WF000077 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000077" ;
+    schema:name "Bosbrand Spa"@nl ;
+    schema:startDate "2022-03-09T17:00:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2022-03-10T00:00:00+01:00"^^xsd:dateTime ;
+    schema:location gem:spa ;
+    wf:areaHa 2.77 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000077 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000077 a geo:Geometry ;
+    geo:asWKT "POINT(5.84952 50.47715)"^^geo:wktLiteral .
+
+brand:WF000078 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000078" ;
+    schema:name "Bosbrand Bastenaken"@nl ;
+    schema:startDate "2022-04-06T15:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-04-07T01:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bastogne ;
+    wf:areaHa 3.28 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000078 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000078 a geo:Geometry ;
+    geo:asWKT "POINT(5.71431 50.00606)"^^geo:wktLiteral .
+
+brand:WF000079 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000079" ;
+    schema:name "Bosbrand Couvin"@nl ;
+    schema:startDate "2022-04-10T16:00:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-04-10T23:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:couvin ;
+    wf:areaHa 2.17 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000079 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000079 a geo:Geometry ;
+    geo:asWKT "POINT(4.50883 50.05411)"^^geo:wktLiteral .
+
+brand:WF000080 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000080" ;
+    schema:name "Heidebrand Zonhoven"@nl ;
+    schema:startDate "2022-04-25T14:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-04-25T23:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:zonhoven ;
+    wf:areaHa 2.16 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000080 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000080 a geo:Geometry ;
+    geo:asWKT "POINT(5.38182 51.00930)"^^geo:wktLiteral .
+
+brand:WF000081 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000081" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2022-04-28T19:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-04-29T00:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 1.00 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000081 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000081 a geo:Geometry ;
+    geo:asWKT "POINT(5.47535 50.95310)"^^geo:wktLiteral .
+
+brand:WF000082 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000082" ;
+    schema:name "Duinbrand De Panne"@nl ;
+    schema:startDate "2022-05-17T17:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-05-17T20:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:de-panne ;
+    wf:areaHa 5.91 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:duin ;
+    geo:hasGeometry geometrie:WF000082 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000082 a geo:Geometry ;
+    geo:asWKT "POINT(2.60357 51.11779)"^^geo:wktLiteral .
+
+brand:WF000083 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000083" ;
+    schema:name "Bosbrand Houthalen-Helchteren"@nl ;
+    schema:startDate "2022-05-18T11:05:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-05-18T20:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:houthalen-helchteren ;
+    wf:areaHa 2.10 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000083 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000083 a geo:Geometry ;
+    geo:asWKT "POINT(5.37982 51.03239)"^^geo:wktLiteral .
+
+brand:WF000084 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000084" ;
+    schema:name "Bosbrand Spa"@nl ;
+    schema:startDate "2022-05-25T18:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-05-26T03:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:spa ;
+    wf:areaHa 2.60 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000084 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000084 a geo:Geometry ;
+    geo:asWKT "POINT(5.86637 50.48647)"^^geo:wktLiteral .
+
+brand:WF000085 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000085" ;
+    schema:name "Heidebrand Mol"@nl ;
+    schema:startDate "2022-05-27T18:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-05-27T22:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 3.97 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000085 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000085 a geo:Geometry ;
+    geo:asWKT "POINT(5.13849 51.18183)"^^geo:wktLiteral .
+
+brand:WF000086 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000086" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2022-06-18T17:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-06-18T18:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 0.44 ;
+    wf:cause oorzaak:bliksem ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000086 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000086 a geo:Geometry ;
+    geo:asWKT "POINT(5.13796 51.18925)"^^geo:wktLiteral .
+
+brand:WF000087 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000087" ;
+    schema:name "Heidebrand Mol"@nl ;
+    schema:startDate "2022-07-12T10:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-07-12T20:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 5.78 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000087 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000087 a geo:Geometry ;
+    geo:asWKT "POINT(5.09107 51.19505)"^^geo:wktLiteral .
+
+brand:WF000088 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000088" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2022-07-13T19:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 6.68 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000088 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000088 a geo:Geometry ;
+    geo:asWKT "POINT(5.35974 51.13621)"^^geo:wktLiteral .
+
+brand:WF000089 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000089" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2022-07-16T19:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 2.69 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000089 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000089 a geo:Geometry ;
+    geo:asWKT "POINT(5.35290 51.12080)"^^geo:wktLiteral .
+
+brand:WF000090 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000090" ;
+    schema:name "Duinbrand De Panne"@nl ;
+    schema:startDate "2022-07-19T17:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-07-20T03:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:de-panne ;
+    wf:areaHa 0.83 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:duin ;
+    geo:hasGeometry geometrie:WF000090 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000090 a geo:Geometry ;
+    geo:asWKT "POINT(2.59466 51.09993)"^^geo:wktLiteral .
+
+brand:WF000091 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000091" ;
+    schema:name "Heidebrand Maasmechelen"@nl ;
+    schema:startDate "2022-08-04T13:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 8.70 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000091 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000091 a geo:Geometry ;
+    geo:asWKT "POINT(5.70178 50.97121)"^^geo:wktLiteral .
+
+brand:WF000092 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000092" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2022-08-10T18:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-08-11T03:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 2.28 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000092 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000092 a geo:Geometry ;
+    geo:asWKT "POINT(6.08003 50.42272)"^^geo:wktLiteral .
+
+brand:WF000093 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000093" ;
+    schema:name "Bosbrand Bastenaken"@nl ;
+    schema:startDate "2022-08-13T17:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bastogne ;
+    wf:areaHa 6.46 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000093 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000093 a geo:Geometry ;
+    geo:asWKT "POINT(5.69420 50.01992)"^^geo:wktLiteral .
+
+brand:WF000094 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000094" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2022-08-21T14:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-08-22T00:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 3.03 ;
+    wf:cause oorzaak:bliksem ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000094 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000094 a geo:Geometry ;
+    geo:asWKT "POINT(5.24043 51.11041)"^^geo:wktLiteral .
+
+brand:WF000095 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000095" ;
+    schema:name "Bosbrand Bastenaken"@nl ;
+    schema:startDate "2022-08-26T17:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bastogne ;
+    wf:areaHa 3.24 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000095 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000095 a geo:Geometry ;
+    geo:asWKT "POINT(5.69335 49.99766)"^^geo:wktLiteral .
+
+brand:WF000096 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000096" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2022-09-04T14:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-09-04T18:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 0.19 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000096 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000096 a geo:Geometry ;
+    geo:asWKT "POINT(5.35040 51.14637)"^^geo:wktLiteral .
+
+brand:WF000097 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000097" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2022-09-17T12:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-09-17T17:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 2.79 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000097 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000097 a geo:Geometry ;
+    geo:asWKT "POINT(5.13230 51.19754)"^^geo:wktLiteral .
+
+brand:WF000098 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000098" ;
+    schema:name "Heidebrand Lommel"@nl ;
+    schema:startDate "2022-09-21T11:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-09-21T19:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 4.81 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000098 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000098 a geo:Geometry ;
+    geo:asWKT "POINT(5.29548 51.21914)"^^geo:wktLiteral .
+
+brand:WF000099 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000099" ;
+    schema:name "Heidebrand Mol"@nl ;
+    schema:startDate "2022-09-21T14:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2022-09-21T15:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 1.57 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000099 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000099 a geo:Geometry ;
+    geo:asWKT "POINT(5.11912 51.17678)"^^geo:wktLiteral .
+
+brand:WF000100 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000100" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2022-11-06T12:45:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2022-11-06T16:45:00+01:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 8.12 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000100 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000100 a geo:Geometry ;
+    geo:asWKT "POINT(5.26669 51.13653)"^^geo:wktLiteral .
+
+brand:WF000101 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000101" ;
+    schema:name "Bosbrand Aarschot"@nl ;
+    schema:startDate "2023-02-03T10:00:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2023-02-03T20:00:00+01:00"^^xsd:dateTime ;
+    schema:location gem:aarschot ;
+    wf:areaHa 3.73 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000101 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000101 a geo:Geometry ;
+    geo:asWKT "POINT(4.82154 50.96895)"^^geo:wktLiteral .
+
+brand:WF000102 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000102" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2023-03-04T11:40:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2023-03-04T17:40:00+01:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 2.76 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000102 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000102 a geo:Geometry ;
+    geo:asWKT "POINT(5.34965 51.11257)"^^geo:wktLiteral .
+
+brand:WF000103 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000103" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2023-03-05T15:40:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2023-03-05T20:40:00+01:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 0.71 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000103 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000103 a geo:Geometry ;
+    geo:asWKT "POINT(5.38627 51.13305)"^^geo:wktLiteral .
+
+brand:WF000104 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000104" ;
+    schema:name "Bosbrand Diest"@nl ;
+    schema:startDate "2023-03-06T12:10:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2023-03-06T21:10:00+01:00"^^xsd:dateTime ;
+    schema:location gem:diest ;
+    wf:areaHa 1.22 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000104 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000104 a geo:Geometry ;
+    geo:asWKT "POINT(5.05323 50.99782)"^^geo:wktLiteral .
+
+brand:WF000105 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000105" ;
+    schema:name "Bosbrand Herentals"@nl ;
+    schema:startDate "2023-03-22T19:50:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2023-03-23T00:50:00+01:00"^^xsd:dateTime ;
+    schema:location gem:herentals ;
+    wf:areaHa 1.95 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000105 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000105 a geo:Geometry ;
+    geo:asWKT "POINT(4.83350 51.18820)"^^geo:wktLiteral .
+
+brand:WF000106 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000106" ;
+    schema:name "Bosbrand Zonhoven"@nl ;
+    schema:startDate "2023-04-06T15:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-04-06T21:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:zonhoven ;
+    wf:areaHa 2.04 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000106 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000106 a geo:Geometry ;
+    geo:asWKT "POINT(5.37329 50.98750)"^^geo:wktLiteral .
+
+brand:WF000107 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000107" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2023-04-09T19:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 11.33 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000107 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000107 a geo:Geometry ;
+    geo:asWKT "POINT(5.36820 51.14816)"^^geo:wktLiteral .
+
+brand:WF000108 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000108" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2023-04-17T11:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 2.00 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000108 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000108 a geo:Geometry ;
+    geo:asWKT "POINT(5.15828 51.15064)"^^geo:wktLiteral .
+
+brand:WF000109 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000109" ;
+    schema:name "Bosbrand Chimay"@nl ;
+    schema:startDate "2023-04-21T13:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-04-21T18:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:chimay ;
+    wf:areaHa 0.92 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000109 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000109 a geo:Geometry ;
+    geo:asWKT "POINT(4.30381 50.05890)"^^geo:wktLiteral .
+
+brand:WF000110 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000110" ;
+    schema:name "Bosbrand Diest"@nl ;
+    schema:startDate "2023-04-24T11:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-04-24T13:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:diest ;
+    wf:areaHa 4.81 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000110 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000110 a geo:Geometry ;
+    geo:asWKT "POINT(5.06341 50.97195)"^^geo:wktLiteral .
+
+brand:WF000111 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000111" ;
+    schema:name "Heidebrand Lommel"@nl ;
+    schema:startDate "2023-05-01T16:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-05-01T17:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 1.11 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000111 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000111 a geo:Geometry ;
+    geo:asWKT "POINT(5.30132 51.24598)"^^geo:wktLiteral .
+
+brand:WF000112 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000112" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2023-05-01T19:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 5.63 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000112 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000112 a geo:Geometry ;
+    geo:asWKT "POINT(5.09677 49.80166)"^^geo:wktLiteral .
+
+brand:WF000113 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000113" ;
+    schema:name "Bosbrand Maasmechelen"@nl ;
+    schema:startDate "2023-05-02T16:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-05-02T19:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 1.65 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000113 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000113 a geo:Geometry ;
+    geo:asWKT "POINT(5.69635 50.98735)"^^geo:wktLiteral .
+
+brand:WF000114 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000114" ;
+    schema:name "Heidebrand Mol"@nl ;
+    schema:startDate "2023-05-03T16:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 2.21 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000114 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000114 a geo:Geometry ;
+    geo:asWKT "POINT(5.13354 51.19325)"^^geo:wktLiteral .
+
+brand:WF000115 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000115" ;
+    schema:name "Bosbrand Wachtebeke"@nl ;
+    schema:startDate "2023-05-25T10:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-05-25T14:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:wachtebeke ;
+    wf:areaHa 0.75 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000115 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000115 a geo:Geometry ;
+    geo:asWKT "POINT(3.85832 51.17195)"^^geo:wktLiteral .
+
+brand:WF000116 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000116" ;
+    schema:name "Bosbrand Zonhoven"@nl ;
+    schema:startDate "2023-05-25T18:25:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-05-25T20:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:zonhoven ;
+    wf:areaHa 6.94 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000116 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000116 a geo:Geometry ;
+    geo:asWKT "POINT(5.37219 50.97443)"^^geo:wktLiteral .
+
+brand:WF000117 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000117" ;
+    schema:name "Heidebrand Kalmthout"@nl ;
+    schema:startDate "2023-05-25T18:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-05-25T23:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:kalmthout ;
+    wf:areaHa 5.32 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000117 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000117 a geo:Geometry ;
+    geo:asWKT "POINT(4.45433 51.36013)"^^geo:wktLiteral .
+
+brand:WF000118 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000118" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2023-05-25T18:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-05-25T23:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 1.05 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000118 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000118 a geo:Geometry ;
+    geo:asWKT "POINT(6.08100 50.41845)"^^geo:wktLiteral .
+
+brand:WF000119 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000119" ;
+    schema:name "Heidebrand Houthalen-Helchteren"@nl ;
+    schema:startDate "2023-05-28T15:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:houthalen-helchteren ;
+    wf:areaHa 2.48 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000119 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000119 a geo:Geometry ;
+    geo:asWKT "POINT(5.35897 51.01046)"^^geo:wktLiteral .
+
+brand:WF000120 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000120" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2023-05-28T15:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 4.12 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000120 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000120 a geo:Geometry ;
+    geo:asWKT "POINT(5.51839 50.97036)"^^geo:wktLiteral .
+
+brand:WF000121 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000121" ;
+    schema:name "Heidebrand Kalmthout"@nl ;
+    schema:startDate "2023-06-02T19:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-06-03T02:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:kalmthout ;
+    wf:areaHa 4.50 ;
+    wf:cause oorzaak:bliksem ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000121 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000121 a geo:Geometry ;
+    geo:asWKT "POINT(4.46989 51.38081)"^^geo:wktLiteral .
+
+brand:WF000122 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000122" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2023-06-06T11:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-06-06T16:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 0.16 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000122 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000122 a geo:Geometry ;
+    geo:asWKT "POINT(5.06468 49.78506)"^^geo:wktLiteral .
+
+brand:WF000123 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000123" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2023-06-10T17:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 3.98 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000123 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000123 a geo:Geometry ;
+    geo:asWKT "POINT(5.39601 51.13013)"^^geo:wktLiteral .
+
+brand:WF000124 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000124" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2023-06-24T19:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 8.64 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000124 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000124 a geo:Geometry ;
+    geo:asWKT "POINT(5.12236 51.18297)"^^geo:wktLiteral .
+
+brand:WF000125 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000125" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2023-06-28T12:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-06-28T20:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 1.44 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000125 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000125 a geo:Geometry ;
+    geo:asWKT "POINT(5.48944 50.97585)"^^geo:wktLiteral .
+
+brand:WF000126 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000126" ;
+    schema:name "Bosbrand Aarschot"@nl ;
+    schema:startDate "2023-07-02T17:05:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-07-02T20:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:aarschot ;
+    wf:areaHa 0.22 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000126 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000126 a geo:Geometry ;
+    geo:asWKT "POINT(4.82664 50.96071)"^^geo:wktLiteral .
+
+brand:WF000127 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000127" ;
+    schema:name "Bosbrand Retie"@nl ;
+    schema:startDate "2023-07-08T19:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-07-09T04:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:retie ;
+    wf:areaHa 4.75 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000127 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000127 a geo:Geometry ;
+    geo:asWKT "POINT(5.06634 51.27733)"^^geo:wktLiteral .
+
+brand:WF000128 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000128" ;
+    schema:name "Bosbrand Herentals"@nl ;
+    schema:startDate "2023-07-23T19:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-07-24T03:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:herentals ;
+    wf:areaHa 17.99 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000128 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000128 a geo:Geometry ;
+    geo:asWKT "POINT(4.84334 51.18413)"^^geo:wktLiteral .
+
+brand:WF000129 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000129" ;
+    schema:name "Heidebrand Mol"@nl ;
+    schema:startDate "2023-07-26T19:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-07-26T21:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 0.08 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000129 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000129 a geo:Geometry ;
+    geo:asWKT "POINT(5.10159 51.18148)"^^geo:wktLiteral .
+
+brand:WF000130 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000130" ;
+    schema:name "Bosbrand Bouillon"@nl ;
+    schema:startDate "2023-09-09T11:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-09-09T15:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bouillon ;
+    wf:areaHa 6.10 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000130 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000130 a geo:Geometry ;
+    geo:asWKT "POINT(5.08957 49.78401)"^^geo:wktLiteral .
+
+brand:WF000131 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000131" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2023-09-12T17:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-09-13T03:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 3.55 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000131 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000131 a geo:Geometry ;
+    geo:asWKT "POINT(5.15596 51.15311)"^^geo:wktLiteral .
+
+brand:WF000132 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000132" ;
+    schema:name "Heidebrand Zonhoven"@nl ;
+    schema:startDate "2023-10-02T13:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:zonhoven ;
+    wf:areaHa 5.91 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000132 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000132 a geo:Geometry ;
+    geo:asWKT "POINT(5.35549 50.97265)"^^geo:wktLiteral .
+
+brand:WF000133 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000133" ;
+    schema:name "Bosbrand Lommel"@nl ;
+    schema:startDate "2023-10-12T19:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2023-10-12T20:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 2.16 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000133 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000133 a geo:Geometry ;
+    geo:asWKT "POINT(5.31239 51.24022)"^^geo:wktLiteral .
+
+brand:WF000134 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000134" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2024-01-03T19:15:00+01:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 8.12 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000134 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000134 a geo:Geometry ;
+    geo:asWKT "POINT(5.12954 51.18632)"^^geo:wktLiteral .
+
+brand:WF000135 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000135" ;
+    schema:name "Bosbrand Wachtebeke"@nl ;
+    schema:startDate "2024-01-28T17:00:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2024-01-28T20:00:00+01:00"^^xsd:dateTime ;
+    schema:location gem:wachtebeke ;
+    wf:areaHa 8.45 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000135 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000135 a geo:Geometry ;
+    geo:asWKT "POINT(3.86347 51.16062)"^^geo:wktLiteral .
+
+brand:WF000136 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000136" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2024-02-26T10:35:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2024-02-26T12:35:00+01:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 7.31 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000136 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000136 a geo:Geometry ;
+    geo:asWKT "POINT(6.11709 50.42467)"^^geo:wktLiteral .
+
+brand:WF000137 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000137" ;
+    schema:name "Heidebrand Peer"@nl ;
+    schema:startDate "2024-03-06T10:25:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2024-03-06T15:25:00+01:00"^^xsd:dateTime ;
+    schema:location gem:peer ;
+    wf:areaHa 1.15 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000137 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000137 a geo:Geometry ;
+    geo:asWKT "POINT(5.44049 51.11303)"^^geo:wktLiteral .
+
+brand:WF000138 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000138" ;
+    schema:name "Bosbrand Aarschot"@nl ;
+    schema:startDate "2024-03-19T15:20:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2024-03-19T16:20:00+01:00"^^xsd:dateTime ;
+    schema:location gem:aarschot ;
+    wf:areaHa 2.41 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000138 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000138 a geo:Geometry ;
+    geo:asWKT "POINT(4.81936 50.96400)"^^geo:wktLiteral .
+
+brand:WF000139 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000139" ;
+    schema:name "Heidebrand Kalmthout"@nl ;
+    schema:startDate "2024-04-01T18:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:kalmthout ;
+    wf:areaHa 4.05 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000139 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000139 a geo:Geometry ;
+    geo:asWKT "POINT(4.45321 51.36052)"^^geo:wktLiteral .
+
+brand:WF000140 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000140" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2024-04-07T19:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-04-07T22:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 4.32 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000140 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000140 a geo:Geometry ;
+    geo:asWKT "POINT(5.15914 51.16542)"^^geo:wktLiteral .
+
+brand:WF000141 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000141" ;
+    schema:name "Bosbrand Tervuren"@nl ;
+    schema:startDate "2024-04-21T15:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:tervuren ;
+    wf:areaHa 4.00 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000141 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000141 a geo:Geometry ;
+    geo:asWKT "POINT(4.52485 50.83495)"^^geo:wktLiteral .
+
+brand:WF000142 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000142" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2024-05-05T13:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-05-05T19:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 9.71 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000142 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000142 a geo:Geometry ;
+    geo:asWKT "POINT(5.25705 51.10491)"^^geo:wktLiteral .
+
+brand:WF000143 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000143" ;
+    schema:name "Bosbrand Wachtebeke"@nl ;
+    schema:startDate "2024-05-12T15:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:wachtebeke ;
+    wf:areaHa 7.91 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000143 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000143 a geo:Geometry ;
+    geo:asWKT "POINT(3.87645 51.17721)"^^geo:wktLiteral .
+
+brand:WF000144 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000144" ;
+    schema:name "Heidebrand Brecht"@nl ;
+    schema:startDate "2024-05-16T15:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-05-16T17:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:brecht ;
+    wf:areaHa 2.06 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000144 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000144 a geo:Geometry ;
+    geo:asWKT "POINT(4.63734 51.33427)"^^geo:wktLiteral .
+
+brand:WF000145 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000145" ;
+    schema:name "Bosbrand Lommel"@nl ;
+    schema:startDate "2024-05-21T14:00:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-05-21T18:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 2.25 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000145 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000145 a geo:Geometry ;
+    geo:asWKT "POINT(5.32504 51.23274)"^^geo:wktLiteral .
+
+brand:WF000146 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000146" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2024-06-04T11:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 22.40 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000146 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000146 a geo:Geometry ;
+    geo:asWKT "POINT(5.34559 51.14862)"^^geo:wktLiteral .
+
+brand:WF000147 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000147" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2024-06-06T13:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 2.34 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000147 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000147 a geo:Geometry ;
+    geo:asWKT "POINT(5.14166 51.18178)"^^geo:wktLiteral .
+
+brand:WF000148 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000148" ;
+    schema:name "Heidebrand Retie"@nl ;
+    schema:startDate "2024-06-06T17:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-06-06T21:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:retie ;
+    wf:areaHa 10.86 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000148 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000148 a geo:Geometry ;
+    geo:asWKT "POINT(5.09385 51.28964)"^^geo:wktLiteral .
+
+brand:WF000149 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000149" ;
+    schema:name "Bosbrand Ottignies-Louvain-la-Neuve"@nl ;
+    schema:startDate "2024-06-11T13:25:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-06-11T20:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:ottignies ;
+    wf:areaHa 0.95 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000149 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000149 a geo:Geometry ;
+    geo:asWKT "POINT(4.58189 50.68583)"^^geo:wktLiteral .
+
+brand:WF000150 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000150" ;
+    schema:name "Bosbrand Watermaal-Bosvoorde"@nl ;
+    schema:startDate "2024-06-16T15:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-06-16T19:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:watermaal-bosvoorde ;
+    wf:areaHa 6.20 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000150 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000150 a geo:Geometry ;
+    geo:asWKT "POINT(4.43391 50.80676)"^^geo:wktLiteral .
+
+brand:WF000151 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000151" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2024-06-17T15:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-06-17T23:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 0.09 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000151 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000151 a geo:Geometry ;
+    geo:asWKT "POINT(5.17240 51.18275)"^^geo:wktLiteral .
+
+brand:WF000152 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000152" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2024-06-21T11:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-06-21T17:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 4.06 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000152 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000152 a geo:Geometry ;
+    geo:asWKT "POINT(5.36415 51.12032)"^^geo:wktLiteral .
+
+brand:WF000153 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000153" ;
+    schema:name "Bosbrand Spa"@nl ;
+    schema:startDate "2024-07-02T11:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:spa ;
+    wf:areaHa 0.15 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000153 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000153 a geo:Geometry ;
+    geo:asWKT "POINT(5.85772 50.50480)"^^geo:wktLiteral .
+
+brand:WF000154 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000154" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2024-07-05T15:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-07-05T19:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 7.43 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000154 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000154 a geo:Geometry ;
+    geo:asWKT "POINT(5.51689 50.94559)"^^geo:wktLiteral .
+
+brand:WF000155 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000155" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2024-07-08T10:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-07-08T16:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 3.95 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000155 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000155 a geo:Geometry ;
+    geo:asWKT "POINT(5.36744 51.11341)"^^geo:wktLiteral .
+
+brand:WF000156 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000156" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2024-07-09T16:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-07-09T17:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 0.92 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000156 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000156 a geo:Geometry ;
+    geo:asWKT "POINT(5.48644 50.94277)"^^geo:wktLiteral .
+
+brand:WF000157 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000157" ;
+    schema:name "Bosbrand Bastenaken"@nl ;
+    schema:startDate "2024-08-08T18:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bastogne ;
+    wf:areaHa 5.50 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000157 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000157 a geo:Geometry ;
+    geo:asWKT "POINT(5.69471 49.99003)"^^geo:wktLiteral .
+
+brand:WF000158 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000158" ;
+    schema:name "Bosbrand Bastenaken"@nl ;
+    schema:startDate "2024-08-18T14:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:bastogne ;
+    wf:areaHa 2.46 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000158 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000158 a geo:Geometry ;
+    geo:asWKT "POINT(5.71635 50.00855)"^^geo:wktLiteral .
+
+brand:WF000159 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000159" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2024-08-20T18:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-08-20T19:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 5.16 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000159 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000159 a geo:Geometry ;
+    geo:asWKT "POINT(5.15783 51.17442)"^^geo:wktLiteral .
+
+brand:WF000160 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000160" ;
+    schema:name "Heidebrand Brecht"@nl ;
+    schema:startDate "2024-08-21T18:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-08-21T20:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:brecht ;
+    wf:areaHa 12.58 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000160 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000160 a geo:Geometry ;
+    geo:asWKT "POINT(4.66700 51.36192)"^^geo:wktLiteral .
+
+brand:WF000161 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000161" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2024-08-25T19:10:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-08-26T04:10:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 4.00 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000161 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000161 a geo:Geometry ;
+    geo:asWKT "POINT(5.51182 50.96337)"^^geo:wktLiteral .
+
+brand:WF000162 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000162" ;
+    schema:name "Bosbrand Zonhoven"@nl ;
+    schema:startDate "2024-09-24T18:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:zonhoven ;
+    wf:areaHa 1.80 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000162 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000162 a geo:Geometry ;
+    geo:asWKT "POINT(5.37196 50.98589)"^^geo:wktLiteral .
+
+brand:WF000163 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000163" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2024-10-08T11:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 0.55 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000163 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000163 a geo:Geometry ;
+    geo:asWKT "POINT(5.49589 50.97759)"^^geo:wktLiteral .
+
+brand:WF000164 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000164" ;
+    schema:name "Heidebrand Balen"@nl ;
+    schema:startDate "2024-10-14T12:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2024-10-14T15:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:balen ;
+    wf:areaHa 24.42 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000164 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000164 a geo:Geometry ;
+    geo:asWKT "POINT(5.14221 51.16067)"^^geo:wktLiteral .
+
+brand:WF000165 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000165" ;
+    schema:name "Bosbrand Herentals"@nl ;
+    schema:startDate "2024-10-22T14:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:herentals ;
+    wf:areaHa 2.64 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000165 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000165 a geo:Geometry ;
+    geo:asWKT "POINT(4.81680 51.19354)"^^geo:wktLiteral .
+
+brand:WF000166 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000166" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2025-02-22T19:55:00+01:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 2.53 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000166 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000166 a geo:Geometry ;
+    geo:asWKT "POINT(5.24728 51.13789)"^^geo:wktLiteral .
+
+brand:WF000167 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000167" ;
+    schema:name "Bosbrand Genk"@nl ;
+    schema:startDate "2025-03-02T11:25:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2025-03-02T14:25:00+01:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 0.43 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000167 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000167 a geo:Geometry ;
+    geo:asWKT "POINT(5.51790 50.97341)"^^geo:wktLiteral .
+
+brand:WF000168 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000168" ;
+    schema:name "Bosbrand Wachtebeke"@nl ;
+    schema:startDate "2025-03-02T14:35:00+01:00"^^xsd:dateTime ;
+    schema:location gem:wachtebeke ;
+    wf:areaHa 0.46 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000168 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000168 a geo:Geometry ;
+    geo:asWKT "POINT(3.85254 51.17460)"^^geo:wktLiteral .
+
+brand:WF000169 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000169" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2025-03-03T10:15:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2025-03-03T11:15:00+01:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 4.65 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000169 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000169 a geo:Geometry ;
+    geo:asWKT "POINT(5.23006 51.11784)"^^geo:wktLiteral .
+
+brand:WF000170 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000170" ;
+    schema:name "Heidebrand Retie"@nl ;
+    schema:startDate "2025-03-20T12:10:00+01:00"^^xsd:dateTime ;
+    schema:location gem:retie ;
+    wf:areaHa 4.96 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000170 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000170 a geo:Geometry ;
+    geo:asWKT "POINT(5.09268 51.27916)"^^geo:wktLiteral .
+
+brand:WF000171 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000171" ;
+    schema:name "Bosbrand Brecht"@nl ;
+    schema:startDate "2025-04-01T14:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:brecht ;
+    wf:areaHa 6.08 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000171 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000171 a geo:Geometry ;
+    geo:asWKT "POINT(4.65464 51.33573)"^^geo:wktLiteral .
+
+brand:WF000172 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000172" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2025-04-01T19:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 2.54 ;
+    wf:cause oorzaak:bliksem ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000172 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000172 a geo:Geometry ;
+    geo:asWKT "POINT(5.10347 51.19492)"^^geo:wktLiteral .
+
+brand:WF000173 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000173" ;
+    schema:name "Bosbrand Chimay"@nl ;
+    schema:startDate "2025-04-02T17:05:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-04-02T20:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:chimay ;
+    wf:areaHa 0.40 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000173 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000173 a geo:Geometry ;
+    geo:asWKT "POINT(4.29542 50.05413)"^^geo:wktLiteral .
+
+brand:WF000174 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000174" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2025-04-12T14:25:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-04-12T22:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 16.95 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000174 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000174 a geo:Geometry ;
+    geo:asWKT "POINT(5.14367 51.18884)"^^geo:wktLiteral .
+
+brand:WF000175 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000175" ;
+    schema:name "Bosbrand Houthalen-Helchteren"@nl ;
+    schema:startDate "2025-04-12T16:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-04-13T01:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:houthalen-helchteren ;
+    wf:areaHa 1.90 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000175 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000175 a geo:Geometry ;
+    geo:asWKT "POINT(5.36426 51.01969)"^^geo:wktLiteral .
+
+brand:WF000176 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000176" ;
+    schema:name "Bosbrand Spa"@nl ;
+    schema:startDate "2025-04-28T11:00:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-04-28T19:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:spa ;
+    wf:areaHa 1.72 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000176 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000176 a geo:Geometry ;
+    geo:asWKT "POINT(5.88203 50.50723)"^^geo:wktLiteral .
+
+brand:WF000177 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000177" ;
+    schema:name "Heidebrand Peer"@nl ;
+    schema:startDate "2025-05-01T10:30:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-05-01T18:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:peer ;
+    wf:areaHa 1.32 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000177 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000177 a geo:Geometry ;
+    geo:asWKT "POINT(5.43624 51.14590)"^^geo:wktLiteral .
+
+brand:WF000178 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000178" ;
+    schema:name "Bosbrand Watermaal-Bosvoorde"@nl ;
+    schema:startDate "2025-05-07T10:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-05-07T18:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:watermaal-bosvoorde ;
+    wf:areaHa 0.62 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000178 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000178 a geo:Geometry ;
+    geo:asWKT "POINT(4.43855 50.81878)"^^geo:wktLiteral .
+
+brand:WF000179 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000179" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2025-05-07T14:35:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-05-07T17:35:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 1.15 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000179 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000179 a geo:Geometry ;
+    geo:asWKT "POINT(6.12084 50.39580)"^^geo:wktLiteral .
+
+brand:WF000180 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000180" ;
+    schema:name "Bosbrand Mol"@nl ;
+    schema:startDate "2025-05-08T13:05:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-05-08T17:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:mol ;
+    wf:areaHa 0.60 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000180 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000180 a geo:Geometry ;
+    geo:asWKT "POINT(5.11750 51.20245)"^^geo:wktLiteral .
+
+brand:WF000181 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000181" ;
+    schema:name "Heidebrand Leopoldsburg"@nl ;
+    schema:startDate "2025-05-22T11:45:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-05-22T19:45:00+02:00"^^xsd:dateTime ;
+    schema:location gem:leopoldsburg ;
+    wf:areaHa 0.21 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000181 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000181 a geo:Geometry ;
+    geo:asWKT "POINT(5.27936 51.11213)"^^geo:wktLiteral .
+
+brand:WF000182 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000182" ;
+    schema:name "Heidebrand Maasmechelen"@nl ;
+    schema:startDate "2025-06-04T12:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-06-04T17:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 4.77 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000182 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000182 a geo:Geometry ;
+    geo:asWKT "POINT(5.66719 50.96078)"^^geo:wktLiteral .
+
+brand:WF000183 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000183" ;
+    schema:name "Heidebrand Peer"@nl ;
+    schema:startDate "2025-06-04T15:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-06-04T17:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:peer ;
+    wf:areaHa 3.18 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000183 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000183 a geo:Geometry ;
+    geo:asWKT "POINT(5.47809 51.11637)"^^geo:wktLiteral .
+
+brand:WF000184 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000184" ;
+    schema:name "Bosbrand Diest"@nl ;
+    schema:startDate "2025-06-18T16:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:diest ;
+    wf:areaHa 7.66 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000184 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000184 a geo:Geometry ;
+    geo:asWKT "POINT(5.03119 50.97352)"^^geo:wktLiteral .
+
+brand:WF000185 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000185" ;
+    schema:name "Veenbrand Waimes"@nl ;
+    schema:startDate "2025-06-21T18:30:00+02:00"^^xsd:dateTime ;
+    schema:location gem:waimes ;
+    wf:areaHa 7.84 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:veen ;
+    geo:hasGeometry geometrie:WF000185 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000185 a geo:Geometry ;
+    geo:asWKT "POINT(6.11831 50.42858)"^^geo:wktLiteral .
+
+brand:WF000186 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000186" ;
+    schema:name "Bosbrand Chimay"@nl ;
+    schema:startDate "2025-06-23T18:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-06-23T20:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:chimay ;
+    wf:areaHa 6.31 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000186 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000186 a geo:Geometry ;
+    geo:asWKT "POINT(4.32970 50.04275)"^^geo:wktLiteral .
+
+brand:WF000187 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000187" ;
+    schema:name "Bosbrand Aarschot"@nl ;
+    schema:startDate "2025-07-05T17:25:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-07-06T03:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:aarschot ;
+    wf:areaHa 0.62 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000187 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000187 a geo:Geometry ;
+    geo:asWKT "POINT(4.85280 50.98749)"^^geo:wktLiteral .
+
+brand:WF000188 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000188" ;
+    schema:name "Bosbrand Ottignies-Louvain-la-Neuve"@nl ;
+    schema:startDate "2025-07-07T12:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:ottignies ;
+    wf:areaHa 0.06 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000188 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000188 a geo:Geometry ;
+    geo:asWKT "POINT(4.59661 50.68473)"^^geo:wktLiteral .
+
+brand:WF000189 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000189" ;
+    schema:name "Bosbrand Lommel"@nl ;
+    schema:startDate "2025-07-09T12:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 0.76 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000189 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000189 a geo:Geometry ;
+    geo:asWKT "POINT(5.31162 51.24179)"^^geo:wktLiteral .
+
+brand:WF000190 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000190" ;
+    schema:name "Heidebrand Houthalen-Helchteren"@nl ;
+    schema:startDate "2025-07-12T15:50:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-07-12T16:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:houthalen-helchteren ;
+    wf:areaHa 2.79 ;
+    wf:cause oorzaak:sigaret ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000190 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000190 a geo:Geometry ;
+    geo:asWKT "POINT(5.38201 51.03966)"^^geo:wktLiteral .
+
+brand:WF000191 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000191" ;
+    schema:name "Bosbrand Lommel"@nl ;
+    schema:startDate "2025-07-15T19:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 7.38 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000191 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000191 a geo:Geometry ;
+    geo:asWKT "POINT(5.30051 51.22569)"^^geo:wktLiteral .
+
+brand:WF000192 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000192" ;
+    schema:name "Heidebrand Houthalen-Helchteren"@nl ;
+    schema:startDate "2025-07-24T14:40:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-07-24T21:40:00+02:00"^^xsd:dateTime ;
+    schema:location gem:houthalen-helchteren ;
+    wf:areaHa 2.71 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000192 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000192 a geo:Geometry ;
+    geo:asWKT "POINT(5.36376 51.02636)"^^geo:wktLiteral .
+
+brand:WF000193 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000193" ;
+    schema:name "Heidebrand Hechtel-Eksel"@nl ;
+    schema:startDate "2025-08-02T19:05:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-08-02T21:05:00+02:00"^^xsd:dateTime ;
+    schema:location gem:hechtel-eksel ;
+    wf:areaHa 3.40 ;
+    wf:cause oorzaak:bliksem ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000193 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000193 a geo:Geometry ;
+    geo:asWKT "POINT(5.35109 51.11125)"^^geo:wktLiteral .
+
+brand:WF000194 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000194" ;
+    schema:name "Heidebrand Genk"@nl ;
+    schema:startDate "2025-08-05T15:00:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-08-06T01:00:00+02:00"^^xsd:dateTime ;
+    schema:location gem:genk ;
+    wf:areaHa 2.07 ;
+    wf:cause oorzaak:militair ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000194 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000194 a geo:Geometry ;
+    geo:asWKT "POINT(5.51775 50.94203)"^^geo:wktLiteral .
+
+brand:WF000195 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000195" ;
+    schema:name "Bosbrand Aarschot"@nl ;
+    schema:startDate "2025-08-05T15:20:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-08-05T23:20:00+02:00"^^xsd:dateTime ;
+    schema:location gem:aarschot ;
+    wf:areaHa 0.10 ;
+    wf:cause oorzaak:opzet ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000195 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000195 a geo:Geometry ;
+    geo:asWKT "POINT(4.86867 50.99880)"^^geo:wktLiteral .
+
+brand:WF000196 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000196" ;
+    schema:name "Bosbrand Watermaal-Bosvoorde"@nl ;
+    schema:startDate "2025-08-28T17:50:00+02:00"^^xsd:dateTime ;
+    schema:location gem:watermaal-bosvoorde ;
+    wf:areaHa 0.28 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000196 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000196 a geo:Geometry ;
+    geo:asWKT "POINT(4.43819 50.80888)"^^geo:wktLiteral .
+
+brand:WF000197 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000197" ;
+    schema:name "Bosbrand Aarschot"@nl ;
+    schema:startDate "2025-09-08T18:55:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-09-09T02:55:00+02:00"^^xsd:dateTime ;
+    schema:location gem:aarschot ;
+    wf:areaHa 14.82 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000197 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000197 a geo:Geometry ;
+    geo:asWKT "POINT(4.82547 50.97963)"^^geo:wktLiteral .
+
+brand:WF000198 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000198" ;
+    schema:name "Heidebrand Lommel"@nl ;
+    schema:startDate "2025-09-20T17:15:00+02:00"^^xsd:dateTime ;
+    schema:endDate "2025-09-20T23:15:00+02:00"^^xsd:dateTime ;
+    schema:location gem:lommel ;
+    wf:areaHa 1.86 ;
+    wf:cause oorzaak:onbekend ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000198 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000198 a geo:Geometry ;
+    geo:asWKT "POINT(5.28389 51.24887)"^^geo:wktLiteral .
+
+brand:WF000199 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000199" ;
+    schema:name "Heidebrand Maasmechelen"@nl ;
+    schema:startDate "2025-10-18T15:25:00+02:00"^^xsd:dateTime ;
+    schema:location gem:maasmechelen ;
+    wf:areaHa 2.72 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:heide ;
+    geo:hasGeometry geometrie:WF000199 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000199 a geo:Geometry ;
+    geo:asWKT "POINT(5.71352 50.98624)"^^geo:wktLiteral .
+
+brand:WF000200 a wf:Wildfire, schema:Event, geo:Feature ;
+    dct:identifier "WF000200" ;
+    schema:name "Bosbrand Malmedy"@nl ;
+    schema:startDate "2025-12-20T18:45:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2025-12-20T22:45:00+01:00"^^xsd:dateTime ;
+    schema:location gem:malmedy ;
+    wf:areaHa 1.05 ;
+    wf:cause oorzaak:kampvuur ;
+    wf:vegetation vegetatie:bos ;
+    geo:hasGeometry geometrie:WF000200 ;
+    prov:wasGeneratedBy <https://wildfire.example/run/seed-42> .
+
+geometrie:WF000200 a geo:Geometry ;
+    geo:asWKT "POINT(6.04159 50.44951)"^^geo:wktLiteral .

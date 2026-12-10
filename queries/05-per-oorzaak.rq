@@ -1,0 +1,19 @@
+# Hoeveel branden per hoofdoorzaak (menselijk, natuurlijk, onbekend)?
+# Leert: een property path. skos:broader* volgt nul of meer stappen omhoog in de boom,
+# dus sigaret -> onvoorzichtigheid -> menselijk. Zo tel je alles onder "menselijk" samen.
+# FILTER (LANG(...) = "nl") kiest het Nederlandse label uit de vier talen.
+
+PREFIX wf:   <https://wildfire.example/def#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?hoofdoorzaak (COUNT(?brand) AS ?aantal)
+WHERE {
+  ?brand a wf:Wildfire ;
+         wf:cause ?oorzaak .
+  ?oorzaak skos:broader* ?top .
+  ?top skos:topConceptOf ?lijst ;
+       skos:prefLabel ?hoofdoorzaak .
+  FILTER (LANG(?hoofdoorzaak) = "nl")
+}
+GROUP BY ?hoofdoorzaak
+ORDER BY DESC(?aantal)

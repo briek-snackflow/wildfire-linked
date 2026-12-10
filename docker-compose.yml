@@ -1,0 +1,65 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    ports:
+      - "5180:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      # In de container is localhost de frontend zelf. Vite moet /api naar de backend-container sturen.
+      - BACKEND_URL=http://backend:8000
+    # Bij elke start eerst nieuwe pakketten installeren, zodat na een git pull niets ontbreekt.
+    command: sh -c "pnpm install --frozen-lockfile --config.confirmModulesPurge=false && pnpm dev --host 0.0.0.0"
+
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    ports:
+      - "8180:8000"
+    volumes:
+      - ./backend:/app
+      - /app/vendor
+      # De Turtle-bestanden. php artisan wildfire:generate schrijft hierin.
+      - ./data:/data
+    environment:
+      - WILDFIRE_DATA_PATH=/data
+
+  # De Solid pod (Community Solid Server). Hier staat alle data, als gewone Turtle-bestanden achter HTTP.
+  # file-root.json: de bestanden komen op schijf en iedereen mag lezen en schrijven (geen login, fictieve data).
+  # De server luistert binnen en buiten op 3070. Hij aanvaardt enkel adressen die beginnen met zijn
+  # basis-URL, dus alles moet hem aanspreken als http://localhost:3070/.
+  # Vullen doe je met scripts/load.sh.
+  solid:
+    image: solidproject/community-server:7
+    command: --baseUrl http://localhost:3070/ --port 3070 --config @css:config/file-root.json --rootFilePath /pod
+    ports:
+      - "3070:3070"
+      # De poort van Comunica hieronder. Die deelt het netwerk van deze container.
+      - "3071:3071"
+    volumes:
+      - pod:/pod
+
+  # Comunica beantwoordt SPARQL-query's op http://localhost:3071/sparql door de bestanden in de pod te lezen.
+  # network_mode: Comunica draait in het netwerk van de pod, zo is http://localhost:3070 ook hier de pod.
+  # -i: bij elke query opnieuw lezen, zodat een nieuwe brand meteen meetelt.
+  comunica:
+    build: ./comunica
+    network_mode: service:solid
+    depends_on:
+      - solid
+    command: >
+      http://localhost:3070/wildfire/vocab.ttl
+      http://localhost:3070/wildfire/causes.ttl
+      http://localhost:3070/wildfire/vegetation.ttl
+      http://localhost:3070/wildfire/places.ttl
+      http://localhost:3070/wildfire/fires.ttl
+      --port 3071 -i
+    mem_limit: 1g
+
+volumes:
+  pod:
