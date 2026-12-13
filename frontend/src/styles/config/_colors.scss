@@ -18,3 +18,8 @@ $color-flame-found: #a16207;
 $color-warning: #b54708;
 $color-success: #2b7a3d;
 $color-focus: #2563eb;
+
+// Voor de graaf (FireGraph.vue) en de route van de brandweer (FireDetailMap.vue). Die tekenen op een
+// canvas en kennen geen SCSS, daarom staan dezelfde waarden daar nog eens in de code.
+$color-route: #1d6fa5;
+$color-cause: #7c3aed;

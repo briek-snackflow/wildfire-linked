@@ -3,11 +3,13 @@ import { mount } from '@vue/test-utils'
 import AppLogo from '../AppLogo.vue'
 
 describe('AppLogo', () => {
-  it('renders the logo with an accessible name', () => {
+  it('shows the name as text, so a screen reader reads it', () => {
     const wrapper = mount(AppLogo)
-    const image = wrapper.find('img')
 
-    expect(image.attributes('alt')).toBe('Belgium Wildfire Viewer')
-    expect(image.attributes('src')).toBeTruthy()
+    expect(wrapper.text()).toBe('Wildfire Cases Linked')
+  })
+
+  it('hides the drawing from a screen reader', () => {
+    expect(mount(AppLogo).find('svg').attributes('aria-hidden')).toBe('true')
   })
 })
