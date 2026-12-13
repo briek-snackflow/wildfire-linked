@@ -8,6 +8,9 @@
 		# cloudflared zit in hetzelfde Docker-netwerk en zet X-Forwarded-Proto: https.
 		# Zonder deze regel overschrijft Caddy dat met http, en maakt Laravel adressen met http://.
 		trusted_proxies static private_ranges
+		# Het echte adres van de bezoeker zet Cloudflare in Cf-Connecting-Ip. Caddy geeft dat door
+		# als X-Forwarded-For, zodat de limieten in Laravel per bezoeker tellen.
+		client_ip_headers Cf-Connecting-Ip X-Forwarded-For
 	}
 	log {
 		output stdout
