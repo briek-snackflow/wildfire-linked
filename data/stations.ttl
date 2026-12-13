@@ -1,0 +1,121 @@
+# Fictieve brandweerposten, met de hand. De plaats is ongeveer het centrum van een echte stad in de
+# buurt van de gemeenten met branden, de post zelf is verzonnen.
+# OSRM berekent vanuit welke post je het snelst bij een brand bent (zie GET /api/v1/fire-cases/{id}/route).
+#
+# schema:FireStation bestaat al in schema.org, dus geen eigen term. De plaats is een GeoSPARQL-punt,
+# net als bij een brand.
+
+@prefix schema:    <https://schema.org/> .
+@prefix geo:       <http://www.opengis.net/ont/geosparql#> .
+@prefix provincie: <https://wildfire.example/provincie/> .
+@prefix gewest:    <https://wildfire.example/gewest/> .
+@prefix post:      <https://wildfire.example/post/> .
+@prefix geometrie: <https://wildfire.example/geometrie/> .
+
+post:kapellen a schema:FireStation ;
+    schema:name "Brandweerpost Kapellen"@nl ;
+    schema:containedInPlace provincie:antwerpen ;
+    geo:hasGeometry geometrie:post-kapellen .
+geometrie:post-kapellen a geo:Geometry ; geo:asWKT "POINT(4.4320 51.3130)"^^geo:wktLiteral .
+
+post:turnhout a schema:FireStation ;
+    schema:name "Brandweerpost Turnhout"@nl ;
+    schema:containedInPlace provincie:antwerpen ;
+    geo:hasGeometry geometrie:post-turnhout .
+geometrie:post-turnhout a geo:Geometry ; geo:asWKT "POINT(4.9440 51.3220)"^^geo:wktLiteral .
+
+post:geel a schema:FireStation ;
+    schema:name "Brandweerpost Geel"@nl ;
+    schema:containedInPlace provincie:antwerpen ;
+    geo:hasGeometry geometrie:post-geel .
+geometrie:post-geel a geo:Geometry ; geo:asWKT "POINT(4.9890 51.1620)"^^geo:wktLiteral .
+
+post:lommel a schema:FireStation ;
+    schema:name "Brandweerpost Lommel"@nl ;
+    schema:containedInPlace provincie:limburg ;
+    geo:hasGeometry geometrie:post-lommel .
+geometrie:post-lommel a geo:Geometry ; geo:asWKT "POINT(5.3130 51.2300)"^^geo:wktLiteral .
+
+post:hasselt a schema:FireStation ;
+    schema:name "Brandweerpost Hasselt"@nl ;
+    schema:containedInPlace provincie:limburg ;
+    geo:hasGeometry geometrie:post-hasselt .
+geometrie:post-hasselt a geo:Geometry ; geo:asWKT "POINT(5.3380 50.9300)"^^geo:wktLiteral .
+
+post:genk a schema:FireStation ;
+    schema:name "Brandweerpost Genk"@nl ;
+    schema:containedInPlace provincie:limburg ;
+    geo:hasGeometry geometrie:post-genk .
+geometrie:post-genk a geo:Geometry ; geo:asWKT "POINT(5.5000 50.9650)"^^geo:wktLiteral .
+
+post:diest a schema:FireStation ;
+    schema:name "Brandweerpost Diest"@nl ;
+    schema:containedInPlace provincie:vlaams-brabant ;
+    geo:hasGeometry geometrie:post-diest .
+geometrie:post-diest a geo:Geometry ; geo:asWKT "POINT(5.0510 50.9890)"^^geo:wktLiteral .
+
+post:leuven a schema:FireStation ;
+    schema:name "Brandweerpost Leuven"@nl ;
+    schema:containedInPlace provincie:vlaams-brabant ;
+    geo:hasGeometry geometrie:post-leuven .
+geometrie:post-leuven a geo:Geometry ; geo:asWKT "POINT(4.7010 50.8790)"^^geo:wktLiteral .
+
+post:lokeren a schema:FireStation ;
+    schema:name "Brandweerpost Lokeren"@nl ;
+    schema:containedInPlace provincie:oost-vlaanderen ;
+    geo:hasGeometry geometrie:post-lokeren .
+geometrie:post-lokeren a geo:Geometry ; geo:asWKT "POINT(3.9930 51.1040)"^^geo:wktLiteral .
+
+post:veurne a schema:FireStation ;
+    schema:name "Brandweerpost Veurne"@nl ;
+    schema:containedInPlace provincie:west-vlaanderen ;
+    geo:hasGeometry geometrie:post-veurne .
+geometrie:post-veurne a geo:Geometry ; geo:asWKT "POINT(2.6630 51.0730)"^^geo:wktLiteral .
+
+post:elsene a schema:FireStation ;
+    schema:name "Brandweerpost Elsene"@nl ;
+    schema:containedInPlace gewest:brussel ;
+    geo:hasGeometry geometrie:post-elsene .
+geometrie:post-elsene a geo:Geometry ; geo:asWKT "POINT(4.3720 50.8270)"^^geo:wktLiteral .
+
+post:waver a schema:FireStation ;
+    schema:name "Brandweerpost Waver"@nl ;
+    schema:containedInPlace provincie:waals-brabant ;
+    geo:hasGeometry geometrie:post-waver .
+geometrie:post-waver a geo:Geometry ; geo:asWKT "POINT(4.6080 50.7170)"^^geo:wktLiteral .
+
+post:verviers a schema:FireStation ;
+    schema:name "Brandweerpost Verviers"@nl ;
+    schema:containedInPlace provincie:luik ;
+    geo:hasGeometry geometrie:post-verviers .
+geometrie:post-verviers a geo:Geometry ; geo:asWKT "POINT(5.8620 50.5890)"^^geo:wktLiteral .
+
+post:malmedy a schema:FireStation ;
+    schema:name "Brandweerpost Malmedy"@nl ;
+    schema:containedInPlace provincie:luik ;
+    geo:hasGeometry geometrie:post-malmedy .
+geometrie:post-malmedy a geo:Geometry ; geo:asWKT "POINT(6.0280 50.4260)"^^geo:wktLiteral .
+
+post:bastenaken a schema:FireStation ;
+    schema:name "Brandweerpost Bastenaken"@nl ;
+    schema:containedInPlace provincie:luxemburg ;
+    geo:hasGeometry geometrie:post-bastenaken .
+geometrie:post-bastenaken a geo:Geometry ; geo:asWKT "POINT(5.7160 50.0000)"^^geo:wktLiteral .
+
+post:neufchateau a schema:FireStation ;
+    schema:name "Brandweerpost Neufchâteau"@nl ;
+    schema:containedInPlace provincie:luxemburg ;
+    geo:hasGeometry geometrie:post-neufchateau .
+geometrie:post-neufchateau a geo:Geometry ; geo:asWKT "POINT(5.4350 49.8410)"^^geo:wktLiteral .
+
+post:chimay a schema:FireStation ;
+    schema:name "Brandweerpost Chimay"@nl ;
+    schema:containedInPlace provincie:henegouwen ;
+    geo:hasGeometry geometrie:post-chimay .
+geometrie:post-chimay a geo:Geometry ; geo:asWKT "POINT(4.3150 50.0480)"^^geo:wktLiteral .
+
+post:philippeville a schema:FireStation ;
+    schema:name "Brandweerpost Philippeville"@nl ;
+    schema:containedInPlace provincie:namen ;
+    geo:hasGeometry geometrie:post-philippeville .
+geometrie:post-philippeville a geo:Geometry ; geo:asWKT "POINT(4.5440 50.1960)"^^geo:wktLiteral .

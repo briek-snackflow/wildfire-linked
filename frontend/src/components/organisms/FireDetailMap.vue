@@ -7,11 +7,14 @@ import Feature from 'ol/Feature'
 import OlMap from 'ol/Map'
 import View from 'ol/View'
 import { Attribution, ScaleLine } from 'ol/control'
+import LineString from 'ol/geom/LineString'
 import Point from 'ol/geom/Point'
 import { defaults as defaultInteractions } from 'ol/interaction/defaults'
 import VectorLayer from 'ol/layer/Vector'
 import { fromLonLat } from 'ol/proj'
 import VectorSource from 'ol/source/Vector'
+import { Circle, Fill, Stroke, Style } from 'ol/style'
+import { createEmpty, extend } from 'ol/extent'
 import BaseIconButton from '@/components/atoms/BaseIconButton.vue'
 import {
   ANIMATION_DURATION,
@@ -26,15 +29,34 @@ import {
 import { applyLayerVisibility, createMapLayers, layerStack } from '@/helpers/map/layers'
 import { animationDuration } from '@/helpers/motion'
 import { fireFlameStyle } from '@/lib/fireCases'
+import type { FireRoute } from '@/lib/route'
 import type { FireDetail } from '@/types/fireDetail'
 
 const props = defineProps<{
   fire: FireDetail
+  // De route van de snelste brandweerpost (OSRM). Zolang ze er niet is, toont de kaart enkel de brand.
+  route?: FireRoute | null
 }>()
+
+// De route als donkere lijn met een witte rand, zodat ze op elke achtergrond leesbaar is.
+// Dezelfde kleur als $color-route in styles/config/_colors.scss.
+const ROUTE_STYLE = [
+  new Style({ stroke: new Stroke({ color: '#ffffff', width: 7 }) }),
+  new Style({ stroke: new Stroke({ color: '#1d6fa5', width: 4 }) }),
+]
+
+const STATION_STYLE = new Style({
+  image: new Circle({
+    radius: 8,
+    fill: new Fill({ color: '#1d6fa5' }),
+    stroke: new Stroke({ color: '#ffffff', width: 3 }),
+  }),
+})
 
 const container = useTemplateRef<HTMLDivElement>('container')
 const layers = createMapLayers()
 const flames = new VectorSource()
+const routes = new VectorSource()
 let map: OlMap | null = null
 
 // Zet het vlammetje op de plaats van de brand en zoom ernaartoe.
@@ -50,11 +72,37 @@ function showFire(fire: FireDetail): void {
   fit(false)
 }
 
+// Tekent de route en de post. De kaart zoomt dan uit tot ze de brand en de post samen toont.
+function showRoute(route: FireRoute | null | undefined): void {
+  routes.clear(true)
+
+  if (route) {
+    const line = new Feature({
+      geometry: new LineString(route.route.geometry.coordinates.map((point) => fromLonLat(point))),
+    })
+    line.setStyle(ROUTE_STYLE)
+
+    const station = new Feature({ geometry: new Point(fromLonLat(route.station.coordinates)) })
+    station.setStyle(STATION_STYLE)
+
+    routes.addFeatures([line, station])
+  }
+
+  fit(Boolean(route))
+}
+
 function fit(animate = true): void {
   const view = map?.getView()
-  const extent = flames.getExtent()
+  const extent = createEmpty()
 
-  if (!view || !extent || flames.isEmpty()) return
+  // Het vak rond de brand, en rond de route als die er is.
+  for (const source of [flames, routes]) {
+    const part = source.getExtent()
+
+    if (part && !source.isEmpty()) extend(extent, part)
+  }
+
+  if (!view || flames.isEmpty()) return
 
   view.fit(extent, {
     padding: Array(4).fill(FIRE_PADDING),
@@ -83,6 +131,7 @@ onMounted(() => {
     interactions: defaultInteractions({ mouseWheelZoom: false }),
     layers: [
       ...layerStack(layers),
+      new VectorLayer({ source: routes }),
       new VectorLayer({ source: flames, style: fireFlameStyle }),
     ],
     view: new View({
@@ -94,6 +143,7 @@ onMounted(() => {
   })
 
   showFire(props.fire)
+  showRoute(props.route)
 })
 
 onBeforeUnmount(() => {
@@ -102,6 +152,7 @@ onBeforeUnmount(() => {
 })
 
 watch(() => props.fire, showFire)
+watch(() => props.route, showRoute)
 </script>
 
 <template>
