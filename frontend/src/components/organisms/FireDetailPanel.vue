@@ -159,7 +159,10 @@ defineExpose({ focus })
           </p>
 
           <div class="fire-panel_actions">
-            <BaseButton :to="{ name: 'fire-detail', params: { code: caseCode(shown.id) } }" size="lg">
+            <BaseButton
+              :to="{ name: 'fire-detail', params: { code: caseCode(shown.id) } }"
+              size="lg"
+            >
               Bekijk details
               <ArrowRight aria-hidden="true" />
             </BaseButton>

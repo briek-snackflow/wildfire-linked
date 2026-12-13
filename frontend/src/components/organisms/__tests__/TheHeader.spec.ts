@@ -9,6 +9,6 @@ describe('TheHeader', () => {
 
     expect(link.attributes('href')).toBe('/')
     expect(link.attributes('aria-label')).toBe('Wildfire Cases Linked, naar de startpagina')
-    expect(link.find('img').exists()).toBe(true)
+    expect(link.find('.logo').exists()).toBe(true)
   })
 })

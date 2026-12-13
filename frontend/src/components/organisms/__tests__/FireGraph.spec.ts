@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest'
 import FireGraph from '../FireGraph.vue'
 
 // p5 tekent op een canvas, en dat kan jsdom niet. Daarom een lege p5 die enkel bijhoudt wat er gebeurt.
-const redraw = vi.fn()
+const redraw = vi.fn<() => void>()
 vi.mock('p5', () => ({
   default: class {
     width = 600

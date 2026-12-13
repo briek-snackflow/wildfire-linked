@@ -50,9 +50,11 @@ function respond(status: number, body: object): Response {
 
 // Beantwoordt de vraag naar de branden zoals de backend.
 function fakeBackend(fireStatus = 200) {
-  return vi.fn<typeof fetch>().mockImplementation(async (input) =>
-    isFireRequest(input) ? respond(fireStatus, collection) : respond(404, {}),
-  )
+  return vi
+    .fn<typeof fetch>()
+    .mockImplementation(async (input) =>
+      isFireRequest(input) ? respond(fireStatus, collection) : respond(404, {}),
+    )
 }
 
 function fireCalls(fetchMock: ReturnType<typeof fakeBackend>) {
@@ -65,7 +67,6 @@ function lastFireCall(fetchMock: ReturnType<typeof fakeBackend>) {
 }
 
 describe('useFireCasesStore', () => {
-
   it('sends the filters along and fetches again when one changes', async () => {
     const fetchMock = fakeBackend()
     vi.stubGlobal('fetch', fetchMock)

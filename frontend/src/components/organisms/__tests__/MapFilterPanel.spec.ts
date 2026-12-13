@@ -53,7 +53,12 @@ const lookups: Record<string, object[]> = {
   municipalities: [
     { id: 'mol', name: 'Mol', region: 'flanders', province_id: 'antwerpen' },
     { id: 'lommel', name: 'Lommel', region: 'flanders', province_id: 'limburg' },
-    { id: 'watermaal-bosvoorde', name: 'Watermaal-Bosvoorde', region: 'brussels', province_id: null },
+    {
+      id: 'watermaal-bosvoorde',
+      name: 'Watermaal-Bosvoorde',
+      region: 'brussels',
+      province_id: null,
+    },
   ],
   causes: [
     { id: 'menselijk', label: 'Menselijk', parent_id: null },

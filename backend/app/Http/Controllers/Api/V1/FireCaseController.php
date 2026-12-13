@@ -4,9 +4,15 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\FireCaseFilterRequest;
+use App\Services\FeedWriter;
 use App\Services\FireQueryBuilder;
+use App\Services\Osrm;
 use App\Services\SparqlClient;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
+use RuntimeException;
 use UnexpectedValueException;
 
 // De branden voor de kaart en de detailpagina. Alles komt via SPARQL uit de Solid pod.
@@ -15,6 +21,7 @@ class FireCaseController extends Controller
     public function __construct(
         private readonly SparqlClient $sparql,
         private readonly FireQueryBuilder $queries,
+        private readonly FeedWriter $feeds,
     ) {}
 
     // Alle branden die aan de filters voldoen, als GeoJSON. De query zelf gaat mee, zodat de
@@ -85,11 +92,27 @@ class FireCaseController extends Controller
             'vegetation' => isset($row['vegetatie'])
                 ? ['id' => $this->slug($row['vegetatie']), 'name' => $row['vegetatieNaam']]
                 : null,
+            // De RSS-feeds van haar gemeente en haar provincie (of Brussel), voor <link rel="alternate">.
+            'feeds' => array_map(
+                fn (array $feed) => ['title' => $feed['title'], 'url' => "/feeds/{$feed['path']}"],
+                $this->feeds->feedsFor($this->slug($row['plaats'])),
+            ),
+            // Alles hier is gewone tekst of een URL, nooit HTML (zie MentionParser).
             'mentions' => array_map(fn (array $mention) => [
                 'source' => $mention['bron'],
                 'title' => $mention['titel'],
                 'received_at' => $mention['datum'],
+                'summary' => $mention['fragment'] ?? null,
+                'published_at' => $mention['gepubliceerd'] ?? null,
+                'permalink' => $mention['permalink'] ?? null,
+                'author' => isset($mention['auteurNaam']) ? [
+                    'name' => $mention['auteurNaam'],
+                    'url' => $mention['auteurUrl'] ?? null,
+                    'photo' => $mention['auteurFoto'] ?? null,
+                ] : null,
             ], $this->sparql->select($this->queries->mentions($code))),
+            // Pagina's op andere sites over deze brand (schema:subjectOf).
+            'links' => array_column($this->sparql->select($this->queries->links($code)), 'link'),
         ]]);
     }
 
@@ -106,6 +129,89 @@ class FireCaseController extends Controller
         }
 
         return response()->json(['graph' => $graph, 'query' => $query]);
+    }
+
+    // Wat Wikidata over de gemeente van de brand weet (inwoners, oppervlakte, burgemeester, website,
+    // foto), met één SPARQL-query die de pod en Wikidata samen bevraagt (SERVICE).
+    // Via Comunica duurt dat soms een halve minuut. Daarom bewaren we het antwoord een dag: zo'n
+    // gegeven verandert zelden, en zo vragen we Wikidata niet bij elk bezoek opnieuw.
+    public function wikidata(int $id): JsonResponse
+    {
+        $code = sprintf('WF%06d', $id);
+        $query = $this->queries->wikidata($code);
+
+        try {
+            // Niets gevonden (null) bewaart Cache niet, dus dan wordt de volgende keer opnieuw gevraagd.
+            $row = Cache::remember("wikidata.{$code}", now()->addDay(), function () use ($query) {
+                return $this->sparql->select($query, timeout: 45)[0] ?? null;
+            });
+        } catch (ConnectionException|RequestException) {
+            return response()->json(['message' => 'Wikidata antwoordt nu niet. Probeer later opnieuw.'], 503);
+        }
+
+        if ($row === null) {
+            return response()->json(['message' => 'Wikidata weet niets over de gemeente van deze brand.'], 404);
+        }
+
+        return response()->json([
+            'wikidata' => [
+                'uri' => $row['wikidata'],
+                'municipality' => $row['gemeente'],
+                'population' => (int) $row['inwoners'],
+                'area_km2' => isset($row['oppervlakte']) ? (float) $row['oppervlakte'] : null,
+                'mayor' => $row['burgemeester'] ?? null,
+                'website' => $row['website'] ?? null,
+                'image' => $row['foto'] ?? null,
+            ],
+            'query' => $query,
+        ]);
+    }
+
+    // De snelste brandweerpost en de route naar de brand, berekend door OSRM.
+    // Eerst de rijtijd van alle posten naar de brand in één vraag (table), dan de weg van de snelste
+    // (route). Een route verandert niet, dus bewaren we ze een week.
+    public function route(int $id, Osrm $osrm): JsonResponse
+    {
+        $code = sprintf('WF%06d', $id);
+        $fire = $this->sparql->select($this->queries->fire($code))[0] ?? null;
+
+        if ($fire === null) {
+            return response()->json(['message' => 'Deze brand bestaat niet.'], 404);
+        }
+
+        try {
+            $result = Cache::remember("route.{$code}", now()->addWeek(), function () use ($fire, $osrm) {
+                $target = $this->point($fire['wkt'])['coordinates'];
+                $stations = array_map(fn (array $row) => [
+                    'uri' => $row['post'],
+                    'name' => $row['naam'],
+                    'coordinates' => $this->point($row['wkt'])['coordinates'],
+                ], $this->sparql->select($this->queries->stations()));
+
+                $times = $osrm->table(array_column($stations, 'coordinates'), $target);
+
+                // De posten van snel naar traag. Een post zonder route (null) komt achteraan.
+                $ranked = array_map(fn (array $station, array $time) => [...$station, ...$time], $stations, $times);
+                usort($ranked, fn (array $a, array $b) => ($a['duration'] ?? INF) <=> ($b['duration'] ?? INF));
+
+                $best = $ranked[0];
+
+                return [
+                    'station' => ['uri' => $best['uri'], 'name' => $best['name'], 'coordinates' => $best['coordinates']],
+                    'route' => $osrm->route($best['coordinates'], $target),
+                    // De drie snelste, om te tonen dat er echt vergeleken is.
+                    'candidates' => array_slice(array_map(fn (array $station) => [
+                        'name' => $station['name'],
+                        'duration' => $station['duration'],
+                        'distance' => $station['distance'],
+                    ], $ranked), 0, 3),
+                ];
+            });
+        } catch (ConnectionException|RequestException|RuntimeException) {
+            return response()->json(['message' => 'De route kon niet berekend worden. OSRM antwoordt nu niet.'], 503);
+        }
+
+        return response()->json($result);
     }
 
     /**

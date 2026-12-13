@@ -1,10 +1,4 @@
-import type {
-  FireStatus,
-  PeriodPreset,
-  Region,
-  SelectOption,
-  SortOption,
-} from '@/types/filters'
+import type { FireStatus, PeriodPreset, Region, SelectOption, SortOption } from '@/types/filters'
 
 // Standaard alle branden: met "laatste 30 dagen" is de kaart buiten het brandseizoen leeg.
 export const DEFAULT_PERIOD: PeriodPreset = 'all'

@@ -14,11 +14,11 @@ class SparqlClient
      *
      * @return list<array<string, string>>
      */
-    public function select(string $query): array
+    public function select(string $query, int $timeout = 15): array
     {
         $response = Http::asForm()
             ->accept('application/sparql-results+json')
-            ->timeout(15)
+            ->timeout($timeout)
             ->post(config('wildfire.sparql_endpoint'), ['query' => $query])
             ->throw();
 

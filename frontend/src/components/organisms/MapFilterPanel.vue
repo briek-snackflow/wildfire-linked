@@ -31,9 +31,8 @@ const emit = defineEmits<{
 const filterStore = useFireFiltersStore()
 const { filters, activeCount } = storeToRefs(filterStore)
 const { fires, sparql } = storeToRefs(useFireCasesStore())
-const { provinceOptions, municipalityOptions, causeOptions, vegetationOptions } = storeToRefs(
-  useLookupsStore(),
-)
+const { provinceOptions, municipalityOptions, causeOptions, vegetationOptions } =
+  storeToRefs(useLookupsStore())
 const panel = useTemplateRef<HTMLElement>('panel')
 
 const active = computed<Record<string, number>>(() => ({
@@ -167,7 +166,6 @@ defineExpose({ focus })
         <FilterGroup value="area" title="Oppervlakte" :fieldset="false" :active="active.area">
           <AreaRange v-model:min="filters.minArea" v-model:max="filters.maxArea" />
         </FilterGroup>
-
       </AccordionRoot>
 
       <!-- De query die de backend voor deze filters maakte. Verander een filter en de query verandert mee. -->

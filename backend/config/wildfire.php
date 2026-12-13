@@ -23,6 +23,20 @@ return [
     // Waar de kaart draait. De links in de RSS-feeds wijzen hiernaar.
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5180'),
 
+    // OSRM berekent de snelste brandweerpost en de route naar een brand. Standaard de publieke
+    // demoserver van OSRM (enkel voor licht gebruik, daarom bewaart de backend elke route).
+    // Een eigen server zet je op met scripts/osrm.sh, en dan OSRM_URL=http://localhost:5000.
+    'osrm_url' => env('OSRM_URL', 'https://router.project-osrm.org'),
+
+    // ActivityPub: de branden als account in de fediverse (Mastodon en co.), te volgen als
+    // @branden@localhost:5180. De sleutels om berichten te tekenen maakt de backend zelf de eerste keer.
+    'activitypub' => [
+        'username' => 'branden',
+        'name' => 'Wildfire Cases Linked',
+        'summary' => 'Elke nieuwe (fictieve) natuurbrand in België, zodra hij in de data staat.',
+        'key_path' => env('ACTIVITYPUB_KEY_PATH', storage_path('app/private/activitypub')),
+    ],
+
     // wikidata: hetzelfde gewest, dezelfde provincie of gemeente in Wikidata. De generator schrijft
     // daarvoor owl:sameAs in places.ttl. Opgezocht met de SPARQL-endpoint van Wikidata.
 
@@ -104,7 +118,11 @@ return [
     // Hoeveel branden er in een RSS-feed staan: de nieuwste.
     'feed_size' => 20,
 
-    // Waar de RSS-feeds komen. In public/ kan de webserver ze rechtstreeks geven, zonder PHP.
-    'feed_path' => env('WILDFIRE_FEED_PATH', public_path('feeds')),
+    // Waar de RSS-feeds komen. Niet in public/: RssController geeft ze door met ETag en Last-Modified,
+    // zodat een feedlezer 304 krijgt als er niets veranderd is.
+    'feed_path' => env('WILDFIRE_FEED_PATH', storage_path('app/feeds')),
+
+    // Hoelang een eigen feed (/feeds/eigen.xml met filters) bewaard blijft, in seconden.
+    'custom_feed_ttl' => 300,
 
 ];

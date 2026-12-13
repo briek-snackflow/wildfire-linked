@@ -48,20 +48,26 @@ class FireQueryBuilder
      * De nieuwste branden voor een RSS-feed, met de namen van de gemeente, de vegetatie en de oorzaak.
      * Dezelfde filters als op de kaart, bv. ['province' => 'limburg'] of ['vegetation' => 'heide'].
      *
-     * @param  array{province?: string, vegetation?: string}  $filters
+     * @param  array{year?: int|string, from?: string, to?: string, region?: list<string>, province?: string, municipality?: string, cause?: string, vegetation?: string, min_area?: int|float|string, max_area?: int|float|string}  $filters
      */
-    public function feed(array $filters, int $limit): string
+    public function feed(array $filters, int $limit, ?string $code = null): string
     {
         $extra = $this->filterLines($filters);
 
+        // Eén bepaalde brand, voor het bericht in de fediverse (zie ActivityPub\Documents).
+        if ($code !== null) {
+            $extra .= "\n  FILTER (?code = \"{$code}\")";
+        }
+
         return self::PREFIXES."\n\n".<<<SPARQL
-            SELECT ?code ?name ?start ?ha ?gemeente ?vegetatie ?oorzaak WHERE {
+            SELECT ?code ?name ?start ?ha ?wkt ?gemeente ?vegetatie ?oorzaak WHERE {
               ?brand a wf:Wildfire ;
                      dct:identifier ?code ;
                      schema:name ?name ;
                      schema:startDate ?start ;
                      wf:areaHa ?ha ;
                      schema:location ?plaats ;
+                     geo:hasGeometry/geo:asWKT ?wkt ;
                      wf:vegetation ?veg ;
                      wf:cause ?c .
               ?plaats schema:name ?gemeente .
@@ -175,17 +181,41 @@ class FireQueryBuilder
     }
 
     // De webpagina's die naar één brand verwijzen, binnengekomen als Webmention (zie MentionStore).
+    // De titel en de datum zijn er altijd. De rest (samenvatting, auteur, ...) enkel als de bron het
+    // met microformats vertelde, daarom staat elk van die dingen in een eigen OPTIONAL.
     public function mentions(string $code): string
     {
         return self::PREFIXES."\n\n".<<<SPARQL
-            SELECT ?bron ?titel ?datum WHERE {
+            SELECT ?bron ?titel ?datum ?fragment ?gepubliceerd ?permalink ?auteurNaam ?auteurUrl ?auteurFoto WHERE {
               ?brand dct:identifier "{$code}" .
               ?vermelding schema:mentions ?brand ;
                           schema:url ?bron ;
                           schema:name ?titel ;
                           schema:dateModified ?datum .
+              OPTIONAL { ?vermelding schema:description ?fragment }
+              OPTIONAL { ?vermelding schema:datePublished ?gepubliceerd }
+              OPTIONAL { ?vermelding schema:sameAs ?permalink }
+              OPTIONAL {
+                ?vermelding schema:author ?auteur .
+                ?auteur schema:name ?auteurNaam .
+                OPTIONAL { ?auteur schema:url ?auteurUrl }
+                OPTIONAL { ?auteur schema:image ?auteurFoto }
+              }
             }
             ORDER BY DESC(?datum)
+            SPARQL;
+    }
+
+    // De pagina's op andere sites die over één brand gaan (schema:subjectOf, zie FireTurtle).
+    // Naar die pagina's stuurt de site zelf een Webmention (zie WebmentionSender).
+    public function links(string $code): string
+    {
+        return self::PREFIXES."\n\n".<<<SPARQL
+            SELECT ?link WHERE {
+              ?brand dct:identifier "{$code}" ;
+                     schema:subjectOf ?link .
+            }
+            ORDER BY ?link
             SPARQL;
     }
 
@@ -203,6 +233,7 @@ class FireQueryBuilder
               ?plaats schema:name ?plaatsNaam ;
                       owl:sameAs ?wikidata .
               ?vermelding ?vp ?vo .
+              ?auteur ?ap ?ao .
             }
             WHERE {
               ?brand dct:identifier "{$code}" .
@@ -218,8 +249,65 @@ class FireQueryBuilder
               } UNION {
                 ?vermelding schema:mentions ?brand ;
                             ?vp ?vo .
+              } UNION {
+                ?vermelding schema:mentions ?brand ;
+                            schema:author ?auteur .
+                ?auteur ?ap ?ao .
               }
             }
+            SPARQL;
+    }
+
+    // Alle brandweerposten met hun plaats (data/stations.ttl), voor OSRM.
+    public function stations(): string
+    {
+        return self::PREFIXES."\n\n".<<<'SPARQL'
+            SELECT ?post ?naam ?wkt WHERE {
+              ?post a schema:FireStation ;
+                    schema:name ?naam ;
+                    geo:hasGeometry/geo:asWKT ?wkt .
+            }
+            ORDER BY ?naam
+            SPARQL;
+    }
+
+    /**
+     * Wat Wikidata weet over de gemeente van een brand, in één query over twee bronnen.
+     *
+     * Het eerste deel zoekt in de pod de gemeente en haar owl:sameAs. Het tweede deel (SERVICE) stuurt
+     * Comunica naar de SPARQL-endpoint van Wikidata, met ?wikidata al ingevuld. Zo vraagt het enkel
+     * naar die ene gemeente.
+     *
+     * Opgelet: binnen SERVICE moet het eerste patroon verplicht zijn en ?wikidata bevatten. Staat er
+     * enkel OPTIONAL, dan stuurt Comunica de vraag zonder ?wikidata en krijgt het de inwoners van alle
+     * plaatsen in Wikidata terug. Dat liep tijdens het testen tegen de geheugengrens van 1 GB.
+     */
+    public function wikidata(string $code): string
+    {
+        return self::PREFIXES."\n".<<<SPARQL
+            PREFIX wdt:       <http://www.wikidata.org/prop/direct/>
+            PREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>
+
+            SELECT ?gemeente ?wikidata ?inwoners ?oppervlakte ?burgemeester ?website ?foto WHERE {
+              ?brand dct:identifier "{$code}" ;
+                     schema:location ?plaats .
+              ?plaats schema:name ?gemeente ;
+                      owl:sameAs ?wikidata .
+              SERVICE <https://query.wikidata.org/sparql> {
+                # P1082 = inwoners. Verplicht, zie de uitleg hierboven.
+                ?wikidata wdt:P1082 ?inwoners .
+                # P2046 = oppervlakte in km², P6 = burgemeester, P856 = website, P18 = foto.
+                OPTIONAL { ?wikidata wdt:P2046 ?oppervlakte }
+                OPTIONAL {
+                  ?wikidata wdt:P6 ?hoofd .
+                  ?hoofd rdfs:label ?burgemeester .
+                  FILTER (LANG(?burgemeester) = "nl")
+                }
+                OPTIONAL { ?wikidata wdt:P856 ?website }
+                OPTIONAL { ?wikidata wdt:P18 ?foto }
+              }
+            }
+            LIMIT 1
             SPARQL;
     }
 

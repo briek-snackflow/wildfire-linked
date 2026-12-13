@@ -11,8 +11,10 @@ handvol triples in Turtle. Dit document legt uit hoe het ene op het andere past.
 | `data/causes.ttl`  | de lijst met oorzaken (SKOS)                     | met de hand                   |
 | `data/vegetation.ttl` | de lijst met vegetatie (SKOS)                 | met de hand                   |
 | `data/places.ttl`  | gewesten, provincies en gemeenten                | `php artisan wildfire:generate` |
+| `data/stations.ttl` | fictieve brandweerposten (`schema:FireStation`) | met de hand                   |
 | `data/fires.ttl`   | 200 fictieve branden                             | `php artisan wildfire:generate` |
 | `mentions.ttl` (enkel in de pod) | de Webmentions                     | `POST /api/webmention`        |
+| `followers.ttl` (enkel in de pod) | de volgers in de fediverse        | `POST /ap/branden/inbox`      |
 
 De gemeenten staan in `backend/config/wildfire.php`. De generator schrijft daaruit `places.ttl`,
 zodat de branden en de plaatsen altijd bij elkaar passen. Met `--seed` krijg je altijd dezelfde
@@ -110,6 +112,8 @@ provincie:limburg a schema:AdministrativeArea ;
 `owl:sameAs wd:Q189692` zegt: onze `gem:genk` is hetzelfde ding als Genk in Wikidata. Zo kan een
 programma alles wat Wikidata over Genk weet (inwoners, burgemeester, kaart) aan onze branden koppelen,
 zonder dat wij het zelf moeten bijhouden. De id's staan in `backend/config/wildfire.php`.
+De brandpagina doet dat echt: `queries/06-wikidata.rq` volgt de `owl:sameAs` en vraagt met `SERVICE`
+de inwoners en de burgemeester aan Wikidata.
 
 Een gemeente in Brussel heeft geen provincie. Daar wijst `schema:containedInPlace` rechtstreeks naar
 `gewest:brussel`. In SPARQL kan je met `schema:containedInPlace+` (een of meer stappen) altijd het
@@ -123,13 +127,51 @@ Linkt een andere site naar een brand, dan komt dat in `mentions.ttl`:
 <https://wildfire.example/vermelding/0cdcb06842a23122> a schema:WebPage ;
     schema:url <https://iemand.example/blog/heidebrand> ;
     schema:mentions brand:WF000042 ;
-    schema:name "Testblog over de heidebrand" ;
-    schema:dateModified "2026-12-10T09:57:29+01:00"^^xsd:dateTime .
+    schema:name "Rook boven de heide" ;
+    schema:description "Ik zag gisteren rook boven de heide. Meer over de brand." ;
+    schema:datePublished "2026-12-09T18:00:00+01:00"^^xsd:dateTime ;
+    schema:dateModified "2026-12-10T09:57:29+01:00"^^xsd:dateTime ;
+    schema:author <https://wildfire.example/vermelding/0cdcb06842a23122#auteur> .
+
+<https://wildfire.example/vermelding/0cdcb06842a23122#auteur> a schema:Person ;
+    schema:name "Jan Peeters" ;
+    schema:url <https://example.org/jan> ;
+    schema:image <https://example.org/jan.png> .
 ```
+
+De beschrijving, de datum en de auteur komen uit de microformats van de bron (`h-entry` met een
+`h-card`). Heeft de bron die niet, dan staan enkel de titel en de datum er. De auteur krijgt een eigen
+URI met `#auteur`, want een N3 Patch mag geen blank nodes bevatten.
 
 De URI van de vermelding is een hash van de bron en de brand. Stuurt dezelfde pagina opnieuw een
 Webmention, dan krijgt ze dezelfde URI en wordt de oude aangepast. De titel heeft geen taal (`@nl`),
 want we weten niet in welke taal de pagina van iemand anders is.
+
+## Links naar andere sites
+
+Met `wildfire:add --link=URL` linkt een brand naar een pagina op een andere site, bv. een artikel:
+
+```turtle
+brand:WF000201 schema:subjectOf <https://krant.example/artikel> .
+```
+
+`schema:subjectOf` betekent "deze pagina gaat over de brand". Naar die pagina stuurt de site zelf een
+Webmention.
+
+## Volgers (ActivityPub)
+
+Volgt iemand `@branden@localhost:5180` vanuit Mastodon, dan komt dat in `followers.ttl`:
+
+```turtle
+<https://wildfire.example/volger/9c1d2e3f4a5b6c7d> a as:Follow ;
+    as:actor <https://mastodon.social/users/iemand> ;
+    as:object <http://localhost:5180/ap/branden> .
+<https://mastodon.social/users/iemand> ldp:inbox <https://mastodon.social/users/iemand/inbox> .
+```
+
+`as:` is ActivityStreams, dezelfde woordenschat als de JSON van ActivityPub. Een Follow is dus
+gewoon een triple met een type. `ldp:inbox` is wat ActivityPub in JSON `inbox` noemt. Ontvolgt
+iemand, dan haalt een N3 Patch die triples weer weg.
 
 ## Keuzes
 

@@ -1,12 +1,7 @@
 import { useQuery } from '@pinia/colada'
 import { defineStore, storeToRefs } from 'pinia'
 import { computed } from 'vue'
-import {
-  ALL_CAUSES,
-  ALL_MUNICIPALITIES,
-  ALL_PROVINCES,
-  ALL_VEGETATIONS,
-} from '@/constants/filters'
+import { ALL_CAUSES, ALL_MUNICIPALITIES, ALL_PROVINCES, ALL_VEGETATIONS } from '@/constants/filters'
 import { causeOptions as causeTree, fetchLookups } from '@/lib/lookups'
 import { useFireFiltersStore } from '@/stores/fireFilters'
 import type { SelectOption } from '@/types/filters'

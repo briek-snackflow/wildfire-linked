@@ -67,7 +67,9 @@ it('asks the whole graph of one fire, each part in its own UNION', function () {
         ->toContain('?brand dct:identifier "WF000042" .')
         ->toContain('owl:sameAs ?wikidata')
         ->toContain('?vermelding schema:mentions ?brand')
-        ->and(substr_count($query, 'UNION'))->toBe(3);
+        // De auteur van een vermelding heeft een eigen URI, dus ook een eigen deel.
+        ->toContain('schema:author ?auteur')
+        ->and(substr_count($query, 'UNION'))->toBe(4);
 });
 
 it('asks the graph for the drawing: place chain, cause chain and vegetation', function () {
@@ -81,4 +83,22 @@ it('asks the graph for the drawing: place chain, cause chain and vegetation', fu
         // Een UNION-blok kent ?vegetatie van buiten niet, daarom het pad vanaf ?brand.
         ->toContain('?brand wf:vegetation ?begrip .')
         ->not->toContain('BIND (?vegetatie AS ?begrip)');
+});
+
+it('asks Wikidata with SERVICE, starting with a required pattern on ?wikidata', function () {
+    $query = (new FireQueryBuilder)->wikidata('WF000042');
+
+    expect($query)
+        ->toContain('?brand dct:identifier "WF000042"')
+        ->toContain('owl:sameAs ?wikidata')
+        ->toContain('SERVICE <https://query.wikidata.org/sparql> {')
+        ->toContain('LIMIT 1');
+
+    // Het eerste patroon in SERVICE is verplicht. Anders vraagt Comunica het aan heel Wikidata.
+    $service = substr($query, strpos($query, 'SERVICE'));
+    $first = collect(explode("\n", $service))
+        ->map(fn (string $line) => trim($line))
+        ->first(fn (string $line) => $line !== '' && ! str_starts_with($line, '#') && ! str_starts_with($line, 'SERVICE'));
+
+    expect($first)->toBe('?wikidata wdt:P1082 ?inwoners .');
 });

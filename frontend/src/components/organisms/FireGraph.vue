@@ -28,7 +28,8 @@ const props = defineProps<{
 const HEIGHT = 480
 const RADIUS = 9
 
-// De kleuren komen uit styles/config/_colors.scss. p5 tekent op een canvas en kent geen SCSS.
+// Dezelfde kleuren als in styles/config/_colors.scss (plaats = $color-route, oorzaak = $color-cause).
+// p5 tekent op een canvas en kent geen SCSS.
 const COLORS: Record<NodeKind, string> = {
   brand: '#c2410c',
   plaats: '#1d6fa5',

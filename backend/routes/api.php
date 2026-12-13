@@ -21,6 +21,16 @@ Route::prefix('v1')->name('v1.')->middleware('throttle:api')->group(function () 
         ->whereNumber('id')
         ->name('fire-cases.graph');
 
+    // Wat Wikidata over de gemeente van de brand weet (SERVICE in SPARQL).
+    Route::get('fire-cases/{id}/wikidata', [FireCaseController::class, 'wikidata'])
+        ->whereNumber('id')
+        ->name('fire-cases.wikidata');
+
+    // De snelste brandweerpost en de route naar de brand (OSRM).
+    Route::get('fire-cases/{id}/route', [FireCaseController::class, 'route'])
+        ->whereNumber('id')
+        ->name('fire-cases.route');
+
     // De vaste lijsten voor de filters.
     Route::prefix('lookups')->name('lookups.')->group(function () {
         Route::get('provinces', [LookupController::class, 'provinces'])->name('provinces');
@@ -29,12 +39,19 @@ Route::prefix('v1')->name('v1.')->middleware('throttle:api')->group(function () 
         Route::get('vegetations', [LookupController::class, 'vegetations'])->name('vegetations');
     });
 
-    // De lijst met RSS-feeds, voor de pagina /feeds. De feeds zelf zijn bestanden in public/feeds/.
+    // De lijst met RSS-feeds, voor de pagina /feeds. De feeds zelf geeft RssController (routes/web.php).
     Route::get('feeds', FeedController::class)->name('feeds');
 });
 
 // Webmention ontvangen (POST /api/webmention). Elke brandpagina verwijst hiernaar met <link rel="webmention">.
 // Hoogstens 10 per minuut per IP-adres: elke Webmention laat de server een pagina van buiten ophalen.
-Route::post('webmention', WebmentionController::class)
+// Het antwoord is 202: de controle zelf loopt in de wachtrij (zie de job VerifyWebmention).
+Route::post('webmention', [WebmentionController::class, 'store'])
     ->middleware('throttle:webmention')
     ->name('webmention');
+
+// Wat er van een Webmention geworden is. Het adres staat in de Location-header van het antwoord hierboven.
+Route::get('webmention/{id}', [WebmentionController::class, 'status'])
+    ->where('id', '[0-9a-f]{16}')
+    ->middleware('throttle:api')
+    ->name('webmention.status');

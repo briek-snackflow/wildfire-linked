@@ -14,16 +14,19 @@ import FactList from '@/components/molecules/FactList.vue'
 import FireAreaComparison from '@/components/organisms/FireAreaComparison.vue'
 import FireDetailMap from '@/components/organisms/FireDetailMap.vue'
 import FireGraph from '@/components/organisms/FireGraph.vue'
+import FireWikidata from '@/components/organisms/FireWikidata.vue'
 import FireMonthChart from '@/components/organisms/FireMonthChart.vue'
 import NotFoundPage from '@/pages/NotFoundPage.vue'
 import { REGION_OPTIONS, STATUS_OPTIONS } from '@/constants/filters'
+import { useFeedLinks } from '@/composables/useFeedLinks'
 import { caseNumber } from '@/helpers/caseCode'
 import { daysSince, isWebLink, localLabel, optionLabel, UNKNOWN } from '@/helpers/fireDetail'
 import { formatArea, formatDate } from '@/helpers/format'
 import { fetchFireCases, fireListItems } from '@/lib/fireCases'
 import { fetchFireDetail } from '@/lib/fireDetail'
+import { fetchFireRoute, formatDistance, formatDuration, type RouteCandidate } from '@/lib/route'
 import { useLocaleStore } from '@/stores/locale'
-import type { Labels } from '@/types/fireDetail'
+import type { FireMention, Labels } from '@/types/fireDetail'
 
 // De formaten waarin het adres van de brand ook data geeft.
 const RDF_FORMATS = [
@@ -49,11 +52,27 @@ const { data: collection } = useQuery({
   query: () => fetchFireCases(),
 })
 
+// De snelste brandweerpost (OSRM). Laadt los van de brand zelf: de kaart wacht er niet op.
+const { data: fireRoute, status: routeStatus } = useQuery({
+  key: () => ['fire-route', id.value],
+  query: () => fetchFireRoute(id.value),
+})
+
+// "Brandweerpost Lommel: 19 min (16,2 km)", of zonder afstand als OSRM geen weg vond.
+function candidateText(candidate: RouteCandidate): string {
+  const distance = candidate.distance === null ? '' : ` (${formatDistance(candidate.distance)})`
+
+  return `${candidate.name}: ${formatDuration(candidate.duration)}${distance}`
+}
+
 const fires = computed(() => (collection.value ? fireListItems(collection.value, 'area_ha') : []))
 
 watch(fire, (current) => {
   if (current) document.title = `${current.name} | Wildfire Cases Linked`
 })
+
+// De feeds van de gemeente en de provincie van deze brand als <link rel="alternate"> in de head.
+useFeedLinks(() => fire.value?.feeds ?? [])
 
 function label(item: Labels): string {
   return localLabel(item, locale.value)
@@ -137,6 +156,19 @@ const causeFacts = computed<[string, string][]>(() => {
     ['Hoofdgroep', cause?.parent ? label(cause.parent) : UNKNOWN],
   ]
 })
+
+// Waar de titel van een vermelding naartoe linkt: het vaste adres van het bericht als de bron er een gaf, anders de bron zelf.
+function mentionLink(mention: FireMention): string {
+  return isWebLink(mention.permalink) ? mention.permalink : mention.source
+}
+
+// De links uit de data (schema:subjectOf). Enkel echte weblinks worden getoond.
+const links = computed(() => (fire.value?.links ?? []).filter((link) => isWebLink(link)))
+
+// "https://krant.example/artikel/" wordt "krant.example/artikel".
+function linkText(url: string): string {
+  return url.replace(/^https?:\/\//i, '').replace(/\/$/, '')
+}
 
 // Het adres van deze pagina. Dat is ook het adres waar een programma de data vindt.
 const pagePath = computed(() => `/brand/${fire.value?.case_code ?? ''}`)
@@ -251,8 +283,8 @@ watch(id, () => {
           <ul v-else class="fire-page_mentions">
             <li v-for="mention in fire.mentions" :key="mention.source" class="fire-page_mention">
               <a
-                v-if="isWebLink(mention.source)"
-                :href="mention.source"
+                v-if="isWebLink(mentionLink(mention))"
+                :href="mentionLink(mention)"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="fire-page_link"
@@ -262,13 +294,68 @@ watch(id, () => {
                 <VisuallyHidden>(opent in een nieuw venster)</VisuallyHidden>
               </a>
               <span v-else class="fire-page_mention-title">{{ mention.title }}</span>
-              <span class="fire-page_mention-date">{{ formatDate(mention.received_at) }}</span>
+              <!-- Gewone tekst tussen {{ }}: Vue toont ze letterlijk, nooit als HTML. -->
+              <p v-if="mention.summary" class="fire-page_mention-summary">{{ mention.summary }}</p>
+              <p v-if="mention.author" class="fire-page_mention-author">
+                <!-- Enkel een foto met een http(s)-adres. referrerpolicy: de site van de foto ziet niet welke pagina je bekijkt. -->
+                <img
+                  v-if="isWebLink(mention.author.photo)"
+                  :src="mention.author.photo"
+                  :alt="`Foto van ${mention.author.name}`"
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class="fire-page_mention-photo"
+                />
+                <span>
+                  Door
+                  <a
+                    v-if="isWebLink(mention.author.url)"
+                    :href="mention.author.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ mention.author.name }}
+                    <VisuallyHidden>(opent in een nieuw venster)</VisuallyHidden>
+                  </a>
+                  <template v-else>{{ mention.author.name }}</template>
+                </span>
+              </p>
+              <span class="fire-page_mention-date">
+                <template v-if="mention.published_at">
+                  Geschreven op
+                  <time :datetime="mention.published_at">{{
+                    formatDate(mention.published_at)
+                  }}</time>
+                  ·
+                </template>
+                Ontvangen op
+                <time :datetime="mention.received_at">{{ formatDate(mention.received_at) }}</time>
+              </span>
             </li>
           </ul>
           <p class="fire-page_note">
             Linkt je eigen site naar deze pagina? Stuur dan een Webmention naar
             <code>/api/webmention</code>, met als source je pagina en als target
             <code>{{ pageUrl }}</code>
+          </p>
+        </DetailCard>
+
+        <DetailCard v-if="links.length > 0" title="Meer over deze brand" :style="{ order: 5 }">
+          <ul class="fire-page_mentions">
+            <li v-for="link in links" :key="link" class="fire-page_mention">
+              <a :href="link" target="_blank" rel="noopener noreferrer" class="fire-page_link">
+                {{ linkText(link) }}
+                <ExternalLink aria-hidden="true" />
+                <VisuallyHidden>(opent in een nieuw venster)</VisuallyHidden>
+              </a>
+            </li>
+          </ul>
+          <p class="fire-page_note">
+            Pagina's op andere sites over deze brand (<code>schema:subjectOf</code> in de data). Elk
+            van die sites kreeg van ons een Webmention, als ze er een adres voor heeft.
           </p>
         </DetailCard>
 
@@ -303,8 +390,45 @@ watch(id, () => {
 
       <div class="fire-page_column">
         <DetailCard title="Op de kaart" :style="{ order: 2 }">
-          <FireDetailMap :fire="fire" />
+          <FireDetailMap :fire="fire" :route="fireRoute" />
+
+          <p v-if="routeStatus === 'error'" class="fire-page_note">
+            De route van de brandweer kon niet berekend worden.
+          </p>
+          <p v-else-if="!fireRoute" class="fire-page_note">
+            De route van de brandweer wordt berekend…
+          </p>
+          <template v-else>
+            <p class="fire-page_text fire-page_route">
+              <span class="fire-page_route-dot" aria-hidden="true"></span>
+              <span>
+                Snelste post: <strong>{{ fireRoute.station.name }}</strong
+                >, {{ formatDuration(fireRoute.route.duration) }} rijden ({{
+                  formatDistance(fireRoute.route.distance)
+                }}).
+              </span>
+            </p>
+            <p class="fire-page_note">Route: OSRM, wegen © OpenStreetMap-bijdragers.</p>
+            <details class="fire-page_rdf">
+              <summary>Vergeleken posten</summary>
+              <ol class="fire-page_candidates">
+                <li v-for="candidate in fireRoute.candidates" :key="candidate.name">
+                  {{ candidateText(candidate) }}
+                </li>
+              </ol>
+              <p class="fire-page_note">
+                OSRM berekent de rijtijd met de auto over het wegennet van OpenStreetMap, vanuit
+                elke fictieve post naar de brand. De posten staan in <code>data/stations.ttl</code>.
+              </p>
+            </details>
+          </template>
         </DetailCard>
+
+        <FireWikidata
+          :fire-id="fire.id"
+          :municipality="fire.municipality.name"
+          :style="{ order: 2 }"
+        />
 
         <FireAreaComparison :fire-id="fire.id" :area="area" :fires="fires" :style="{ order: 6 }" />
 
@@ -439,6 +563,29 @@ watch(id, () => {
     overflow-wrap: anywhere;
   }
 
+  &_route {
+    display: flex;
+    gap: spacing(2);
+    align-items: baseline;
+  }
+
+  // Dezelfde kleur als de route en de post op de kaart.
+  &_route-dot {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: $color-route;
+    border: 0.125rem solid $color-white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.0625rem $color-route;
+  }
+
+  &_candidates {
+    margin: spacing(2) 0;
+    padding-left: spacing(5);
+    @include text-style('small');
+  }
+
   &_link {
     display: inline-flex;
     align-items: center;
@@ -477,6 +624,34 @@ watch(id, () => {
 
   &_mention-title {
     font-weight: $font-weight-bold;
+  }
+
+  &_mention-summary {
+    @include text-style('small');
+    overflow-wrap: anywhere;
+  }
+
+  &_mention-author {
+    display: flex;
+    align-items: center;
+    gap: spacing(2);
+    @include text-style('small');
+    overflow-wrap: anywhere;
+
+    a {
+      color: $color-primary-dark;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &_mention-photo {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: cover;
+    background-color: $color-surface;
+    border: 0.0625rem solid $color-border;
+    border-radius: 50%;
   }
 
   &_mention-date {

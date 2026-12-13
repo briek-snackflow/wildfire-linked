@@ -94,6 +94,12 @@ Eigen termen, hoogstens vier: `wf:Wildfire`, `wf:areaHa`, `wf:cause` en `wf:vege
 ### Fase 9: nice to have (alleen als 1 tot 8 af zijn)
 In deze volgorde: één query met `SERVICE` naar Wikidata, ActivityPub, OSRM. Elk stuk staat los.
 
+- **SERVICE naar Wikidata (af):** op de brandpagina een kaartje met wat Wikidata over de gemeente weet (inwoners, oppervlakte, burgemeester, website, foto), uit één query: de pod geeft de gemeente en haar `owl:sameAs`, `SERVICE <https://query.wikidata.org/sparql>` geeft de rest. Ook als `queries/06-wikidata.rq`. Geleerd: het eerste patroon in `SERVICE` moet verplicht zijn en `?wikidata` bevatten. Met enkel `OPTIONAL` erin stuurde Comunica de vraag zonder ingevulde `?wikidata` naar Wikidata, en liep de container tegen zijn grens van 1 GB (die grens beschermde de rest van de computer). Rechtstreeks antwoordt Wikidata in minder dan een seconde, via Comunica duurt het soms een halve minuut, omdat Comunica eerst een telquery stuurt die bij Wikidata op een time-out loopt. Daarom bewaart de backend het antwoord een dag, en laadt het kaartje los van de rest van de pagina.
+- **ActivityPub (af):** de branden als account `@branden@localhost:5180`. WebFinger, een actor met publieke sleutel, een outbox met de laatste 20 branden als `Note`, en een inbox die `Follow` en `Undo` aanvaardt. Elk bericht in de inbox moet een geldige HTTP Signature hebben (sleutel opgehaald via de `SafeFetcher`, datum hoogstens een uur oud, Digest van de body). De sleutel moet bij de actor horen: het `id` van het opgehaalde document is het opgehaalde adres en `publicKey.owner` is diezelfde actor. Anders kan iemand op zijn eigen server een document zetten met het `id` van een ander, en in diens naam volgen. Volgers staan als `as:Follow` in `followers.ttl` in de pod. Een listener `AnnounceFire` op `FireAdded` stuurt elke volger een getekende `Create`. De brandpagina geeft de brand als `Note` aan wie `application/activity+json` vraagt, zo blijft het één adres per brand. Een adres van buitenaf komt tussen `<...>` in Turtle, daarom weigert de opslag tekens als `>` en spaties (anders kan iemand eigen triples in de pod zetten). Echt volgen vanuit Mastodon vraagt een publiek adres. De tests doen een Mastodon-server na met echte handtekeningen.
+- **OSRM (af):** fictieve brandweerposten in `data/stations.ttl` (`schema:FireStation`, met een GeoSPARQL-punt). `GET /api/v1/fire-cases/{id}/route` vraagt met de table-dienst de rijtijd van alle posten naar de brand in één vraag, en daarna de route van de snelste. De brandpagina toont de route op de kaart en de drie snelste posten. Standaard de publieke demoserver van OSRM met een cache van een week. `scripts/osrm.sh` zet een eigen server op met het wegennet van België (niet gedraaid: 650 MB en een paar GB geheugen).
+
+Ook afgewerkt: een eigen logo in plaats van dat van het teamproject, en in de README een halve pagina over Kvasir en een overzicht van de feedback op het voorstel.
+
 ## Voorbeeld: één fictieve brand
 
 (Schets uit het plan. De echte versie, met leesbare URI's zoals `gem:genk` en `oorzaak:sigaret`, staat in `docs/model.md`.)
@@ -144,6 +150,14 @@ SELECT ?brand ?gemeente ?start ?ha ?wkt WHERE {
 ORDER BY DESC(?ha)
 ```
 
+## Afwerking volgens het projectvoorstel (11/12)
+Na de feedback heb ik de doelen uit het voorstel voor de verplichte topics opnieuw nagelopen.
+
+- **RSS:** 45 feeds (alles, 10 provincies, Brussel, 29 gemeenten, 4 vegetaties), afgeronde plaats als `georss:point`, `ETag` en `Last-Modified` met 304, autodiscovery op elke pagina en in de `Link`-header van een brand, en een eigen feed met de filters in het adres (`/feeds/eigen.xml`). De feeds staan nu in `backend/storage/app/feeds` en Laravel serveert ze, anders kan hij geen 304 geven.
+- **Webmention:** 202 met de controle in een job, een statusadres, microformats (`h-entry` en `h-card`), een test voor de limiet van 10 per minuut, en zelf versturen met `wildfire:add --link` (de 23 discovery-tests van webmention.rocks als tests).
+- **Solid:** een sectie in de README met de beperkingen die ik tegenkwam.
+- **Ook:** een MIT-licentie, en de tests schrijven de echte feeds niet meer over.
+
 ## Bewust niet gedaan
 | Wat | Reden |
 |---|---|
@@ -154,7 +168,7 @@ ORDER BY DESC(?ha)
 | Triplestore naast de pod | Bart: dubbel. Comunica bevraagt de pod rechtstreeks. |
 | Solid OIDC, ACP, notificaties | Hangt vast aan authenticatie, en die valt weg. De pod is publiek leesbaar. |
 | MySQL | Dubbel werk, haalt de focus weg van linked data. |
-| Webmention versturen, queue | Ontvangen toont het protocol. Controleren gebeurt meteen, zonder queue. |
+| Echte wachtrij met een worker | De controle zit in de job `VerifyWebmention` en het antwoord is 202, maar `QUEUE_CONNECTION=sync` laat de job meteen lopen. Zo is er geen worker nodig voor de demo. |
 | WebSub | De feeds zelf volstaan. |
 | Geofilters in SPARQL | Filteren op gemeente en provincie volstaat. |
 | ActivityPub en OSRM in de kern | Bart: nice to have. |

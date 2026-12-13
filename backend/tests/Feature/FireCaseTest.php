@@ -100,7 +100,14 @@ it('gives one fire', function () {
             'bron' => ['value' => 'https://blog.example/heidebrand'],
             'titel' => ['value' => 'Heidebrand in Hechtel-Eksel'],
             'datum' => ['value' => '2026-12-10T10:00:00+01:00'],
-        ]]]]);
+            'fragment' => ['value' => 'Ik zag rook boven de heide.'],
+            'gepubliceerd' => ['value' => '2026-12-09T18:00:00+01:00'],
+            'auteurNaam' => ['value' => 'Jan Peeters'],
+            'auteurUrl' => ['value' => 'https://blog.example/'],
+        ]]]])
+        ->push(['results' => ['bindings' => [
+            ['link' => ['value' => 'https://krant.example/heidebrand']],
+        ]]]);
 
     $this->getJson('/api/v1/fire-cases/42')
         ->assertOk()
@@ -115,6 +122,18 @@ it('gives one fire', function () {
         ->assertJsonPath('data.cause.parent.label_nl', 'Onvoorzichtigheid')
         ->assertJsonPath('data.mentions.0.source', 'https://blog.example/heidebrand')
         ->assertJsonPath('data.mentions.0.title', 'Heidebrand in Hechtel-Eksel')
+        // Wat de bron met microformats vertelde. Wat ontbreekt, is null.
+        ->assertJsonPath('data.mentions.0.summary', 'Ik zag rook boven de heide.')
+        ->assertJsonPath('data.mentions.0.published_at', '2026-12-09T18:00:00+01:00')
+        ->assertJsonPath('data.mentions.0.permalink', null)
+        ->assertJsonPath('data.mentions.0.author', ['name' => 'Jan Peeters', 'url' => 'https://blog.example/', 'photo' => null])
+        // Pagina's op andere sites over deze brand (schema:subjectOf).
+        ->assertJsonPath('data.links', ['https://krant.example/heidebrand'])
+        // De feeds van haar gemeente en haar provincie, voor <link rel="alternate"> op de brandpagina.
+        ->assertJsonPath('data.feeds', [
+            ['title' => 'Natuurbranden in Limburg', 'url' => '/feeds/provincie/limburg.xml'],
+            ['title' => 'Natuurbranden in Hechtel-Eksel', 'url' => '/feeds/gemeente/hechtel-eksel.xml'],
+        ])
         // De lege velden uit het teamproject zijn weg.
         ->assertJsonMissingPath('data.assessment')
         ->assertJsonMissingPath('data.characteristics');
@@ -169,4 +188,46 @@ it('says that the graph of an unknown fire does not exist', function () {
     $this->getJson('/api/v1/fire-cases/999999/graph')
         ->assertNotFound()
         ->assertJsonPath('message', 'Deze brand bestaat niet.');
+});
+
+it('gives what Wikidata knows about the municipality, and keeps it for a day', function () {
+    fakeSparql([
+        'gemeente' => 'Hechtel-Eksel',
+        'wikidata' => 'http://www.wikidata.org/entity/Q819164',
+        'inwoners' => '12290',
+        'oppervlakte' => '76.7',
+        'burgemeester' => 'Jan Dalemans',
+    ]);
+
+    $this->getJson('/api/v1/fire-cases/42/wikidata')
+        ->assertOk()
+        ->assertJsonPath('wikidata.municipality', 'Hechtel-Eksel')
+        ->assertJsonPath('wikidata.population', 12290)
+        ->assertJsonPath('wikidata.area_km2', 76.7)
+        ->assertJsonPath('wikidata.mayor', 'Jan Dalemans')
+        ->assertJsonPath('wikidata.website', null)
+        ->assertJsonPath('query', fn (string $query) => str_contains($query, 'SERVICE'));
+
+    // De tweede keer komt het uit de cache, zonder nieuwe vraag aan Comunica.
+    $this->getJson('/api/v1/fire-cases/42/wikidata')->assertOk();
+    Http::assertSentCount(1);
+});
+
+it('says when Wikidata knows nothing, and asks again next time', function () {
+    fakeSparql();
+
+    $this->getJson('/api/v1/fire-cases/42/wikidata')
+        ->assertNotFound()
+        ->assertJsonPath('message', 'Wikidata weet niets over de gemeente van deze brand.');
+
+    $this->getJson('/api/v1/fire-cases/42/wikidata')->assertNotFound();
+    Http::assertSentCount(2);
+});
+
+it('says when Wikidata does not answer', function () {
+    Http::fake(['*' => Http::response('timeout', 500)]);
+
+    $this->getJson('/api/v1/fire-cases/42/wikidata')
+        ->assertStatus(503)
+        ->assertJsonPath('message', 'Wikidata antwoordt nu niet. Probeer later opnieuw.');
 });

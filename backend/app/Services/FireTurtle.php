@@ -46,7 +46,7 @@ class FireTurtle
      * Een N3 Patch naar de pod mag geen blank nodes bevatten, en zo is een gegenereerde brand
      * hetzelfde als een toegevoegde.
      *
-     * @param  array{name: string, municipality: string, vegetation: string, start: DateTimeImmutable, end: DateTimeImmutable|null, lon: float, lat: float, area: float, cause: string}  $fire
+     * @param  array{name: string, municipality: string, vegetation: string, start: DateTimeImmutable, end: DateTimeImmutable|null, lon: float, lat: float, area: float, cause: string, links?: list<string>}  $fire
      */
     public function fire(string $code, array $fire, string $activity): string
     {
@@ -65,6 +65,13 @@ class FireTurtle
         $lines[] = '    wf:areaHa '.sprintf('%.2f', $fire['area']).' ;';
         $lines[] = "    wf:cause oorzaak:{$fire['cause']} ;";
         $lines[] = "    wf:vegetation vegetatie:{$fire['vegetation']} ;";
+        // Pagina's op andere sites die over deze brand gaan, bv. een krantenartikel.
+        // schema:subjectOf betekent precies dat: "een werk dat over dit ding gaat". dct:references
+        // past minder goed, want dat zegt dat de brand zelf naar iets verwijst, zoals een tekst naar
+        // een bron. Een brand is geen tekst.
+        foreach ($fire['links'] ?? [] as $link) {
+            $lines[] = "    schema:subjectOf <{$link}> ;";
+        }
         $lines[] = "    geo:hasGeometry geometrie:{$code} ;";
         $lines[] = "    prov:wasGeneratedBy <{$activity}> .";
         $lines[] = '';
