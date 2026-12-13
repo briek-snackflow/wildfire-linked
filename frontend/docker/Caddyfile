@@ -29,7 +29,7 @@
 		# Enkel scripts van onze eigen site. Kaarttegels van Esri en OpenStreetMap, en de foto
 		# van een gemeente uit Wikidata (commons verwijst door naar upload.wikimedia.org).
 		# worker-src blob: is nodig voor OpenLayers, dat een worker start vanaf een blob-URL.
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://server.arcgisonline.com https://tile.openstreetmap.org; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://server.arcgisonline.com https://tile.openstreetmap.org; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; frame-ancestors 'none'"
 		-Server
 	}
 

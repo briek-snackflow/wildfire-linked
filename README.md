@@ -5,6 +5,16 @@ stelt er SPARQL-vragen aan, en elke filter op de kaart wordt een SPARQL-query. H
 
 Vertrekpunt is de develop-branch van het teamproject WildFireViewer, zonder login, databank en deploy.
 
+**Online:** https://wildfire.flow-works.be (zie [docs/online.md](docs/online.md) voor hoe het daar draait)
+
+Probeer zeker:
+- een brand: https://wildfire.flow-works.be/brand/WF000042
+- dezelfde brand als data: `curl -H "Accept: text/turtle" https://wildfire.flow-works.be/brand/WF000042`
+- de feeds: https://wildfire.flow-works.be/feeds
+- het account in de fediverse: zoek in Mastodon naar `@branden@wildfire.flow-works.be`
+
+![De brandpagina met kaart, route, Wikidata en de graaf](docs/screenshots/brandpagina.png)
+
 ## Feedback op het projectvoorstel, en waar het staat
 
 | Feedback | Waar |
