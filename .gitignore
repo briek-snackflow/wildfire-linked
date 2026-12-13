@@ -4,3 +4,6 @@ package-lock.json
 
 # Het wegennet en de bestanden van een eigen OSRM-server (scripts/osrm.sh)
 /osrm/
+
+# De geheimen van de server (compose.prod.yml)
+/.env

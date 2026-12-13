@@ -5,11 +5,14 @@
 set -e
 
 POD=${POD:-http://localhost:3070/wildfire}
-DATA=$(dirname "$0")/../data
+DATA=${DATA:-$(dirname "$0")/../data}
+# De pod aanvaardt enkel zijn eigen naam. Vanuit een andere container heet hij solid, dan sturen we
+# de naam localhost:3070 mee in de Host-header (zie compose.prod.yml).
+POD_HOST=${POD_HOST:-localhost:3070}
 
 for file in vocab causes vegetation places stations fires; do
     curl --fail --silent --show-error -o /dev/null -X PUT "$POD/$file.ttl" \
-        -H 'Content-Type: text/turtle' \
+        -H "Host: $POD_HOST" -H 'Content-Type: text/turtle' \
         --data-binary "@$DATA/$file.ttl"
     echo "in de pod: $POD/$file.ttl"
 done
@@ -19,6 +22,6 @@ done
 # If-None-Match: * betekent "enkel als er nog niets staat" (anders 412).
 for file in mentions followers; do
     status=$(curl --silent -o /dev/null -w '%{http_code}' -X PUT "$POD/$file.ttl" \
-        -H 'Content-Type: text/turtle' -H 'If-None-Match: *' --data-binary '')
+        -H "Host: $POD_HOST" -H 'Content-Type: text/turtle' -H 'If-None-Match: *' --data-binary '')
     [ "$status" = 412 ] && echo "bleef staan: $POD/$file.ttl" || echo "in de pod: $POD/$file.ttl (leeg)"
 done

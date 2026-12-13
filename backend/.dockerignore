@@ -17,3 +17,7 @@ reports
 .phpunit.cache
 Dockerfile
 .dockerignore
+storage/app/feeds/*
+storage/app/private/*
+storage/app/public/*
+tests

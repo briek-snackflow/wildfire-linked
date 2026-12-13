@@ -1,0 +1,107 @@
+# Wildfire Cases Linked online, op https://wildfire.flow-works.be (stappen in docs/online.md).
+#
+#   docker compose -f compose.prod.yml up -d --build
+#
+# Enkel cloudflared praat met de buitenwereld, en enkel met Cloudflare (een uitgaande verbinding).
+# Er staat geen enkele poort open op de server. De pod (solid) en Comunica zijn nooit van buiten
+# bereikbaar: de pod laat iedereen schrijven, dus dat zou iedereen de data laten aanpassen.
+#
+# De instellingen komen uit .env naast dit bestand (voorbeeld in docs/online.md).
+
+services:
+  # Caddy met de gebouwde Vue-app. Stuurt /api, /feeds/*.xml, /ap, WebFinger en de data van een
+  # brand door naar de backend (frontend/docker/Caddyfile).
+  frontend:
+    build:
+      context: ./frontend
+      target: production
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  # Laravel met Apache. Praat met de pod en Comunica via hun naam in het Docker-netwerk.
+  backend:
+    build:
+      context: ./backend
+      target: production
+    restart: unless-stopped
+    environment:
+      APP_NAME: Wildfire Cases Linked
+      APP_KEY: ${APP_KEY:?APP_KEY ontbreekt in .env}
+      APP_URL: ${PUBLIC_URL:-https://wildfire.flow-works.be}
+      # De links in de feeds en het ActivityPub-account (@branden@wildfire.flow-works.be).
+      FRONTEND_URL: ${PUBLIC_URL:-https://wildfire.flow-works.be}
+      SPARQL_ENDPOINT: http://comunica:3071/sparql
+      POD_URL: http://solid:3070/wildfire/
+      # De pod denkt dat hij http://localhost:3070/ heet, dus die naam gaat mee in de Host-header.
+      POD_HOST: localhost:3070
+      WILDFIRE_DATA_PATH: /data
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      LOG_LEVEL: ${LOG_LEVEL:-warning}
+    volumes:
+      # De feeds, de sleutels van ActivityPub en de cache blijven bewaard als de container vernieuwt.
+      - backend-storage:/app/storage
+      - ./data:/data:ro
+    depends_on:
+      - solid
+      - comunica
+
+  # De Solid pod. Zelfde instellingen als lokaal, maar zonder poort naar buiten.
+  solid:
+    image: solidproject/community-server:7
+    command: --baseUrl ${POD_BASE_URL:-http://localhost:3070/} --port 3070 --config @css:config/file-root.json --rootFilePath /pod
+    restart: unless-stopped
+    volumes:
+      - pod:/pod
+
+  # Comunica, ook zonder poort naar buiten. Zelfde bestanden als lokaal (docker-compose.yml).
+  comunica:
+    build: ./comunica
+    command: >
+      http://localhost:3070/wildfire/vocab.ttl
+      http://localhost:3070/wildfire/causes.ttl
+      http://localhost:3070/wildfire/vegetation.ttl
+      http://localhost:3070/wildfire/places.ttl
+      http://localhost:3070/wildfire/stations.ttl
+      http://localhost:3070/wildfire/fires.ttl
+      http://localhost:3070/wildfire/mentions.ttl
+      http://localhost:3070/wildfire/followers.ttl
+      --port 3071 -i
+    restart: unless-stopped
+    depends_on:
+      - solid
+    mem_limit: 1g
+
+  # De Cloudflare Tunnel: een uitgaande verbinding naar Cloudflare. In het dashboard van Cloudflare
+  # wijst de publieke hostnaam wildfire.flow-works.be naar http://frontend:8080.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?TUNNEL_TOKEN ontbreekt in .env}
+    restart: unless-stopped
+    depends_on:
+      - frontend
+
+  # Eenmalig: de Turtle-bestanden in de pod zetten met scripts/load.sh.
+  #   docker compose -f compose.prod.yml run --rm load
+  # Het profiel zorgt dat dit niet meestart met up.
+  load:
+    image: curlimages/curl:latest
+    profiles: [tools]
+    entrypoint: ["sh", "/scripts/load.sh"]
+    environment:
+      POD: http://solid:3070/wildfire
+      POD_HOST: localhost:3070
+      DATA: /data
+    volumes:
+      - ./data:/data:ro
+      - ./scripts:/scripts:ro
+    depends_on:
+      - solid
+
+volumes:
+  pod:
+  backend-storage:
