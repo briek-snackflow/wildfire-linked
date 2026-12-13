@@ -1,6 +1,6 @@
 # De lijst met vegetatie, als SKOS. Zo werkt ook de lijst met oorzaken (causes.ttl).
 # Elke soort is een skos:Concept met een label in vier talen. Er is geen boom: alle soorten staan naast elkaar.
-# Elke vegetatie heeft een eigen RSS-feed: public/feeds/vegetatie/heide.xml en zo verder.
+# Elke vegetatie heeft een eigen RSS-feed: /feeds/vegetatie/heide.xml en zo verder.
 
 @prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
 @prefix vegetatie: <https://wildfire.example/vegetatie/> .

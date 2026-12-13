@@ -11,7 +11,7 @@ class WriteAllFeeds extends Command
 {
     protected $signature = 'wildfire:feeds';
 
-    protected $description = 'Schrijf alle RSS-feeds in public/feeds opnieuw';
+    protected $description = 'Schrijf alle RSS-feeds opnieuw';
 
     public function handle(FeedWriter $feeds): int
     {
