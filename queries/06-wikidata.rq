@@ -1,0 +1,29 @@
+# Hoeveel inwoners heeft de gemeente van brand WF000042, en wie is er burgemeester?
+# Leert: SERVICE. Eén query over twee bronnen. Het eerste deel zoekt in de pod de gemeente en haar
+# owl:sameAs. Het deel in SERVICE stuurt Comunica naar de SPARQL-endpoint van Wikidata, met
+# ?wikidata al ingevuld.
+# Opgelet: het eerste patroon in SERVICE moet verplicht zijn (geen OPTIONAL). Anders vraagt Comunica
+# de inwoners van alle plaatsen in Wikidata op. Duurt de eerste keer soms een halve minuut.
+
+PREFIX schema: <https://schema.org/>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX dct:    <http://purl.org/dc/terms/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?gemeente ?inwoners ?burgemeester
+WHERE {
+  ?brand dct:identifier "WF000042" ;
+         schema:location ?plaats .
+  ?plaats schema:name ?gemeente ;
+          owl:sameAs ?wikidata .
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wikidata wdt:P1082 ?inwoners .
+    OPTIONAL {
+      ?wikidata wdt:P6 ?hoofd .
+      ?hoofd rdfs:label ?burgemeester .
+      FILTER (LANG(?burgemeester) = "nl")
+    }
+  }
+}
+LIMIT 1
