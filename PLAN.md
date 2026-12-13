@@ -17,7 +17,7 @@ De kaart en het filterpaneel uit het teamproject blijven. De data staat als Turt
 4. Laravel: zet filters om naar SPARQL, stuurt die naar Comunica en geeft GeoJSON, Turtle en RSS terug. Geen databank.
 5. Frontend: bijna ongewijzigd, want het GeoJSON-formaat blijft hetzelfde.
 
-**Waarom geen triplestore meer.** Bart vond een pod en een triplestore samen dubbel. Getest op 24/11: Comunica op een Community Solid Server geeft voor de 5 query's uit `queries/` exact dezelfde resultaten als Oxigraph, elke query in minder dan een seconde. Een brand toevoegen met een N3 Patch op `fires.ttl` is meteen zichtbaar in de volgende query. Oxigraph valt daarom weg in fase 4.
+**Waarom geen triplestore meer.** Na de feedback was een pod en een triplestore samen dubbel. Getest op 24/11: Comunica op een Community Solid Server geeft voor de 5 query's uit `queries/` exact dezelfde resultaten als Oxigraph, elke query in minder dan een seconde. Een brand toevoegen met een N3 Patch op `fires.ttl` is meteen zichtbaar in de volgende query. Oxigraph valt daarom weg in fase 4.
 
 **Kvasir:** je leest het na en schrijft in de README een halve pagina over wat het is en waarom het hier te zwaar is.
 
@@ -161,14 +161,14 @@ Na de feedback heb ik de doelen uit het voorstel voor de verplichte topics opnie
 ## Bewust niet gedaan
 | Wat | Reden |
 |---|---|
-| Login, rollen, anonimisatie, vervaagde zones | Bart: niet nodig bij fictieve data. |
-| SHACL | Bart: gaat te ver en is nog experimenteel. |
-| Nostr | Bart: mag geschrapt. |
+| Login, rollen, anonimisatie, vervaagde zones | Na de feedback: niet nodig bij fictieve data. |
+| SHACL | Na de feedback: gaat te ver en is nog experimenteel. |
+| Nostr | Na de feedback geschrapt. |
 | Kvasir als server | Een heel platform bovenop wat een pod en Comunica al doen. |
-| Triplestore naast de pod | Bart: dubbel. Comunica bevraagt de pod rechtstreeks. |
+| Triplestore naast de pod | Na de feedback: dubbel. Comunica bevraagt de pod rechtstreeks. |
 | Solid OIDC, ACP, notificaties | Hangt vast aan authenticatie, en die valt weg. De pod is publiek leesbaar. |
 | MySQL | Dubbel werk, haalt de focus weg van linked data. |
 | Echte wachtrij met een worker | De controle zit in de job `VerifyWebmention` en het antwoord is 202, maar `QUEUE_CONNECTION=sync` laat de job meteen lopen. Zo is er geen worker nodig voor de demo. |
 | WebSub | De feeds zelf volstaan. |
 | Geofilters in SPARQL | Filteren op gemeente en provincie volstaat. |
-| ActivityPub en OSRM in de kern | Bart: nice to have. |
+| ActivityPub en OSRM in de kern | Na de feedback: nice to have. |

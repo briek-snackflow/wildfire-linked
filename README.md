@@ -38,9 +38,9 @@ Per topic de doelen uit het projectvoorstel. ✔ is gedaan, ✘ is bewust niet g
 | 1. Vaste URI per brand, HTML, Turtle en JSON-LD | ✔ `/brand/WF000042`, zie [Brandpagina's](#brandpaginas-en-linked-data) |
 | 2. schema.org, GeoSPARQL, Dublin Core | ✔ plus PROV en SKOS, zie [docs/model.md](docs/model.md) |
 | 3. Elke gemeente met owl:sameAs aan Wikidata | ✔ |
-| 4. Triplestore en publiek endpoint, 5 voorbeeldqueries | ✔ pod met Comunica in plaats van een triplestore (Bart), 6 queries |
+| 4. Triplestore en publiek endpoint, 5 voorbeeldqueries | ✔ pod met Comunica in plaats van een triplestore (na de feedback), 6 queries |
 | 5. Een query met SERVICE naar Wikidata | ✔ `queries/06-wikidata.rq` en het kaartje op de brandpagina |
-| 6. SHACL | ✘ Bart: te experimenteel |
+| 6. SHACL | ✘ na de feedback: te experimenteel |
 
 **Webmention**
 
@@ -69,7 +69,7 @@ Per topic de doelen uit het projectvoorstel. ✔ is gedaan, ✘ is bewust niet g
 | Doel | Stand |
 | --- | --- |
 | 1. Community Solid Server in Docker, met een script gevuld | ✔ `scripts/load.sh` |
-| 2 tot 5. Login met WebID, toegangsrechten, notificaties | ✘ Bart: geen login nodig bij fictieve data |
+| 2 tot 5. Login met WebID, toegangsrechten, notificaties | ✘ na de feedback: geen login nodig bij fictieve data |
 | 6. Een beperking van Solid uittesten en opschrijven | ✔ [Beperkingen van Solid](#beperkingen-van-solid-die-ik-tegenkwam) |
 | Extra | de pod is de enige opslag, schrijven met N3 Patch, Comunica bevraagt hem |
 
@@ -93,7 +93,7 @@ Per topic de doelen uit het projectvoorstel. ✔ is gedaan, ✘ is bewust niet g
 | 4. HTTP Signatures, 401 bij een foute handtekening | ✔ getest |
 | 5, 6. Antwoorden als reactie, testen met twee programma's | ✘ vraagt een publiek adres |
 
-**Nostr:** ✘ Bart: mag geschrapt.
+**Nostr:** ✘ geschrapt na de feedback.
 
 Een demo in vijf minuten:
 
@@ -414,7 +414,7 @@ Voor dit project is dat te zwaar:
   de Turtle-bestanden uit de pod en beantwoordt elke SPARQL-query in minder dan een seconde. Een
   extra query-laag voegt hier niets toe.
 - **Rechten zijn hier niet nodig.** Het sterkste punt van Kvasir is wie welk deel van de data mag
-  zien. Bart vond login en anonimisatie niet nodig bij fictieve data, dus Keycloak en OpenFGA
+  zien. Na de feedback waren login en anonimisatie niet nodig bij fictieve data, dus Keycloak en OpenFGA
   zouden enkel extra onderdelen zijn om te draaien en uit te leggen.
 - **Het draait niet zomaar lokaal.** Kvasir bestaat uit een reeks diensten (de server zelf,
   Keycloak, OpenFGA en een opslag). Vanaf de broncode bouwen vraagt een recente Java-versie. Dat is
