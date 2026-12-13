@@ -1,131 +1,75 @@
 <?php
 
-use App\Services\HostResolver;
-use Illuminate\Http\Client\ConnectionException;
+use App\Jobs\VerifyWebmention;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Queue;
 
-const TARGET = 'http://localhost:5180/brand/WF000042';
-const SOURCE = 'https://blog.example/heidebrand';
+require_once __DIR__.'/../Support/webmention.php';
 
-beforeEach(function () {
-    config([
-        'wildfire.frontend_url' => 'http://localhost:5180',
-        'wildfire.sparql_endpoint' => 'http://sparql.test/sparql',
-        'wildfire.pod_url' => 'http://pod.test/wildfire/',
-    ]);
+// Het endpoint zelf: wat het meteen weigert, en dat de rest naar de wachtrij gaat.
+// Wat de job daarna doet, staat in VerifyWebmentionTest.
 
-    // De DNS nadoen. blog.example is publiek, intern.example wijst stiekem naar een intern adres.
-    $this->app->instance(HostResolver::class, new class extends HostResolver
-    {
-        public function ips(string $host): array
-        {
-            return match ($host) {
-                'intern.example' => ['10.0.0.5'],
-                'nergens.example' => [],
-                default => filter_var($host, FILTER_VALIDATE_IP) ? [$host] : ['93.184.216.34'],
-            };
-        }
-    });
+beforeEach(fn () => webmentionSetup($this));
 
-    $this->mentionExists = false;
-    $this->source = '<html><head><title>Heidebrand in Hechtel-Eksel</title></head><body><a href="'.TARGET.'">de brand</a></body></html>';
-});
-
-// De pod, Comunica en de bron nadoen.
-function fakeWeb($test, int $sourceStatus = 200): void
-{
-    Http::fake(function (Request $request) use ($test, $sourceStatus) {
-        if (str_starts_with($request->url(), 'http://pod.test/')) {
-            return Http::response('', 205);
-        }
-
-        if (str_starts_with($request->url(), 'http://sparql.test/')) {
-            $query = $request['query'];
-            $exists = str_contains($query, 'SELECT ?titel WHERE') ? $test->mentionExists : ! str_contains($query, '"WF999999"');
-
-            return Http::response(['results' => ['bindings' => $exists ? [['x' => ['value' => 'ja']]] : []]]);
-        }
-
-        return Http::response($test->source, $sourceStatus, ['Content-Type' => 'text/html; charset=UTF-8']);
-    });
-}
-
-function patches(): array
-{
-    return Http::recorded(fn (Request $request) => $request->method() === 'PATCH')->map(fn ($pair) => $pair[0]->body())->values()->all();
-}
-
-it('accepts a mention when the source really links to the fire', function () {
+it('answers 202 and leaves the check to a job in the queue', function () {
+    Queue::fake();
     fakeWeb($this);
 
-    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
-        ->assertOk()
-        ->assertSee('de vermelding staat op de brandpagina');
+    $response = $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
+        ->assertStatus(202)
+        ->assertSee('wordt gecontroleerd');
 
-    expect(patches())->toHaveCount(1)
-        ->and(patches()[0])
-        ->toContain('a schema:WebPage')
-        ->toContain('schema:url <'.SOURCE.'>')
-        ->toContain('schema:mentions brand:WF000042')
-        ->toContain('schema:name "Heidebrand in Hechtel-Eksel"')
-        ->not->toContain('solid:where');
+    Queue::assertPushed(VerifyWebmention::class, fn (VerifyWebmention $job) => $job->source === SOURCE && $job->code === 'WF000042');
 
-    Http::assertSent(fn (Request $request) => $request->url() === 'http://pod.test/wildfire/mentions.ttl');
-});
-
-it('updates the title of a mention that is already there, instead of adding a second one', function () {
-    $this->mentionExists = true;
-    fakeWeb($this);
-
-    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])->assertOk();
-
-    expect(patches()[0])
-        ->toContain('solid:where')
-        ->toContain('schema:name ?titel')
-        ->not->toContain('a schema:WebPage');
-});
-
-it('refuses a source without a link to the fire', function () {
-    $this->source = '<html><body><a href="http://localhost:5180/brand/WF000043">een andere brand</a> '.TARGET.'</body></html>';
-    fakeWeb($this);
-
-    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
-        ->assertStatus(400)
-        ->assertSee('linkt niet naar de brand');
-
+    // De bron is nog niet opgehaald en er staat nog niets in de pod: dat doet de job.
+    Http::assertNotSent(fn (Request $request) => str_starts_with($request->url(), 'https://blog.example'));
     expect(patches())->toBe([]);
+
+    // De Location-header wijst naar het adres waar je het resultaat kan volgen.
+    $status = $response->headers->get('Location');
+    expect($status)->toMatch('#^http://localhost:5180/api/webmention/[0-9a-f]{16}$#');
+
+    $this->get(parse_url($status, PHP_URL_PATH))->assertOk()->assertSee('pending');
 });
 
-it('removes a mention when the source no longer links to the fire', function () {
-    $this->mentionExists = true;
-    $this->source = '<html><body>De link is weg.</body></html>';
+it('shows the result at the status address once the job ran', function () {
+    // QUEUE_CONNECTION=sync, zoals in .env: de job loopt meteen.
     fakeWeb($this);
 
-    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
+    $response = $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])->assertStatus(202);
+
+    $this->get(parse_url($response->headers->get('Location'), PHP_URL_PATH))
         ->assertOk()
-        ->assertSee('De vermelding is verwijderd');
+        ->assertSee('accepted: De vermelding staat op de brandpagina.');
 
-    expect(patches()[0])->toContain('solid:deletes')->not->toContain('solid:inserts');
+    expect(patches())->toHaveCount(1);
 });
 
-it('removes a mention when the source is gone (410)', function () {
-    $this->mentionExists = true;
-    fakeWeb($this, 410);
+it('tells why at the status address when the source does not link to the fire', function () {
+    $this->source = '<html><body>Geen link.</body></html>';
+    fakeWeb($this);
 
-    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])->assertOk();
+    $response = $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])->assertStatus(202);
 
-    expect(patches()[0])->toContain('solid:deletes');
+    $this->get(parse_url($response->headers->get('Location'), PHP_URL_PATH))
+        ->assertOk()
+        ->assertSee('rejected: De bron linkt niet naar de brand.');
 });
 
-it('refuses what is not a fire on this site', function (array $data, string $reason) {
+it('does not know a status that was never asked', function () {
+    $this->get('/api/webmention/0123456789abcdef')->assertNotFound();
+});
+
+it('refuses what is not a fire on this site, without a job', function (array $data, string $reason) {
+    Queue::fake();
     fakeWeb($this);
 
     $this->post('/api/webmention', $data)
         ->assertStatus(400)
         ->assertSee($reason);
 
-    expect(patches())->toBe([]);
+    Queue::assertNothingPushed();
 })->with([
     'no source' => [['target' => TARGET], 'geldige'],
     'not http' => [['source' => 'ftp://blog.example/x', 'target' => TARGET], 'geldige'],
@@ -135,72 +79,32 @@ it('refuses what is not a fire on this site', function (array $data, string $rea
     'quote in the URL' => [['source' => 'https://blog.example/"> <x', 'target' => TARGET], 'geldige'],
 ]);
 
-it('never fetches an internal address (SSRF)', function (string $source) {
+it('lets one address send 10 Webmentions a minute, the 11th gets 429', function () {
+    Queue::fake();
     fakeWeb($this);
 
-    $this->post('/api/webmention', ['source' => $source, 'target' => TARGET])
-        ->assertStatus(400)
-        ->assertSee('niet publiek');
+    foreach (range(1, 10) as $number) {
+        $this->post('/api/webmention', ['source' => SOURCE."-{$number}", 'target' => TARGET])->assertStatus(202);
+    }
 
-    // Enkel de vraag of de brand bestaat ging de deur uit, de bron werd nooit opgehaald.
-    Http::assertNotSent(fn (Request $request) => str_contains($request->url(), parse_url($source, PHP_URL_HOST)));
-})->with([
-    'localhost' => ['http://127.0.0.1:3070/wildfire/fires.ttl'],
-    'private network' => ['http://192.168.1.1/'],
-    'cloud metadata' => ['http://169.254.169.254/latest/meta-data/'],
-    'a name that points inside' => ['https://intern.example/'],
-]);
+    $this->post('/api/webmention', ['source' => SOURCE.'-11', 'target' => TARGET])
+        ->assertStatus(429)
+        ->assertHeader('Retry-After');
 
-it('checks every address again when the source redirects', function () {
-    Http::fake(function (Request $request) {
-        if (str_starts_with($request->url(), 'http://sparql.test/')) {
-            return Http::response(['results' => ['bindings' => [['x' => ['value' => 'ja']]]]]);
-        }
+    Queue::assertPushed(VerifyWebmention::class, 10);
 
-        // De publieke bron stuurt door naar een intern adres.
-        return Http::response('', 302, ['Location' => 'https://intern.example/geheim']);
-    });
-
-    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
-        ->assertStatus(400)
-        ->assertSee('niet publiek');
-
-    Http::assertNotSent(fn (Request $request) => str_contains($request->url(), 'intern.example'));
+    // Een ander IP-adres heeft zijn eigen teller.
+    $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.7'])
+        ->post('/api/webmention', ['source' => SOURCE.'-12', 'target' => TARGET])
+        ->assertStatus(202);
 });
 
-it('refuses a name that does not exist', function () {
+it('counts refused Webmentions too', function () {
     fakeWeb($this);
 
-    $this->post('/api/webmention', ['source' => 'https://nergens.example/', 'target' => TARGET])
-        ->assertStatus(400)
-        ->assertSee('bestaat niet');
-});
+    foreach (range(1, 10) as $number) {
+        $this->post('/api/webmention', ['target' => TARGET])->assertStatus(400);
+    }
 
-it('stops a download that grows too big, and says so', function () {
-    Http::fake(function (Request $request) {
-        if (str_starts_with($request->url(), 'http://sparql.test/')) {
-            return Http::response(['results' => ['bindings' => [['x' => ['value' => 'ja']]]]]);
-        }
-
-        // Zo verpakt Guzzle het als de progress-functie de download afbreekt.
-        throw new ConnectionException('An error was encountered during the progress event', 0, new RuntimeException('De bron is te groot.'));
-    });
-
-    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
-        ->assertStatus(400)
-        ->assertSee('De bron is te groot.');
-});
-
-it('says when the source does not answer', function () {
-    Http::fake(function (Request $request) {
-        if (str_starts_with($request->url(), 'http://sparql.test/')) {
-            return Http::response(['results' => ['bindings' => [['x' => ['value' => 'ja']]]]]);
-        }
-
-        throw new ConnectionException('cURL error 28: Operation timed out');
-    });
-
-    $this->post('/api/webmention', ['source' => SOURCE, 'target' => TARGET])
-        ->assertStatus(400)
-        ->assertSee('De bron antwoordt niet.');
+    $this->post('/api/webmention', ['target' => TARGET])->assertStatus(429);
 });

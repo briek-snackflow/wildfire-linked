@@ -7,6 +7,8 @@ use App\Services\FireQueryBuilder;
 use App\Services\FireTurtle;
 use App\Services\PodClient;
 use App\Services\SparqlClient;
+use App\Services\WebUrl;
+use Closure;
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
@@ -27,7 +29,8 @@ class AddFire extends Command
         {--end= : Wanneer de brand geblust was (standaard onbekend)}
         {--lon= : Lengtegraad (standaard het midden van de gemeente)}
         {--lat= : Breedtegraad (standaard het midden van de gemeente)}
-        {--name= : Naam van de brand (standaard bv. Heidebrand Genk)}';
+        {--name= : Naam van de brand (standaard bv. Heidebrand Genk)}
+        {--link=* : Een pagina op een andere site over deze brand, bv. een krantenartikel. Mag meerdere keren}';
 
     protected $description = 'Voeg een brand toe aan de Solid pod en schrijf de RSS-feeds opnieuw';
 
@@ -55,6 +58,7 @@ class AddFire extends Command
             'lon' => $this->option('lon') ?? $municipality['lon'],
             'lat' => $this->option('lat') ?? $municipality['lat'],
             'name' => $this->option('name'),
+            'links' => $this->option('link'),
         ];
 
         $validator = Validator::make($options, [
@@ -67,6 +71,11 @@ class AddFire extends Command
             'lon' => 'required|numeric|between:2.5,6.5',
             'lat' => 'required|numeric|between:49.4,51.6',
             'name' => 'nullable|string|max:200',
+            'links' => 'array|max:10',
+            // De link komt tussen < > in de Turtle, dus enkel een nette http(s)-URL mag erdoor.
+            'links.*' => [fn (string $attribute, mixed $value, Closure $fail) => is_string($value) && WebUrl::safe($value)
+                ? null
+                : $fail('Elke --link moet een geldige http- of https-URL zijn.')],
         ]);
 
         if ($validator->fails()) {
@@ -94,6 +103,7 @@ class AddFire extends Command
             'lat' => (float) $options['lat'],
             'area' => (float) $options['area'],
             'cause' => $this->string($options['cause']),
+            'links' => array_values(array_unique(array_filter((array) $options['links'], is_string(...)))),
         ];
 
         // Elke toegevoegde brand krijgt een eigen activiteit (PROV): wie of wat haar maakte, en wanneer.
@@ -108,6 +118,11 @@ class AddFire extends Command
 
         FireAdded::dispatch($code, $slug, $vegetation);
         $this->info('De RSS-feeds zijn opnieuw geschreven.');
+
+        if ($fire['links'] !== []) {
+            // De listener SendWebmentions deed dat net. Wat er per link gebeurde, staat in de log.
+            $this->info("Naar elke link is een Webmention geprobeerd (zie storage/logs/laravel.log, of php artisan wildfire:send-webmentions {$code}).");
+        }
 
         return self::SUCCESS;
     }

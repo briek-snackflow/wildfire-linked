@@ -7,7 +7,8 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
-// Haalt een webpagina van iemand anders op, voor Webmention.
+// Haalt een webpagina van iemand anders op (Webmention, de sleutel van een ActivityPub-actor) of
+// stuurt er iets naartoe (een ActivityPub-bericht naar een inbox).
 //
 // Gevaarlijk: wie een Webmention stuurt, kiest zelf de URL. Zonder controle kan hij de server laten
 // praten met adressen die enkel van binnenuit bereikbaar zijn, zoals de pod, Comunica of 127.0.0.1.
@@ -26,11 +27,24 @@ class SafeFetcher
 
     public function __construct(private readonly HostResolver $resolver) {}
 
+    private const HTML = 'text/html, text/plain;q=0.8, */*;q=0.5';
+
     // Geeft de response terug, of gooit een RuntimeException met de reden in gewone taal.
-    public function get(string $url): Response
+    public function get(string $url, string $accept = self::HTML): Response
+    {
+        return $this->getWithUrl($url, $accept)[0];
+    }
+
+    /**
+     * Zoals get(), maar geeft ook het laatste adres terug, na de redirects. Wie een Webmention
+     * verstuurt, heeft dat nodig: een relatief endpoint hoort bij dat laatste adres.
+     *
+     * @return array{Response, string}
+     */
+    public function getWithUrl(string $url, string $accept = self::HTML): array
     {
         try {
-            return $this->follow($url);
+            return $this->follow($url, $accept);
         } catch (ConnectionException $exception) {
             // Een time-out, een geweigerde verbinding, of de progress-functie die de download afbrak.
             // Guzzle verpakt die laatste fout twee keer, daarom zoeken we in de hele ketting.
@@ -44,7 +58,35 @@ class SafeFetcher
         }
     }
 
-    private function follow(string $url): Response
+    /**
+     * Stuurt een body met POST, met dezelfde controles op het adres. Een redirect volgen we hier niet:
+     * een inbox die doorstuurt, krijgt het bericht niet.
+     *
+     * @param  array<string, string>  $headers
+     */
+    public function post(string $url, string $body, array $headers): Response
+    {
+        [$host, $port, $ip] = $this->check($url);
+
+        try {
+            return Http::withOptions([
+                'allow_redirects' => false,
+                'curl' => [CURLOPT_RESOLVE => ["{$host}:{$port}:{$ip}"]],
+            ])
+                ->withHeaders(['User-Agent' => 'Wildfire Cases Linked (ActivityPub)', ...$headers])
+                ->withBody($body, $headers['Content-Type'] ?? 'application/activity+json')
+                ->connectTimeout(3)
+                ->timeout(5)
+                ->post($url);
+        } catch (ConnectionException) {
+            throw new RuntimeException('De inbox antwoordt niet.');
+        }
+    }
+
+    /**
+     * @return array{Response, string} de response en het adres waar ze vandaan komt
+     */
+    private function follow(string $url, string $accept): array
     {
         for ($hop = 0; $hop <= self::MAX_REDIRECTS; $hop++) {
             [$host, $port, $ip] = $this->check($url);
@@ -60,8 +102,8 @@ class SafeFetcher
                     }
                 },
             ])
-                ->withHeaders(['User-Agent' => 'Wildfire Cases Linked (Webmention)'])
-                ->accept('text/html, text/plain;q=0.8, */*;q=0.5')
+                ->withHeaders(['User-Agent' => 'Wildfire Cases Linked'])
+                ->accept($accept)
                 ->connectTimeout(3)
                 ->timeout(5)
                 ->get($url);
@@ -76,7 +118,7 @@ class SafeFetcher
                 throw new RuntimeException('De bron is te groot.');
             }
 
-            return $response;
+            return [$response, $url];
         }
 
         throw new RuntimeException('De bron stuurt te vaak door naar een ander adres.');
